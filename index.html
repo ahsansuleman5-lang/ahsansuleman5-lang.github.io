@@ -81,6 +81,8 @@
   .hero.grad .ly-float { background: var(--p-inv-surface); color: var(--p-inv-ink); border-color: rgb(244 241 236 / .16); }
   #work .panel { --p-h: 440px; position: relative; overflow: hidden; background: #1b2a2b; }
   #work .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #films .panel { --p-h: 480px; position: relative; overflow: hidden; background: #000; }
+  #films .panel > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .work__play { position: absolute; left: var(--s-4); bottom: var(--s-4); width: 48px; height: 48px; border-radius: 50%;
     border: 0; background: #f1efe9; color: #0b1113; display: grid; place-items: center; cursor: pointer; }
   .work__play svg { width: 16px; height: 16px; }
@@ -98,7 +100,7 @@
   .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); font-size: var(--t-lead); }
   .contact-list a { color: inherit; }
   @media (min-width: 640px) and (max-width: 1023px) {
-    #work .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #work .grid > .card { grid-column: auto; } #work .panel { --p-h: 260px; } #work .card p { display: none; }
+    #work .grid, #films .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #work .grid > .card, #films .grid > .card { grid-column: auto; } #work .panel { --p-h: 260px; } #films .panel { --p-h: 380px; } #work .card p, #films .card p { display: none; }
     .career__group { margin-top: var(--s-6); }
     #work .group + .group { margin-top: var(--s-6); }
     #career .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #career .grid > div { grid-column: auto; }
@@ -109,6 +111,7 @@
     #work .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #work .grid > .card { grid-column: auto; }
     #work .panel { --p-h: 196px; }
+    #films { --hm: 2; } #films .panel { --p-h: 420px; }
     #work .card p { display: none; }
     #career { --hm: 2; }
     .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -138,6 +141,7 @@
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#profile">Profile</a></div>
       <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#films">Reels</a></div>
       <div class="nav__item"><a class="nav__link" href="#career">Career</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
@@ -229,6 +233,35 @@
     </div>
   </section>
 
+  <!-- the property reels: Ahsan's own films, played from his Google Drive (shared by link) -->
+  <section class="section" id="films" aria-labelledby="films-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="films-h">Property reels. <span class="muted">Vertical films for real estate launches.</span></h2>
+      </div>
+      <div class="grid">
+          <article class="card card--open span-4">
+            <h3>Dubai real estate reel</h3>
+            <p>Presenter reel, edit and colour grade</p>
+            <div class="panel film" data-drive="1NN5yni9RXDENypJZRl_0G6p60EuZi-Fh"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1NN5yni9RXDENypJZRl_0G6p60EuZi-Fh&amp;sz=w800" alt="A presenter in a black blazer speaks to camera" loading="lazy">
+              <button class="work__play film__play" type="button" aria-label="Play the Dubai real estate reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+          </article>
+          <article class="card card--open span-4">
+            <h3>Bhingati property film</h3>
+            <p>Project film over renders and titles</p>
+            <div class="panel film" data-drive="1nFJjxtp8WM2GRYnttOPEArytKLWT2iwX"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1nFJjxtp8WM2GRYnttOPEArytKLWT2iwX&amp;sz=w800" alt="Palm-lined villas at dusk under a large gold title" loading="lazy">
+              <button class="work__play film__play" type="button" aria-label="Play the Bhingati property film"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+          </article>
+          <article class="card card--open span-4">
+            <h3>DAMAC Plazza reel</h3>
+            <p>Launch reel for a DAMAC project</p>
+            <div class="panel film" data-drive="1RFeQKFpLzM1D4llGT5gd_aYOlxnpJn_-"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1RFeQKFpLzM1D4llGT5gd_aYOlxnpJn_-&amp;sz=w800" alt="Opening frame of the DAMAC Plazza reel" loading="lazy">
+              <button class="work__play film__play" type="button" aria-label="Play the DAMAC Plazza reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+          </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section ground-surface" id="career" aria-labelledby="career-h">
     <div class="wrap">
       <div class="section-head">
@@ -286,7 +319,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
           <p class="footer__lede">2D animator, video editor and colourist.</p>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#profile">Profile</a></li><li><a href="#work">Work</a></li><li><a href="#career">Career</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#profile">Profile</a></li><li><a href="#work">Work</a></li><li><a href="#films">Reels</a></li><li><a href="#career">Career</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://www.linkedin.com/in/ahsan-suleman-758011191" rel="noopener">LinkedIn</a></li><li><a href="https://drive.google.com/drive/folders/1oVj50kupdHbZaK9QWv97U9iuvJyz717f?usp=drive_link" rel="noopener">Google Drive</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -318,7 +351,7 @@
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var html = document.documentElement;
     // headings: each word in its own mask
-    document.querySelectorAll('#work h2, #career h2, #contact h2').forEach(function (h) {
+    document.querySelectorAll('#work h2, #films h2, #career h2, #contact h2').forEach(function (h) {
       h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
       var i = 0;
       (function walk(node) {
@@ -340,7 +373,7 @@
     });
     var groups = [
       [['#profile .t-label'], ''],
-      [['#work .group:first-child .card'], 'rv--wipe'], [['#work .group + .group .card'], 'rv--wipe'], [['.work__more'], ''],
+      [['#work .group:first-child .card'], 'rv--wipe'], [['#work .group + .group .card'], 'rv--wipe'], [['.work__more'], ''], [['#films .card'], 'rv--wipe'],
       [['#career .span-6:first-child > .t-label', '#career .span-6:first-child > .rows > li'], 'rv--side'],
       [['#career .career__group > .t-label', '#career .career__group .rows > li'], 'rv--side'],
       [['#career .start-7 > .t-label', '#career .tools-panel'], ''], [['#career .tools li'], 'rv--pop'], [['#career .tools-note'], ''],
@@ -385,10 +418,19 @@
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
     addEventListener('resize', draw); draw();
   })();
+  // the property reels: a press swaps the still for Google Drive's own player
+  document.querySelectorAll('.film__play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.parentElement, f = document.createElement('iframe');
+      f.src = 'https://drive.google.com/file/d/' + p.dataset.drive + '/preview';
+      f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Play the /, '');
+      p.replaceChildren(f);
+    });
+  });
   // the work tiles: each clip plays by itself while on screen (muted) and stops off screen; the button pauses it for good
   (function () {
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('.work__play').forEach(function (b) {
+    document.querySelectorAll('.work__play:not(.film__play)').forEach(function (b) {
       var v = b.parentElement.querySelector('video'), name = b.getAttribute('aria-label').replace(/^Play /, ''), held = false;
       var set = function (on) { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
       var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); set(true); };
