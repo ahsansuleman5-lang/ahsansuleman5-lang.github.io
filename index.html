@@ -90,6 +90,10 @@
   .reel-pause .i-play, .reel-pause[aria-pressed="true"] .i-pause { display: none; }
   .reel-pause[aria-pressed="true"] .i-play { display: block; }
   @media (max-width: 1023px) { .reel-pause { right: var(--s-3); bottom: var(--s-3); } }
+  .contact-email { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+  .copy-btn { height: 36px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid rgb(241 239 233 / .35); background: rgb(11 17 19 / .5); color: #f1efe9; font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
+  .copy-btn:hover { border-color: #34c38f; color: #34c38f; }
+  @media (max-width: 639px) { .copy-btn { height: 44px; } }
   /* the full showreel in a dialog */
   .reel-dialog { width: min(1100px, 92vw); padding: 0; border: 0; border-radius: var(--r-lg); background: #000; overflow: visible; }
   .reel-dialog::backdrop { background: rgb(5 9 10 / .82); backdrop-filter: blur(6px); }
@@ -165,7 +169,7 @@
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:ahsansuleman5@gmail.com">Email Ahsan</a>
+      <a class="btn btn--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahsansuleman5@gmail.com&amp;su=Project%20enquiry" target="_blank" rel="noopener">Email Ahsan</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -183,7 +187,7 @@
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>6 years in animation and editing</p>
         <h1 id="hero-h">2D animator and video editor</h1>
         <p class="hero__lead">I&rsquo;m Ahsan Suleman. I animate, cut and colour-grade ads, property reels and social posts in After Effects, Premiere Pro and DaVinci Resolve.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:ahsansuleman5@gmail.com">Email Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-showreel>Watch showreel</button></div>
+        <div class="btn-row"><a class="btn btn--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahsansuleman5@gmail.com&amp;su=Project%20enquiry" target="_blank" rel="noopener">Email Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-showreel>Watch showreel</button></div>
       </div>
       <div class="hero__media span-6 start-7">
         <img src="img/ahsan-1024.webp" srcset="img/ahsan-480.webp 480w, img/ahsan-720.webp 720w, img/ahsan-1024.webp 1024w" sizes="(min-width: 1024px) 628px, 100vw" alt="Ahsan Suleman in a dark three-piece suit, smiling" style="--ly-pos: 50% 18%; --ly-pos-phone: 50% 14%" fetchpriority="high" data-source="client" data-subject="Ahsan Suleman">
@@ -328,12 +332,12 @@
       <div class="section-head">
         <h2 id="close-h">Hire Ahsan for your next film</h2>
         <ul class="contact-list">
-          <li><a href="mailto:ahsansuleman5@gmail.com">ahsansuleman5@gmail.com</a></li>
+          <li class="contact-email"><a href="mailto:ahsansuleman5@gmail.com">ahsansuleman5@gmail.com</a> <button class="copy-btn" type="button" data-copy="ahsansuleman5@gmail.com">Copy</button></li>
           <li><a href="tel:+923342058374">+92 334 205 8374</a></li>
           <li>Karimabad, Karachi</li>
         </ul>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:ahsansuleman5@gmail.com">Email Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahsansuleman5@gmail.com&amp;su=Project%20enquiry" target="_blank" rel="noopener">Email Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -469,6 +473,14 @@
     d.addEventListener('click', function (e) { if (e.target === d) shut(); });
     d.addEventListener('close', function () { frame.innerHTML = ''; open.focus(); if (bg && document.querySelector('.reel-pause').getAttribute('aria-pressed') !== 'true') { var p = bg.play(); if (p && p.catch) p.catch(function () {}); } });
   })();
+  // Copy: puts the address on the clipboard and says so on the button
+  document.querySelectorAll('.copy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copy, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { prompt('Copy the email address:', t); });
+      else prompt('Copy the email address:', t);
+    });
+  });
   // the property reels: a press swaps the still for Google Drive's own player
   document.querySelectorAll('.film__play').forEach(function (b) {
     b.addEventListener('click', function () {
