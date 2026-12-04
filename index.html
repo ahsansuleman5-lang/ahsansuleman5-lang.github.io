@@ -121,6 +121,34 @@
   .reel-dialog__close { position: absolute; top: -52px; right: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
     border: 1px solid rgb(241 239 233 / .3); background: rgb(11 17 19 / .7); color: #f1efe9; }
   .reel-dialog__close svg { width: 18px; height: 18px; }
+  /* the profile's see-through background: glows drift, the film strips glide, all faint and under the words */
+  #profile { position: relative; overflow: hidden; isolation: isolate; }
+  #profile > .wrap { position: relative; z-index: 1; }
+  .bgfx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .bgfx__glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .28; }
+  .bgfx__glow--a { background: radial-gradient(circle, #34c38f, transparent 62%); left: -18vmax; top: -22vmax; animation: bgfx-drift-a 22s ease-in-out infinite alternate; }
+  .bgfx__glow--b { background: radial-gradient(circle, #8a3a1f, transparent 62%); right: -20vmax; bottom: -26vmax; animation: bgfx-drift-b 26s ease-in-out infinite alternate; }
+  @keyframes bgfx-drift-a { to { translate: 22vw 18vh; scale: 1.15; } }
+  @keyframes bgfx-drift-b { to { translate: -24vw -14vh; scale: .9; } }
+  .bgfx__grid { position: absolute; inset: 0; opacity: .35;
+    background: radial-gradient(rgb(241 239 233 / .22) 1px, transparent 1.4px) 0 0 / 28px 28px;
+    -webkit-mask: radial-gradient(ellipse 70% 60% at 50% 55%, #000, transparent 75%); mask: radial-gradient(ellipse 70% 60% at 50% 55%, #000, transparent 75%);
+    animation: bgfx-grid 18s linear infinite; }
+  @keyframes bgfx-grid { to { background-position: 28px 56px; } }
+  .bgfx__strip { position: absolute; left: -10%; width: 120%; height: 150px; padding: 14px 0; opacity: .13; rotate: -7deg;
+    background: #000;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .bgfx__strip::before, .bgfx__strip::after { content: ""; position: absolute; left: 0; right: 0; height: 8px;
+    background: repeating-linear-gradient(90deg, #f1efe9 0 10px, transparent 10px 22px); opacity: .7; }
+  .bgfx__strip::before { top: 3px; } .bgfx__strip::after { bottom: 3px; }
+  .bgfx__strip--1 { top: 14%; }
+  .bgfx__strip--2 { bottom: 6%; rotate: 5deg; }
+  .bgfx__track { display: flex; gap: 8px; width: max-content; height: 100%; animation: bgfx-roll 40s linear infinite; }
+  .bgfx__strip--2 .bgfx__track { animation-direction: reverse; animation-duration: 48s; }
+  .bgfx__track span { width: 176px; height: 100%; flex: none; border-radius: 3px; background-size: cover; background-position: center; filter: grayscale(.3); }
+  @keyframes bgfx-roll { to { translate: -50% 0; } }
+  @media (max-width: 639px) { .bgfx__strip { height: 100px; } .bgfx__track span { width: 118px; } .bgfx__glow { filter: blur(60px); } }
+  @media (prefers-reduced-motion: reduce) { .bgfx * { animation: none !important; } }
   /* motion graphics under the profile: one 8 s loop; the playhead sweeps, each stage lights in turn, the clips
      go from raw grey to graded colour at the last stage, the waveform moves */
   .mg { --loop: 8s; margin-top: var(--s-7); display: grid; gap: var(--s-5); }
@@ -257,6 +285,13 @@
   </section>
 
   <section class="section statement" id="profile" data-moment="word-highlight" aria-labelledby="profile-h">
+    <!-- the see-through background: drifting glows, a dot grid and two film strips of Ahsan's frames -->
+    <div class="bgfx" aria-hidden="true">
+      <div class="bgfx__glow bgfx__glow--a"></div><div class="bgfx__glow bgfx__glow--b"></div>
+      <div class="bgfx__grid"></div>
+      <div class="bgfx__strip bgfx__strip--1"><div class="bgfx__track"><span style="background-image:url(work/faysal.webp)"></span><span style="background-image:url(work/cgi.webp)"></span><span style="background-image:url(work/altitude.webp)"></span><span style="background-image:url(work/ddpost.webp)"></span><span style="background-image:url(work/dog.webp)"></span><span style="background-image:url(work/post1.webp)"></span><span style="background-image:url(work/faysal.webp)"></span><span style="background-image:url(work/cgi.webp)"></span><span style="background-image:url(work/altitude.webp)"></span><span style="background-image:url(work/ddpost.webp)"></span><span style="background-image:url(work/dog.webp)"></span><span style="background-image:url(work/post1.webp)"></span></div></div>
+      <div class="bgfx__strip bgfx__strip--2"><div class="bgfx__track"><span style="background-image:url(work/post1.webp)"></span><span style="background-image:url(work/dog.webp)"></span><span style="background-image:url(work/ddpost.webp)"></span><span style="background-image:url(work/altitude.webp)"></span><span style="background-image:url(work/cgi.webp)"></span><span style="background-image:url(work/faysal.webp)"></span><span style="background-image:url(work/post1.webp)"></span><span style="background-image:url(work/dog.webp)"></span><span style="background-image:url(work/ddpost.webp)"></span><span style="background-image:url(work/altitude.webp)"></span><span style="background-image:url(work/cgi.webp)"></span><span style="background-image:url(work/faysal.webp)"></span></div></div>
+    </div>
     <div class="wrap">
       <h2 id="profile-h" class="t-label">How I make a film</h2>
       <p class="mo-wh__text">I turn scripts and raw footage into finished films: the storyboard, 2D animation in After Effects, the edit in Premiere Pro and <strong>the colour grade</strong> in DaVinci Resolve, delivered on the day it was promised.</p>
