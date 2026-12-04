@@ -149,6 +149,74 @@
   @keyframes bgfx-roll { to { translate: -50% 0; } }
   @media (max-width: 639px) { .bgfx__strip { height: 100px; } .bgfx__track span { width: 118px; } .bgfx__glow { filter: blur(60px); } }
   @media (prefers-reduced-motion: reduce) { .bgfx * { animation: none !important; } }
+  /* work: the see-through background (glows, outlined words scrolling) */
+  #work, footer.closing#contact { position: relative; overflow: hidden; isolation: isolate; }
+  #work > .wrap, footer.closing#contact > .wrap { position: relative; z-index: 1; }
+  .bgw, .bgp { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .bgw__glow--a { background: radial-gradient(circle, #34c38f, transparent 62%); right: -22vmax; top: 10%; opacity: .16; animation: bgfx-drift-b 24s ease-in-out infinite alternate; }
+  .bgw__glow--b { background: radial-gradient(circle, #1d6f74, transparent 62%); left: -24vmax; bottom: 0; opacity: .22; animation: bgfx-drift-a 28s ease-in-out infinite alternate; }
+  .bgw__row { position: absolute; left: 0; display: flex; width: max-content; white-space: nowrap;
+    font: 600 clamp(80px, 11vw, 170px)/1 var(--font-display); letter-spacing: -0.02em; color: transparent;
+    -webkit-text-stroke: 1px rgb(241 239 233 / .13); animation: bgw-roll 70s linear infinite; }
+  .bgw__row span { padding-right: .4em; }
+  .bgw__row--1 { top: 47%; }
+  .bgw__row--2 { top: 90%; animation-direction: reverse; animation-duration: 84s; -webkit-text-stroke-color: rgb(52 195 143 / .14); }
+  @keyframes bgw-roll { to { translate: -50% 0; } }
+  /* footer: a projector beam sweeping slowly, dust rising through the light */
+  .bgp__beam { position: absolute; left: 50%; top: -30%; width: 160vmax; height: 160vmax; translate: -50% 0; opacity: .24; transform-origin: 50% 0;
+    background: conic-gradient(from 165deg at 50% 0, transparent 0deg, rgb(241 239 233 / .55) 14deg, rgb(52 195 143 / .35) 22deg, transparent 32deg);
+    filter: blur(18px); animation: bgp-sweep 14s ease-in-out infinite alternate; }
+  @keyframes bgp-sweep { from { rotate: -16deg; } to { rotate: 16deg; } }
+  .bgp__dust i { position: absolute; left: var(--x); bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #f1efe9; opacity: 0;
+    animation: bgp-rise var(--d) linear infinite; animation-delay: var(--w); }
+  @keyframes bgp-rise { 0% { translate: 0 0; opacity: 0; } 12% { opacity: .5; } 80% { opacity: .35; } 100% { translate: 30px -105vh; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bgw *, .bgp * { animation: none !important; } .bgp__dust { display: none; } }
+  /* the edit screen above the timeline: a program monitor and a colour panel, driven by the playhead */
+  #profile { --h: 2; }
+  @media (max-width: 1023px) { #profile { --hm: 2; } }
+  .ed { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: var(--s-4); }
+  .ed__mon, .ed__panel { border-radius: var(--r-lg); background: #10181b; border: 1px solid rgb(241 239 233 / .08); overflow: hidden; }
+  .ed__bar { display: flex; align-items: center; gap: var(--s-3); padding: 10px 14px; font: 500 12px/1 var(--font-text); color: var(--muted); border-bottom: 1px solid rgb(241 239 233 / .06); }
+  .ed__dot { width: 8px; height: 8px; border-radius: 50%; background: #e14b4b; box-shadow: 0 0 8px #e14b4b; animation: ed-blink 1.2s steps(2) infinite; }
+  @keyframes ed-blink { 50% { opacity: .2; } }
+  .ed__mode { padding: 3px 8px; border-radius: 999px; background: rgb(52 195 143 / .15); color: #34c38f; }
+  .ed__tc { margin-left: auto; color: #f1efe9; font-variant-numeric: tabular-nums; }
+  .ed__screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .ed__shot, .ed__graded { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .ed__shot { filter: grayscale(1) contrast(.85) brightness(.72); transition: transform .5s linear; }
+  .ed__graded { clip-path: inset(0 0 0 100%); filter: saturate(1.25) contrast(1.08); }
+  .ed__wipe { position: absolute; top: 0; bottom: 0; width: 2px; left: 100%; background: #f1efe9; box-shadow: 0 0 10px #000; opacity: 0; }
+  .ed__wipe::after { content: "Before  |  After"; position: absolute; top: 10px; left: 50%; translate: -50% 0; white-space: nowrap; padding: 3px 8px; border-radius: 4px; background: rgb(11 17 19 / .75); color: #f1efe9; font: 600 11px/1.2 var(--font-text); }
+  .ed__sb { position: absolute; inset: 6%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; opacity: 0; transition: opacity .3s; }
+  .ed__sb span { position: relative; background-size: cover; background-position: center; border: 2px solid #f1efe9; filter: grayscale(1) contrast(1.9) brightness(1.15); }
+  .ed__sb b { position: absolute; left: 4px; top: 4px; padding: 1px 5px; background: #f1efe9; color: #0b1113; font: 600 10px/1.4 var(--font-text); }
+  .ed__path { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; fill: none; stroke: #34c38f; stroke-width: .5; stroke-dasharray: 1.4 1.2; vector-effect: non-scaling-stroke; }
+  .ed__kf { position: absolute; width: 12px; height: 12px; rotate: 45deg; background: #34c38f; border: 2px solid #0b1113; opacity: 0; }
+  .ed__kf--a { left: 11%; top: 77%; } .ed__kf--b { left: 87%; top: 23%; }
+  .ed__title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; color: #f1efe9; font: 600 clamp(18px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: .18em; white-space: nowrap; text-shadow: 0 2px 20px #000; opacity: 0; transition: opacity .25s, letter-spacing .9s cubic-bezier(.16, 1, .3, 1); }
+  .ed__title.is-on { opacity: 1; letter-spacing: .04em; }
+  .ed__lower { position: absolute; left: 6%; bottom: 10%; display: grid; padding: 8px 14px 8px 12px; border-left: 4px solid #34c38f; background: rgb(11 17 19 / .82); color: #f1efe9; transform: translateX(-120%); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .ed__lower b { font: 600 14px/1.3 var(--font-text); } .ed__lower span { font: 400 11px/1.3 var(--font-text); color: #a3adad; }
+  .ed__lower.is-on { transform: none; }
+  .ed__safe { position: absolute; inset: 7% 5%; border: 1px dashed rgb(241 239 233 / .22); pointer-events: none; }
+  .ed__cut { position: absolute; inset: 0; background: #f1efe9; opacity: 0; }
+  .ed__cut.is-flash { animation: ed-flash .25s ease-out; }
+  @keyframes ed-flash { from { opacity: .35; } to { opacity: 0; } }
+  .ed__transport { display: flex; align-items: center; justify-content: center; gap: var(--s-5); padding: 8px 14px; color: var(--muted); font-size: 13px; border-top: 1px solid rgb(241 239 233 / .06); }
+  .ed__play { color: #34c38f; } .ed__clip { position: absolute; right: 14px; font: 500 11px/1 var(--font-text); font-style: normal; }
+  .ed__mon { position: relative; }
+  .ed__panel { padding: 14px; display: grid; gap: 12px; align-content: start; }
+  .ed__ph { font: 600 12px/1 var(--font-text); color: #f1efe9; }
+  .ed__sl { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: 8px; font: 500 11px/1 var(--font-text); color: var(--muted); }
+  .ed__sl > div { position: relative; height: 4px; border-radius: 2px; background: rgb(241 239 233 / .12); }
+  .ed__sl i { position: absolute; top: 50%; left: var(--v, 50%); width: 10px; height: 10px; border-radius: 50%; background: #f1efe9; translate: -50% -50%; }
+  .ed__sl b { text-align: right; color: #f1efe9; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ed__wheel { position: relative; justify-self: center; width: 78px; height: 78px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0, transparent 62%), conic-gradient(red, yellow, lime, cyan, blue, magenta, red); opacity: .85; }
+  .ed__wheel i { position: absolute; left: var(--wx, 50%); top: var(--wy, 50%); width: 10px; height: 10px; border-radius: 50%; border: 2px solid #0b1113; background: #f1efe9; translate: -50% -50%; }
+  .ed__scope { display: flex; align-items: flex-end; gap: 2px; height: 44px; padding: 4px; border-radius: 6px; background: #0b1113; }
+  .ed__scope i { flex: 1; height: var(--sh, 30%); border-radius: 1px; background: linear-gradient(#34c38f, rgb(52 195 143 / .2)); transition: height .3s; }
+  @media (max-width: 1023px) { .ed { grid-template-columns: minmax(0, 1fr); } .ed__panel { display: none; } }
   /* motion graphics under the profile: one 8 s loop; the playhead sweeps, each stage lights in turn, the clips
      go from raw grey to graded colour at the last stage, the waveform moves */
   .mg { --loop: 8s; margin-top: var(--s-7); display: grid; gap: var(--s-5); }
@@ -303,6 +371,33 @@
           <div class="mg__stage" style="--i:2"><img src="assets/icons/tools/premiere.svg" alt=""><span>Edit</span></div>
           <div class="mg__stage" style="--i:3"><b class="mg__dr">DR</b><span>Colour grade</span></div>
         </div>
+        <div class="ed" aria-hidden="true">
+          <div class="ed__mon">
+            <div class="ed__bar"><span class="ed__dot"></span>Program: Showreel <span class="ed__mode">Storyboard</span><span class="ed__tc">00:00:00:00</span></div>
+            <div class="ed__screen">
+              <div class="ed__shot"></div>
+              <div class="ed__graded"></div>
+              <div class="ed__wipe"></div>
+              <div class="ed__sb"><span style="background-image:url(work/faysal.webp)"><b>01</b></span><span style="background-image:url(work/cgi.webp)"><b>02</b></span><span style="background-image:url(work/altitude.webp)"><b>03</b></span><span style="background-image:url(work/ddpost.webp)"><b>04</b></span><span style="background-image:url(work/dog.webp)"><b>05</b></span><span style="background-image:url(work/post1.webp)"><b>06</b></span></div>
+              <svg class="ed__path" viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M12 44 C 30 10, 60 50, 88 14" /></svg>
+              <i class="ed__kf ed__kf--a"></i><i class="ed__kf ed__kf--b"></i>
+              <div class="ed__title">AHSAN SULEMAN</div>
+              <div class="ed__lower"><b>Ahsan Suleman</b><span>2D animator and video editor</span></div>
+              <div class="ed__safe"></div>
+              <div class="ed__cut"></div>
+            </div>
+            <div class="ed__transport"><span>&#9198;</span><span class="ed__play">&#9654;</span><span>&#9197;</span><em class="ed__clip">faysal.mp4</em></div>
+          </div>
+          <div class="ed__panel">
+            <p class="ed__ph">Lumetri Color</p>
+            <div class="ed__sl" data-k="exp"><span>Exposure</span><div><i></i></div><b>0.0</b></div>
+            <div class="ed__sl" data-k="con"><span>Contrast</span><div><i></i></div><b>0</b></div>
+            <div class="ed__sl" data-k="tmp"><span>Temperature</span><div><i></i></div><b>0</b></div>
+            <div class="ed__sl" data-k="sat"><span>Saturation</span><div><i></i></div><b>0</b></div>
+            <div class="ed__wheel"><i></i></div>
+            <div class="ed__scope"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
         <div class="mg__deck">
           <div class="mg__ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span></div>
           <div class="mg__track mg__track--v2"><em>V2</em><div class="mg__lane"><div class="mg__title" style="left:4%;width:20%">Title<i></i><i></i></div><div class="mg__title" style="left:52%;width:26%">Lower third<i></i><i></i><i></i></div></div></div>
@@ -315,6 +410,12 @@
   </section>
 
   <section class="section g2" id="work" aria-labelledby="work-h">
+    <!-- see-through background: drifting glows and two rows of outlined words scrolling slowly -->
+    <div class="bgw" aria-hidden="true">
+      <div class="bgfx__glow bgw__glow--a"></div><div class="bgfx__glow bgw__glow--b"></div>
+      <div class="bgw__row bgw__row--1"><span>Animation • Editing • Colour grading • Motion graphics • Animation • Editing • Colour grading • Motion graphics • </span><span>Animation • Editing • Colour grading • Motion graphics • Animation • Editing • Colour grading • Motion graphics • </span></div>
+      <div class="bgw__row bgw__row--2"><span>Animation • Editing • Colour grading • Motion graphics • Animation • Editing • Colour grading • Motion graphics • </span><span>Animation • Editing • Colour grading • Motion graphics • Animation • Editing • Colour grading • Motion graphics • </span></div>
+    </div>
     <div class="wrap">
       <div class="group">
         <div class="section-head">
@@ -435,6 +536,8 @@
 </main>
 
 <footer class="footer closing footer--dark ground-inverse grad g2m" id="contact" aria-labelledby="close-h">
+  <!-- see-through background: a projector beam sweeping, dust rising through it -->
+  <div class="bgp" aria-hidden="true"><div class="bgp__beam"></div><div class="bgp__dust"><i style="--x:59%;--d:14.8s;--w:-2.3s;--s:3px"></i><i style="--x:59%;--d:11.6s;--w:-6.6s;--s:2px"></i><i style="--x:67%;--d:11.3s;--w:-6.2s;--s:2px"></i><i style="--x:14%;--d:11.0s;--w:-13.7s;--s:4px"></i><i style="--x:90%;--d:12.7s;--w:-6.5s;--s:3px"></i><i style="--x:59%;--d:12.9s;--w:-6.2s;--s:2px"></i><i style="--x:81%;--d:7.1s;--w:-7.5s;--s:2px"></i><i style="--x:6%;--d:8.7s;--w:-12.1s;--s:2px"></i><i style="--x:61%;--d:9.9s;--w:-6.5s;--s:2px"></i><i style="--x:68%;--d:9.1s;--w:-11.3s;--s:2px"></i><i style="--x:86%;--d:7.8s;--w:-5.5s;--s:3px"></i><i style="--x:72%;--d:16.0s;--w:-2.6s;--s:3px"></i><i style="--x:42%;--d:13.8s;--w:-7.8s;--s:2px"></i><i style="--x:10%;--d:12.1s;--w:-14.3s;--s:2px"></i><i style="--x:39%;--d:10.5s;--w:-0.7s;--s:2px"></i><i style="--x:29%;--d:8.9s;--w:-1.4s;--s:3px"></i><i style="--x:50%;--d:15.8s;--w:-9.6s;--s:2px"></i><i style="--x:74%;--d:12.7s;--w:-3.5s;--s:3px"></i><i style="--x:45%;--d:7.8s;--w:-10.7s;--s:3px"></i><i style="--x:17%;--d:8.2s;--w:-4.7s;--s:2px"></i><i style="--x:9%;--d:11.2s;--w:-8.2s;--s:4px"></i><i style="--x:26%;--d:11.0s;--w:-12.9s;--s:2px"></i><i style="--x:55%;--d:12.8s;--w:-14.1s;--s:3px"></i><i style="--x:29%;--d:7.0s;--w:-2.2s;--s:4px"></i><i style="--x:40%;--d:16.0s;--w:-15.7s;--s:2px"></i><i style="--x:52%;--d:16.0s;--w:-6.4s;--s:4px"></i><i style="--x:14%;--d:7.4s;--w:-13.7s;--s:3px"></i><i style="--x:35%;--d:7.1s;--w:-6.2s;--s:3px"></i><i style="--x:51%;--d:7.7s;--w:-14.6s;--s:4px"></i><i style="--x:83%;--d:9.2s;--w:-6.4s;--s:3px"></i><i style="--x:81%;--d:11.1s;--w:-0.7s;--s:3px"></i><i style="--x:75%;--d:8.2s;--w:-9.8s;--s:2px"></i><i style="--x:41%;--d:15.2s;--w:-2.9s;--s:2px"></i><i style="--x:94%;--d:8.7s;--w:-4.2s;--s:4px"></i></div></div>
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
@@ -645,6 +748,49 @@
       tc.textContent = '00:00:' + pad(sec) + ':' + pad(fr);
       requestAnimationFrame(tick);
     })(t0);
+  })();
+  // the edit screen: reads where the playhead is on the timeline and shows that stage in the monitor
+  (function () {
+    var deck = document.querySelector('.mg__deck'), head = document.querySelector('.mg__head'), ed = document.querySelector('.ed');
+    if (!deck || !head || !ed) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lane = deck.querySelector('.mg__clips'), clips = [].slice.call(lane.children), titles = [].slice.call(deck.querySelectorAll('.mg__title'));
+    var shot = ed.querySelector('.ed__shot'), graded = ed.querySelector('.ed__graded'), wipe = ed.querySelector('.ed__wipe'), sb = ed.querySelector('.ed__sb'),
+        path = ed.querySelector('.ed__path'), kfs = ed.querySelectorAll('.ed__kf'), title = ed.querySelector('.ed__title'), lower = ed.querySelector('.ed__lower'),
+        cut = ed.querySelector('.ed__cut'), mode = ed.querySelector('.ed__mode'), clipName = ed.querySelector('.ed__clip'), tc = ed.querySelector('.ed__tc'),
+        sl = {}, wheel = ed.querySelector('.ed__wheel'), scope = [].slice.call(ed.querySelectorAll('.ed__scope i'));
+    ed.querySelectorAll('.ed__sl').forEach(function (e) { sl[e.dataset.k] = e; });
+    var names = ['faysal', 'cgi', 'altitude', 'post1', 'dog'], stages = ['Storyboard', '2D animation', 'Edit', 'Colour grade'], last = -1, lastStage = -1;
+    var setSl = function (k, v, txt) { sl[k].style.setProperty('--v', v + '%'); sl[k].querySelector('b').textContent = txt; };
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var frame = function () {
+      var lr = lane.getBoundingClientRect(), hx = head.getBoundingClientRect().left + 1;
+      var p = Math.min(1, Math.max(0, (hx - lr.left) / lr.width)), stage = Math.min(3, Math.floor(p * 4)), sp = p * 4 - stage;
+      var ms = p * 8000; tc.textContent = '00:00:' + pad(Math.floor(ms / 1000)) + ':' + pad(Math.floor((ms % 1000) / 40));
+      var idx = clips.findIndex(function (c) { var r = c.getBoundingClientRect(); return hx >= r.left && hx <= r.right; }); if (idx < 0) idx = 0;
+      if (idx !== last) { var bg = clips[idx].style.backgroundImage; shot.style.backgroundImage = bg; graded.style.backgroundImage = bg; clipName.textContent = names[idx] + '.mp4';
+        if (stage === 2) { cut.classList.remove('is-flash'); void cut.offsetWidth; cut.classList.add('is-flash'); } last = idx; }
+      if (stage !== lastStage) { mode.textContent = stages[stage]; lastStage = stage; }
+      // storyboard: the panel grid; 2D animation: the frame moves along its keyframed path; edit: cuts; grade: before/after wipe
+      sb.style.opacity = stage === 0 ? 1 : 0;
+      var anim = stage === 1;
+      path.style.opacity = anim ? 1 : 0; kfs.forEach(function (k) { k.style.opacity = anim ? 1 : 0; });
+      shot.style.transform = anim ? 'scale(' + (1.05 + sp * .25) + ') translate(' + (-6 + sp * 12) + '%,' + (5 - sp * 10) + '%)' : 'none';
+      var w = stage === 3 ? Math.min(1, sp * 1.4) : 0;
+      graded.style.clipPath = 'inset(0 0 0 ' + (100 - w * 100) + '%)'; wipe.style.left = (100 - w * 100) + '%'; wipe.style.opacity = stage === 3 && w < 1 ? 1 : 0;
+      var on = function (t) { var r = t.getBoundingClientRect(); return hx >= r.left && hx <= r.right; };
+      title.classList.toggle('is-on', on(titles[0])); lower.classList.toggle('is-on', on(titles[1]));
+      // the colour panel: sliders settle while editing, saturation and warmth come up in the grade
+      setSl('exp', 50 + (stage >= 2 ? 8 : Math.sin(p * 20) * 6), (stage >= 2 ? '+0.4' : (Math.sin(p * 20) * 0.5).toFixed(1)));
+      setSl('con', stage >= 3 ? 50 + w * 18 : 50, '' + Math.round(stage >= 3 ? w * 25 : 0));
+      setSl('tmp', stage >= 3 ? 50 + w * 14 : 50, '' + Math.round(stage >= 3 ? w * 12 : 0));
+      setSl('sat', stage >= 3 ? 30 + w * 45 : 30, '' + Math.round(stage >= 3 ? 80 + w * 45 : 0));
+      var a = p * Math.PI * 4; wheel.style.setProperty('--wx', (50 + Math.cos(a) * (stage >= 3 ? 26 : 8)) + '%'); wheel.style.setProperty('--wy', (50 + Math.sin(a) * (stage >= 3 ? 26 : 8)) + '%');
+      scope.forEach(function (b, i) { b.style.setProperty('--sh', (20 + 70 * Math.abs(Math.sin(i * .7 + p * 9)) * (stage >= 3 ? 1 : .6)) + '%'); });
+      if (!calm) requestAnimationFrame(frame);
+    };
+    shot.style.backgroundImage = clips[0].style.backgroundImage; graded.style.backgroundImage = clips[0].style.backgroundImage;
+    requestAnimationFrame(frame);
   })();
   // the property reels: a press swaps the still for Google Drive's own player
   document.querySelectorAll('.film__play').forEach(function (b) {
