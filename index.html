@@ -94,10 +94,23 @@
   .copy-btn { height: 36px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid rgb(241 239 233 / .35); background: rgb(11 17 19 / .5); color: #f1efe9; font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
   .copy-btn:hover { border-color: #34c38f; color: #34c38f; }
   @media (max-width: 639px) { .copy-btn { height: 44px; } }
-  .contact-form { max-width: 760px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact-form .field label { color: var(--ink); }
-  .contact-form .field :is(input, textarea) { background: rgb(11 17 19 / .55); border-color: rgb(241 239 233 / .25); color: #f1efe9; }
-  .contact-form textarea { min-height: 110px; }
+  /* the contact form (its own script below): two columns, errors under their fields, nothing overlaps */
+  .cform { --error: #ff8a7a; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-4); align-items: start; max-width: 760px; }
+  .cform > :is(.field--full, .btn-row, p) { grid-column: 1 / -1; }
+  .cform .field { align-content: start; }
+  .cform .field label { color: var(--ink); }
+  .cform .field :is(input, textarea) { background: rgb(11 17 19 / .55); border-color: rgb(241 239 233 / .25); color: #f1efe9; }
+  .cform .field :is(input, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
+  .cform .field__error { color: var(--error); }
+  .cform .field__error::before { background: var(--error); color: #0b1113; }
+  .cform textarea { min-height: 110px; }
+  .cform .form__status { min-height: 1.5em; font-size: var(--t-small); }
+  .cform .form__status.is-ok { color: #34c38f; } .cform .form__status.is-bad { color: var(--error); }
+  .cform button[disabled] { opacity: .7; cursor: progress; }
+  @media (max-width: 639px) { .cform { grid-template-columns: minmax(0, 1fr); } }
+  /* the contact section grows with the form (errors, the sent line) instead of running into the footer links */
+  footer.closing#contact { height: auto; min-height: 100vh; min-height: 100svh; }
+  footer.closing#contact > .wrap { height: auto; }
   .hero__reel { opacity: .26 !important; }
   /* the full showreel in a dialog */
   .reel-dialog { width: min(1100px, 92vw); padding: 0; border: 0; border-radius: var(--r-lg); background: #000; overflow: visible; }
@@ -343,7 +356,7 @@
         </ul>
       </div>
       <!-- the message form: sent by FormSubmit to Ahsan's inbox (the first message asks him once, by email, to confirm the form) -->
-      <form class="form contact-form" id="message" action="https://formsubmit.co/ahsansuleman5@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/ahsansuleman5@gmail.com" data-sent="Your message is sent. Ahsan will reply by email." data-failed="Not sent: the connection failed. Your words are still here; try again." novalidate>
+      <form class="cform contact-form" id="message" action="https://formsubmit.co/ahsansuleman5@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/ahsansuleman5@gmail.com" data-sent="Your message is sent. Ahsan will reply by email." data-failed="Not sent: the connection failed. Your words are still here; try again." novalidate>
         <input type="hidden" name="_subject" value="New message from your portfolio site">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -502,6 +515,34 @@
       else prompt('Copy the email address:', t);
     });
   });
+  // the contact form: checks each field, sends to Ahsan's inbox, never hangs (15 s at most), keeps what was typed on a failure
+  (function () {
+    var f = document.getElementById('message'); if (!f) return;
+    var st = f.querySelector('[data-form-status]'), btn = f.querySelector('[type="submit"]');
+    var fields = [].slice.call(f.querySelectorAll('input[required], textarea[required]'));
+    var say = function (t, cls) { st.textContent = t; st.className = 'form__status' + (cls ? ' ' + cls : ''); };
+    var check = function (el) {
+      var ok = el.value.trim() !== '' && el.checkValidity(), err = document.getElementById(el.getAttribute('aria-describedby'));
+      if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+      if (err) err.hidden = ok; return ok;
+    };
+    fields.forEach(function (el) { el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(el); }); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = fields.filter(function (el) { return !check(el); });
+      if (bad.length) { say(bad.length === 1 ? '1 field to fix.' : bad.length + ' fields to fix.', 'is-bad'); bad[0].focus(); return; }
+      var ctl = 'AbortController' in window ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      btn.disabled = true; btn.textContent = 'Sending…'; say('');
+      fetch(f.dataset.endpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && String(d.success) === 'true'; }); })
+        .then(function (sent) {
+          if (sent) { f.reset(); say(f.dataset.sent, 'is-ok'); }
+          else say('Not sent this time. Please email ahsansuleman5@gmail.com or try again in a minute.', 'is-bad');
+        })
+        .catch(function () { say('Not sent: the connection was too slow. Your words are still here; try again, or email ahsansuleman5@gmail.com.', 'is-bad'); })
+        .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send message'; });
+    });
+  })();
   // the property reels: a press swaps the still for Google Drive's own player
   document.querySelectorAll('.film__play').forEach(function (b) {
     b.addEventListener('click', function () {
