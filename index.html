@@ -81,6 +81,15 @@
   .hero.grad .ly-float { background: var(--p-inv-surface); color: var(--p-inv-ink); border-color: rgb(244 241 236 / .16); }
   #work .panel { --p-h: 440px; position: relative; overflow: hidden; background: #1b2a2b; }
   #work .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* the showreel behind the intro: faint, under the words and the portrait */
+  .hero__reel { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: .2; pointer-events: none; }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .reel-pause { position: absolute; z-index: 2; right: var(--s-5); bottom: var(--s-5); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid rgb(241 239 233 / .3); background: rgb(11 17 19 / .6); color: #f1efe9; }
+  .reel-pause svg { width: 14px; height: 14px; }
+  .reel-pause .i-play, .reel-pause[aria-pressed="true"] .i-pause { display: none; }
+  .reel-pause[aria-pressed="true"] .i-play { display: block; }
+  @media (max-width: 1023px) { .reel-pause { right: var(--s-3); bottom: var(--s-3); } }
   /* the profile statement runs the full width of the page */
   #profile .mo-wh__text { max-width: none; font-size: clamp(28px, 3.3vw, 58px); line-height: 1.14; text-wrap: pretty; }
   #films .panel { --p-h: 480px; position: relative; overflow: hidden; background: #000; }
@@ -158,6 +167,9 @@
 
 <main id="top">
   <section class="hero hero--split ground-inverse grad" data-enter aria-labelledby="hero-h">
+    <!-- the showreel: a wall of Ahsan's own clips, faint behind the intro -->
+    <video class="hero__reel" src="work/showreel.mp4" poster="work/showreel.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <button class="reel-pause" type="button" aria-pressed="false" aria-label="Pause showreel"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>6 years in animation and editing</p>
@@ -419,6 +431,14 @@
     };
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
     addEventListener('resize', draw); draw();
+  })();
+  // the showreel: plays muted behind the intro; the button pauses it; reduced motion keeps it still
+  (function () {
+    var v = document.querySelector('.hero__reel'), b = document.querySelector('.reel-pause');
+    if (!v || !b) return;
+    var set = function (paused) { b.setAttribute('aria-pressed', String(paused)); b.setAttribute('aria-label', paused ? 'Play showreel' : 'Pause showreel'); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); set(true); }
+    b.addEventListener('click', function () { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); set(false); } else { v.pause(); set(true); } });
   })();
   // the property reels: a press swaps the still for Google Drive's own player
   document.querySelectorAll('.film__play').forEach(function (b) {
