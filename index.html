@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahsan Suleman: 2D animator and video editor in Karachi</title>
+<meta name="description" content="Portfolio and CV of Ahsan Suleman, who animates, cuts and colour-grades ads, property reels and social posts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahsan Suleman: 2D animator and video editor in Karachi">
+<meta property="og:description" content="Ads, property reels and social posts, animated in After Effects, cut in Premiere Pro, graded in DaVinci Resolve.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/ahsan-icon.png" type="image/png">
+<meta name="theme-color" content="#0b1113">
+<!-- <link rel="canonical" href="https://[Ahsan's domain, once he has one]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  /* black theme (Ahsan's ask): near-black grounds, light ink, one green action */
+  --p-bg: #0b1113; --p-surface: #141c1f; --p-ink: #f1efe9; --p-muted: #a3adad;
+  --p-accent: #34c38f; --p-accent-ink: #06120d; --p-action: #34c38f; --p-action-ink: #06120d;
+  --p-inv-bg: #10262a; --p-inv-surface: #1a2c30; --p-inv-ink: #f4f1ec; --p-inv-muted: #a9b1b0;
+  --p-inv-accent: #34c38f; --p-inv-accent-ink: #06120d; --p-inv-action: #34c38f; --p-inv-action-ink: #06120d;
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-text: "Poppins", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.025em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the gradient grounds Ahsan asked for (the rust-to-teal of his portrait's backdrop and the
+     dark teal of his CV), the work tiles' frame height and play control -->
+<style>
+  /* scroll animation (Ahsan's ask: next level, replaying both ways). Each block comes in from the side the
+     visitor scrolls from and resets when it leaves, so it plays again going down or up */
+  html.rv-on .rv { opacity: 0; transform: translate3d(var(--tx, 0), var(--ty, 48px), 0); filter: blur(6px);
+    transition: opacity 650ms ease, transform 900ms cubic-bezier(.16, 1, .3, 1), filter 700ms ease; transition-delay: var(--d, 0ms); }
+  html.rv-on .rv.rv--side { --tx: -56px; --ty: 0px; }
+  html.rv-on .rv.rv--pop { transform: translate3d(0, var(--ty, 48px), 0) scale(.6) rotate(-8deg); transition-timing-function: ease, cubic-bezier(.34, 1.56, .64, 1), ease; }
+  /* the work tiles: the card rises, and its film opens upward from the foot like a shutter */
+  html.rv-on .rv.rv--wipe { transform: translate3d(0, var(--ty, 48px), 0) scale(.94); transition-duration: 650ms, 1000ms, 800ms; }
+  html.rv-on .rv.rv--wipe > .panel { clip-path: inset(100% 0 0 0 round var(--r-lg)); transition: clip-path 1100ms cubic-bezier(.77, 0, .18, 1); transition-delay: calc(var(--d, 0ms) + 120ms); }
+  html.rv-on .rv.rv--wipe.in > .panel { clip-path: inset(0 0 0 0 round var(--r-lg)); }
+  html.rv-on .rv.in { opacity: 1; transform: none; filter: none; }
+  /* headings rise word by word out of their own masks */
+  .rv-words .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+  .rv-words .wi { display: inline-block; transform: translateY(var(--wy, 110%)); transition: transform 900ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 55ms); }
+  .rv-words.in .wi { transform: none; }
+  /* the gradient drifts slowly; the contact button carries a light that sweeps across it */
+  .grad { background-size: 180% 180%; animation: grad-drift 16s ease-in-out infinite alternate; }
+  @keyframes grad-drift { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+  #contact .btn--xl { overflow: hidden; }
+  #contact .btn--xl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / .45) 50%, transparent 80%);
+    transform: translateX(-120%); animation: shine 3.6s ease-in-out infinite; pointer-events: none; }
+  @keyframes shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  /* how far down the page: a green bar under the menu */
+  .scroll-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #34c38f; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html.rv-on .rv, html.rv-on .rv > .panel, .rv-words .wi { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+    .grad, #contact .btn--xl::before { animation: none; }
+  }
+  /* the menu word of the section on screen: a green line under it */
+  .nav__link.is-here { color: #34c38f; }
+  .nav__link.is-here::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 3px; border-radius: 2px; background: #34c38f; }
+  .hero h1 { font-size: calc(var(--ly-h1) * .88); }   /* Poppins runs wider: three lines, as the hero asks */
+  .grad { --muted: #c3cbc9; background: linear-gradient(118deg, #4a2316 0%, #22272a 40%, #0e3437 72%, #0f5257 100%); }
+  .hero.grad .hero__media { background: #1b2a2b; }
+  .hero.grad .ly-float { background: var(--p-inv-surface); color: var(--p-inv-ink); border-color: rgb(244 241 236 / .16); }
+  #work .panel { --p-h: 440px; position: relative; overflow: hidden; background: #1b2a2b; }
+  #work .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .work__play { position: absolute; left: var(--s-4); bottom: var(--s-4); width: 48px; height: 48px; border-radius: 50%;
+    border: 0; background: #f1efe9; color: #0b1113; display: grid; place-items: center; cursor: pointer; }
+  .work__play svg { width: 16px; height: 16px; }
+  .work__play .i-pause, .work__play[aria-pressed="true"] .i-play { display: none; }
+  .work__play[aria-pressed="true"] .i-pause { display: block; }
+  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); list-style: none; padding: 0; margin: 0; }
+  .tools li { display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--t-small); }
+  .ic { display: inline-block; flex: none; height: var(--ic-s); width: auto; max-width: none; vertical-align: middle; object-fit: contain; }
+  .tools .ic { --ic-s: 72px; }
+  #career .tools-panel { --p-h: auto; background: var(--p-bg); border: 1px solid rgb(241 239 233 / .08); border-radius: var(--r-lg); padding: var(--s-6); }
+  .tools-note { margin: var(--s-5) 0 0; }
+  #career .rows__name small { display: block; margin-top: var(--s-1); font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 46ch; }
+  #career .t-label { margin-bottom: var(--s-3); }
+  .career__group { margin-top: var(--s-7); }
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); font-size: var(--t-lead); }
+  .contact-list a { color: inherit; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #work .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #work .grid > .card { grid-column: auto; } #work .panel { --p-h: 260px; } #work .card p { display: none; }
+    .career__group { margin-top: var(--s-6); }
+    #work .group + .group { margin-top: var(--s-6); }
+    #career .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #career .grid > div { grid-column: auto; }
+    .tools .ic { --ic-s: 48px; } .tools-panel { padding: var(--s-5); }
+  }
+  @media (max-width: 400px) { .nav__actions .btn { display: none; } }
+  @media (max-width: 639px) {
+    #work .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #work .grid > .card { grid-column: auto; }
+    #work .panel { --p-h: 196px; }
+    #work .card p { display: none; }
+    #career { --hm: 2; }
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #career .rows li { display: block; }
+    #career .rows__value { display: block; width: 100%; margin-top: var(--s-1); padding: 0; text-align: left; }
+    #career .tools-panel { background: none; border: 0; padding: 0; }
+    .contact-list a { display: block; width: 100%; }
+    .tools-panel { background: none; padding: 0; }
+    .tools li { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<!-- type: service (site-kind other): Ahsan Suleman's own CV and portfolio site
+     deal: hero split, nav nav-centre, close close-type (close-photo dealt, no second photograph of Ahsan: dealt again),
+     footer footer-dark (footer-visit dealt, no door to visit: dealt again), rhythm space, buttons solid, mark arc,
+     palette: the client's own colours through start.mjs brand (his CV's dark teal #10262a, accent #0f5257),
+     type host; grounds: the gradient Ahsan asked for on the hero and the contact footer (his portrait's
+     rust-to-teal backdrop), flat elsewhere.
+     moments: word-highlight on #profile (photo-chapters dealt first, no wide photographs: dealt again)
+     plan: hero (1) · profile statement (1) · work, six of his own pieces (2) · career (1) · contact footer (1) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#profile">Profile</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#career">Career</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:ahsansuleman5@gmail.com">Email Ahsan</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split ground-inverse grad" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>6 years in animation and editing</p>
+        <h1 id="hero-h">2D animator and video editor in Karachi</h1>
+        <p class="hero__lead">I&rsquo;m Ahsan Suleman. I animate, cut and colour-grade ads, property reels and social posts in After Effects, Premiere Pro and DaVinci Resolve.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:ahsansuleman5@gmail.com">Email Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="img/ahsan-1024.webp" srcset="img/ahsan-480.webp 480w, img/ahsan-720.webp 720w, img/ahsan-1024.webp 1024w" sizes="(min-width: 1024px) 628px, 100vw" alt="Ahsan Suleman in a dark three-piece suit, smiling" style="--ly-pos: 50% 18%; --ly-pos-phone: 50% 14%" fetchpriority="high" data-source="client" data-subject="Ahsan Suleman">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Now</span><span>Since Dec 2022</span></div>
+          <div class="ly-float__title">2D animator and editor at Virtue Xolutions</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="profile" data-moment="word-highlight" aria-labelledby="profile-h">
+    <div class="wrap">
+      <h2 id="profile-h" class="t-label">How I make a film</h2>
+      <p class="mo-wh__text">I turn scripts and raw footage into finished films: the storyboard, 2D animation in After Effects, the edit in Premiere Pro and <strong>the colour grade</strong> in DaVinci Resolve, delivered on the day it was promised.</p>
+    </div>
+  </section>
+
+  <section class="section g2" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="work-h">Selected work. <span class="muted">Press play on any piece.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--open span-4">
+            <h3>Faysal Bank youth ad film</h3>
+            <p>Social ad, CGI and compositing</p>
+            <div class="panel"><video src="work/faysal.mp4" poster="work/faysal.webp" muted playsinline loop preload="none" aria-label="Faysal Bank ad: a young man surfs a glowing phone through a blue city"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Faysal Bank ad"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
+          </article>
+          <article class="card card--open span-4">
+            <h3>Zalmi Cola launch ad film</h3>
+            <p>3D product ad over a city crowd</p>
+            <div class="panel"><video src="work/cgi.mp4" poster="work/cgi.webp" muted playsinline loop preload="none" aria-label="Three Zalmi drink cans lit from behind, a crowd at their foot"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Zalmi Cola ad"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
+          </article>
+          <article class="card card--open span-4">
+            <h3>Altitude restaurant reel</h3>
+            <p>Food reel, edit and colour grade</p>
+            <div class="panel"><video src="work/altitude.mp4" poster="work/altitude.webp" muted playsinline loop preload="none" aria-label="A hand dips flatbread into a sizzling skillet on a marble table"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Altitude reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
+          </article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid">
+          <article class="card card--open span-4">
+            <h3>Deliverydevs security explainer</h3>
+            <p>Motion graphics for a tech firm</p>
+            <div class="panel"><video src="work/ddpost.mp4" poster="work/ddpost.webp" muted playsinline loop preload="none" aria-label="A shield drawn in white lines with the words Strengthen your security posture"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Deliverydevs explainer"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
+          </article>
+          <article class="card card--open span-4">
+            <h3>SF Walk With Me dog post</h3>
+            <p>Kinetic type over a jumping corgi</p>
+            <div class="panel"><video src="work/dog.mp4" poster="work/dog.webp" muted playsinline loop preload="none" aria-label="A corgi jumps under the words Your dog's joy is what we value most"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the dog-walking post"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
+          </article>
+          <article class="card card--open span-4">
+            <h3>Food Bazar burger post</h3>
+            <p>Animated menu post with title build</p>
+            <div class="panel"><video src="work/post1.mp4" poster="work/post1.webp" muted playsinline loop preload="none" aria-label="A crispy chicken burger under stage lights with the title Zinger Bliss"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Food Bazar post"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
+          </article>
+        </div>
+        <p class="work__more"><a class="link" href="https://drive.google.com/drive/folders/1oVj50kupdHbZaK9QWv97U9iuvJyz717f?usp=drive_link" rel="noopener">See all films</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="career" aria-labelledby="career-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="career-h">Career and training. <span class="muted">Two studios since 2019.</span></h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <p class="t-label muted">Experience</p>
+          <ul class="rows">
+            <li><span class="rows__name">2D animator and editor, Virtue Xolutions<small>Animates and edits ads and explainers, grades colour in DaVinci Resolve and works with the strategy and design teams on each story.</small></span><span class="rows__value">Dec 2022 to now</span></li>
+            <li><span class="rows__name">2D animator and editor, Unikrew Production<small>Drew storyboards and took projects from first concept to final delivery, on schedule.</small></span><span class="rows__value">Jun 2019 to Nov 2022</span></li>
+          </ul>
+          <div class="career__group">
+            <p class="t-label muted">Education</p>
+            <ul class="rows">
+              <li><span class="rows__name">Bachelor&rsquo;s in mass communication<small>Virtual University</small></span><span class="rows__value">2025 to now</span></li>
+              <li><span class="rows__name">Intermediate, commerce<small>Govt. National College</small></span><span class="rows__value">2015 to 2017</span></li>
+              <li><span class="rows__name">Matric, science<small>Roots School Network</small></span><span class="rows__value">2012 to 2014</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <p class="t-label muted">Tools</p>
+          <div class="panel tools-panel">
+            <ul class="tools">
+              <li><img class="ic" src="assets/icons/tools/after-effects.svg" alt="" width="72" height="72">After Effects</li>
+              <li><img class="ic" src="assets/icons/tools/premiere.svg" alt="" width="72" height="72">Premiere Pro</li>
+              <li><img class="ic" src="assets/icons/tools/illustrator.svg" alt="" width="72" height="72">Illustrator</li>
+              <li><img class="ic" src="assets/icons/tools/photoshop.svg" alt="" width="72" height="72">Photoshop</li>
+            </ul>
+            <p class="tools-note">Colour grading in DaVinci Resolve. Works in English and Urdu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse grad g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Hire Ahsan for your next film</h2>
+        <ul class="contact-list">
+          <li><a href="mailto:ahsansuleman5@gmail.com">ahsansuleman5@gmail.com</a></li>
+          <li><a href="tel:+923342058374">+92 334 205 8374</a></li>
+          <li>Karimabad, Karachi</li>
+        </ul>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:ahsansuleman5@gmail.com">Email Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
+          <p class="footer__lede">2D animator, video editor and colourist.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#profile">Profile</a></li><li><a href="#work">Work</a></li><li><a href="#career">Career</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://www.linkedin.com/in/ahsan-suleman-758011191" rel="noopener">LinkedIn</a></li><li><a href="https://drive.google.com/drive/folders/1oVj50kupdHbZaK9QWv97U9iuvJyz717f?usp=drive_link" rel="noopener">Google Drive</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Ahsan Suleman</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+  // the menu marks the section on screen: Profile, Work, Career or Contact gets the green line
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.nav__links .nav__link'));
+    var map = links.map(function (a) { return [a, document.querySelector(a.getAttribute('href'))]; }).filter(function (p) { return p[1]; });
+    var mark = function () {
+      var mid = innerHeight * 0.45, on = null;
+      map.forEach(function (p) { var r = p[1].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = p[0]; });
+      links.forEach(function (a) { a.classList.toggle('is-here', a === on); });
+    };
+    addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  })();
+  // scroll animation: every block comes in from the side the page is scrolled from and resets when it leaves,
+  // so it replays scrolling down and scrolling up; headings rise word by word
+  (function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var html = document.documentElement;
+    // headings: each word in its own mask
+    document.querySelectorAll('#work h2, #career h2, #contact h2').forEach(function (h) {
+      h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+      var i = 0;
+      (function walk(node) {
+        [].slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 1) return walk(n);
+          if (n.nodeType !== 3) return;
+          var f = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { f.append(' '); return; }
+            var w = document.createElement('span'), wi = document.createElement('span');
+            w.className = 'w'; w.setAttribute('aria-hidden', 'true'); wi.className = 'wi'; wi.style.setProperty('--i', i++); wi.textContent = part;
+            w.append(wi); f.append(w);
+          });
+          n.replaceWith(f);
+        });
+      })(h);
+      h.classList.add('rv-words');
+    });
+    var groups = [
+      [['#profile .t-label'], ''],
+      [['#work .group:first-child .card'], 'rv--wipe'], [['#work .group + .group .card'], 'rv--wipe'], [['.work__more'], ''],
+      [['#career .span-6:first-child > .t-label', '#career .span-6:first-child > .rows > li'], 'rv--side'],
+      [['#career .career__group > .t-label', '#career .career__group .rows > li'], 'rv--side'],
+      [['#career .start-7 > .t-label', '#career .tools-panel'], ''], [['#career .tools li'], 'rv--pop'], [['#career .tools-note'], ''],
+      [['#contact .contact-list li', '#contact .btn--xl'], ''], [['#contact .closing__links > *'], '']
+    ];
+    var all = [].slice.call(document.querySelectorAll('.rv-words'));
+    groups.forEach(function (g) {
+      [].slice.call(document.querySelectorAll(g[0].join(','))).forEach(function (el, i) {
+        el.classList.add('rv'); if (g[1]) el.classList.add(g[1]);
+        el.style.setProperty('--d', Math.min(i, 6) * 110 + 'ms'); all.push(el);
+      });
+    });
+    html.classList.add('rv-on');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var el = e.target, above = e.boundingClientRect.top < 0;
+        if (e.isIntersecting) { el.classList.add('in'); return; }
+        // it left: set it to come back from that side (from above when the visitor scrolls back up)
+        el.style.setProperty('--ty', above ? '-48px' : '48px');
+        el.style.setProperty('--wy', above ? '-110%' : '110%');
+        if (el.classList.contains('rv--side')) el.style.setProperty('--tx', above ? '56px' : '-56px');
+        el.classList.remove('in');
+      });
+    }, { threshold: 0.1 });
+    all.forEach(function (el) { io.observe(el); });
+  })();
+  // the hero drifts as the page scrolls (the portrait slower than the words), and the bar under the menu fills
+  (function () {
+    var nav = document.querySelector('.nav'), bar = document.createElement('div');
+    bar.className = 'scroll-bar'; bar.setAttribute('aria-hidden', 'true'); nav.append(bar);
+    var img = document.querySelector('.hero__media > img'), txt = document.querySelector('.hero__text');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, raf = 0;
+    var draw = function () {
+      raf = 0;
+      var y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, y / max) : 0);
+      if (calm || y > h) return;
+      var k = y / h;
+      if (img) img.style.transform = 'translate3d(0,' + (y * 0.18) + 'px,0) scale(' + (1 + k * 0.08) + ')';
+      if (txt) { txt.style.transform = 'translate3d(0,' + (y * -0.12) + 'px,0)'; txt.style.opacity = String(Math.max(0, 1 - k * 1.3)); }
+    };
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+    addEventListener('resize', draw); draw();
+  })();
+  // the work tiles: each clip plays by itself while on screen (muted) and stops off screen; the button pauses it for good
+  (function () {
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.work__play').forEach(function (b) {
+      var v = b.parentElement.querySelector('video'), name = b.getAttribute('aria-label').replace(/^Play /, ''), held = false;
+      var set = function (on) { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); set(true); };
+      b.addEventListener('click', function () { if (v.paused) { held = false; play(); } else { held = true; v.pause(); set(false); } });
+      if (calm || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting && !held) { v.preload = 'auto'; play(); } else if (!e.isIntersecting && !v.paused) { v.pause(); set(false); } });
+      }, { threshold: 0.5 }).observe(v);
+    });
+  })();
+</script>
+</body>
+</html>
