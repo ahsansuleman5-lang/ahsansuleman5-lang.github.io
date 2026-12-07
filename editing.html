@@ -361,7 +361,7 @@
   .cat-hero { position: relative; overflow: hidden; isolation: isolate; }
   .cat-hero > .wrap { position: relative; z-index: 1; }
   .cbg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .cbg svg { position: absolute; right: -2%; top: 50%; translate: 0 -50%; width: min(62vw, 900px); height: auto; opacity: .55; }
+  .cbg svg { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; max-width: 70vw; opacity: .6; }
   .cbg__glow { position: absolute; width: 46vw; height: 46vw; border-radius: 50%; filter: blur(80px); opacity: .35; background: radial-gradient(circle, #34c38f, transparent 65%); animation: cbg-drift 14s ease-in-out infinite alternate; }
   .cbg__glow--a { right: -10vw; top: -20vw; } .cbg__glow--b { left: 20vw; bottom: -30vw; background: radial-gradient(circle, #2a6f8f, transparent 65%); animation-duration: 18s; }
   @keyframes cbg-drift { to { transform: translate(-6vw, 4vw) scale(1.15); } }
@@ -400,7 +400,7 @@
   @keyframes cbg-win { 0%, 35% { opacity: 0; } 45%, 78% { opacity: .9; } 88%, 100% { opacity: 0; } }
   .cbg .jib { transform-box: view-box; transform-origin: 700px 90px; animation: cbg-jib 7s ease-in-out infinite alternate; }
   @keyframes cbg-jib { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-  @media (max-width: 639px) { .cbg svg { width: 120vw; right: -30vw; opacity: .3; } }
+  @media (max-width: 639px) { .cbg svg { max-width: none; right: -40%; opacity: .28; } }
   @media (prefers-reduced-motion: reduce) { .cbg *, .cbg { animation: none !important; } .cbg .win { opacity: .6; } }
 </style>
 </head>
