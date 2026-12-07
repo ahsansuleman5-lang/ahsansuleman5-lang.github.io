@@ -73,7 +73,10 @@
     .grad, #contact .btn--xl::before { animation: none; }
   }
   /* the menu word of the section on screen: a green line under it */
-  .nav__link.is-here { color: #34c38f; }
+  .nav__link.is-here, .nav__link[aria-current="page"] { color: #34c38f; }
+  .nav__link[aria-current="page"]::after { height: 3px; background: #34c38f; }
+  main > .section#work { padding-top: clamp(40px, 5vw, 72px); min-height: 0; }
+  main > .section.cat-grid { padding-top: var(--s-6); }
   .nav__link.is-here::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 3px; border-radius: 2px; background: #34c38f; }
   .hero h1 { font-size: calc(var(--ly-h1) * .88); }   /* Poppins runs wider: three lines, as the hero asks */
   .grad { --muted: #c3cbc9; background: linear-gradient(118deg, #4a2316 0%, #22272a 40%, #0e3437 72%, #0f5257 100%); }

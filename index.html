@@ -73,7 +73,10 @@
     .grad, #contact .btn--xl::before { animation: none; }
   }
   /* the menu word of the section on screen: a green line under it */
-  .nav__link.is-here { color: #34c38f; }
+  .nav__link.is-here, .nav__link[aria-current="page"] { color: #34c38f; }
+  .nav__link[aria-current="page"]::after { height: 3px; background: #34c38f; }
+  main > .section#work { padding-top: clamp(40px, 5vw, 72px); min-height: 0; }
+  main > .section.cat-grid { padding-top: var(--s-6); }
   .nav__link.is-here::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 3px; border-radius: 2px; background: #34c38f; }
   .hero h1 { font-size: calc(var(--ly-h1) * .88); }   /* Poppins runs wider: three lines, as the hero asks */
   .grad { --muted: #c3cbc9; background: linear-gradient(118deg, #4a2316 0%, #22272a 40%, #0e3437 72%, #0f5257 100%); }
@@ -344,7 +347,7 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#profile">Profile</a></div>
-      <div class="nav__item"><a class="nav__link" href="portfolio.html">Portfolio</a></div>
+      <div class="nav__item"><a class="nav__link" href="portfolio.html" data-spy="#work">Portfolio</a></div>
       <div class="nav__item"><a class="nav__link" href="#career">Career</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
@@ -613,7 +616,7 @@
   // the menu marks the section on screen: Profile, Work, Career or Contact gets the green line
   (function () {
     var links = [].slice.call(document.querySelectorAll('.nav__links .nav__link'));
-    var map = links.map(function (a) { return [a, document.querySelector(a.getAttribute('href'))]; }).filter(function (p) { return p[1]; });
+    var map = links.map(function (a) { var h = a.dataset.spy || a.getAttribute('href'); return [a, h.charAt(0) === '#' ? document.querySelector(h) : null]; }).filter(function (p) { return p[1]; });
     var mark = function () {
       var mid = innerHeight * 0.45, on = null;
       map.forEach(function (p) { var r = p[1].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = p[0]; });
