@@ -261,6 +261,9 @@
   /* the profile statement runs the full width of the page */
   #profile .mo-wh__text { max-width: none; font-size: clamp(28px, 3.3vw, 58px); line-height: 1.14; text-wrap: pretty; }
   #films .panel { --p-h: 480px; position: relative; overflow: hidden; background: #000; }
+  #films .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .film__full { position: absolute; right: var(--s-4); bottom: var(--s-4); height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; font: 500 13px/1 Poppins, sans-serif; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
+  .film__full:hover { background: rgba(0,0,0,.7); border-color: #fff; }
   #films .panel > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .work__play { position: absolute; left: var(--s-4); bottom: var(--s-4); width: 48px; height: 48px; border-radius: 50%;
     border: 0; background: #f1efe9; color: #0b1113; display: grid; place-items: center; cursor: pointer; }
@@ -481,20 +484,22 @@
           <article class="card card--open span-4">
             <h3>Dubai real estate reel</h3>
             <p>Presenter reel, edit and colour grade</p>
-            <div class="panel film" data-drive="1NN5yni9RXDENypJZRl_0G6p60EuZi-Fh"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1NN5yni9RXDENypJZRl_0G6p60EuZi-Fh&amp;sz=w800" alt="A presenter in a black blazer speaks to camera" loading="lazy">
-              <button class="work__play film__play" type="button" aria-label="Play the Dubai real estate reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+            <div class="panel film" data-drive="1NN5yni9RXDENypJZRl_0G6p60EuZi-Fh"><video src="work/reel-dubai.mp4" poster="work/reel-dubai.webp" muted playsinline loop preload="none" aria-label="Dubai real estate reel: A presenter in a black blazer speaks to camera"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Dubai real estate reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+              <button class="film__full" type="button" aria-label="Watch the full Dubai real estate reel with sound">Full film</button></div>
           </article>
           <article class="card card--open span-4">
             <h3>Bhingati property film</h3>
             <p>Project film over renders and titles</p>
             <div class="panel film" data-drive="1nFJjxtp8WM2GRYnttOPEArytKLWT2iwX"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1nFJjxtp8WM2GRYnttOPEArytKLWT2iwX&amp;sz=w800" alt="Palm-lined villas at dusk under a large gold title" loading="lazy">
-              <button class="work__play film__play" type="button" aria-label="Play the Bhingati property film"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+              <button class="film__full" type="button" aria-label="Watch the full Bhingati property film with sound">Full film</button></div>
           </article>
           <article class="card card--open span-4">
             <h3>DAMAC Plazza reel</h3>
             <p>Launch reel for a DAMAC project</p>
-            <div class="panel film" data-drive="1RFeQKFpLzM1D4llGT5gd_aYOlxnpJn_-"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1RFeQKFpLzM1D4llGT5gd_aYOlxnpJn_-&amp;sz=w800" alt="Opening frame of the DAMAC Plazza reel" loading="lazy">
-              <button class="work__play film__play" type="button" aria-label="Play the DAMAC Plazza reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+            <div class="panel film" data-drive="1RFeQKFpLzM1D4llGT5gd_aYOlxnpJn_-"><video src="work/reel-plazza.mp4" poster="work/reel-plazza.webp" muted playsinline loop preload="none" aria-label="DAMAC Plazza reel: A lit architectural model of the Piazza Roma offices"></video>
+              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the DAMAC Plazza reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+              <button class="film__full" type="button" aria-label="Watch the full DAMAC Plazza reel with sound">Full film</button></div>
           </article>
       </div>
     </div>
@@ -797,18 +802,18 @@
     requestAnimationFrame(frame);
   })();
   // the property reels: a press swaps the still for Google Drive's own player
-  document.querySelectorAll('.film__play').forEach(function (b) {
+  document.querySelectorAll('.film__full').forEach(function (b) {
     b.addEventListener('click', function () {
       var p = b.parentElement, f = document.createElement('iframe');
       f.src = 'https://drive.google.com/file/d/' + p.dataset.drive + '/preview';
-      f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Play the /, '');
+      f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Watch the full | with sound$/g, '');
       p.replaceChildren(f);
     });
   });
   // the work tiles: each clip plays by itself while on screen (muted) and stops off screen; the button pauses it for good
   (function () {
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('.work__play:not(.film__play)').forEach(function (b) {
+    document.querySelectorAll('.work__play').forEach(function (b) {
       var v = b.parentElement.querySelector('video'), name = b.getAttribute('aria-label').replace(/^Play /, ''), held = false;
       var set = function (on) { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
       var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); set(true); };
