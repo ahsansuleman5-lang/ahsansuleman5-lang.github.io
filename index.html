@@ -67,7 +67,7 @@
     transform: translateX(-120%); animation: shine 3.6s ease-in-out infinite; pointer-events: none; }
   @keyframes shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
   /* how far down the page: a green bar under the menu */
-  .scroll-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #34c38f; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+  .scroll-bar { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     html.rv-on .rv, html.rv-on .rv > .panel, .rv-words .wi { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
     .grad, #contact .btn--xl::before { animation: none; }
