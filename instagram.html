@@ -257,7 +257,7 @@
   @media (prefers-reduced-motion: reduce) { .mg *, .mg { animation: none !important; } .mg__clips > div { filter: none; } }
   /* the profile statement runs the full width of the page */
   #profile .mo-wh__text { max-width: none; font-size: clamp(28px, 3.3vw, 58px); line-height: 1.14; text-wrap: pretty; }
-  .cat-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .cat-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
   .cat-card { position: relative; display: block; aspect-ratio: 3 / 4.4; border-radius: var(--r-lg); overflow: hidden; background: #000; color: #fff; text-decoration: none; isolation: isolate; }
   .cat-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.16,1,.3,1), filter .5s; filter: brightness(.7) saturate(.9); }
   .cat-card:hover video, .cat-card:focus-visible video { transform: scale(1.06); filter: brightness(.95) saturate(1.05); }
@@ -271,6 +271,7 @@
   .cat-card:hover .cat-card__go { background: #34c38f; color: #06120d; transform: rotate(45deg); }
   .cat-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); transition: box-shadow .3s; }
   .cat-card:hover::after { box-shadow: inset 0 0 0 2px #34c38f; }
+  @media (max-width: 1279px) { .cat-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1023px) { .cat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 639px) { .cat-cards { gap: var(--s-3); } .cat-card { aspect-ratio: 3 / 4; } .cat-card__body { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); } .cat-card__sub { display: none; } .cat-card__go { width: 36px; height: 36px; top: var(--s-3); right: var(--s-3); } }
   #films .panel { --p-h: 480px; position: relative; overflow: hidden; background: #000; }
@@ -424,7 +425,7 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="index.html#profile">Profile</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#work" aria-current="page">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="portfolio.html" aria-current="page">Portfolio</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#career">Career</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#contact">Contact</a></div>
     </nav>
@@ -440,7 +441,7 @@
   <section class="section cat-hero ground-inverse grad" aria-labelledby="cat-h">
     <div class="cbg" aria-hidden="true"><div class="cbg__glow cbg__glow--a"></div><div class="cbg__glow cbg__glow--b"></div><svg viewBox="0 0 720 400"><g><rect x="140" y="40" width="140" height="300" rx="20" class="ln" stroke-width="2"/><clipPath id="pc0"><rect x="144" y="44" width="132" height="292" rx="17"/></clipPath><g clip-path="url(#pc0)"><g class="feed" style="animation-delay:0s"><rect x="150" y="56" width="120" height="140" rx="8" class="fl" opacity="0.18"/><rect x="150" y="206" width="120" height="140" rx="8" class="fl" opacity="0.3"/><rect x="150" y="356" width="120" height="140" rx="8" class="fl" opacity="0.42"/><rect x="150" y="506" width="120" height="140" rx="8" class="fl" opacity="0.18"/><rect x="150" y="656" width="120" height="140" rx="8" class="fl" opacity="0.3"/></g></g><circle cx="210" cy="52" r="3" fill="#f1efe9" opacity=".5"/></g><g><rect x="330" y="10" width="140" height="300" rx="20" class="ln" stroke-width="2"/><clipPath id="pc1"><rect x="334" y="14" width="132" height="292" rx="17"/></clipPath><g clip-path="url(#pc1)"><g class="feed" style="animation-delay:-2.5s"><rect x="340" y="26" width="120" height="140" rx="8" class="fl" opacity="0.3"/><rect x="340" y="176" width="120" height="140" rx="8" class="fl" opacity="0.42"/><rect x="340" y="326" width="120" height="140" rx="8" class="fl" opacity="0.18"/><rect x="340" y="476" width="120" height="140" rx="8" class="fl" opacity="0.3"/><rect x="340" y="626" width="120" height="140" rx="8" class="fl" opacity="0.42"/></g></g><circle cx="400" cy="22" r="3" fill="#f1efe9" opacity=".5"/></g><g><rect x="520" y="50" width="140" height="300" rx="20" class="ln" stroke-width="2"/><clipPath id="pc2"><rect x="524" y="54" width="132" height="292" rx="17"/></clipPath><g clip-path="url(#pc2)"><g class="feed" style="animation-delay:-5s"><rect x="530" y="66" width="120" height="140" rx="8" class="fl" opacity="0.42"/><rect x="530" y="216" width="120" height="140" rx="8" class="fl" opacity="0.18"/><rect x="530" y="366" width="120" height="140" rx="8" class="fl" opacity="0.3"/><rect x="530" y="516" width="120" height="140" rx="8" class="fl" opacity="0.42"/><rect x="530" y="666" width="120" height="140" rx="8" class="fl" opacity="0.18"/></g></g><circle cx="590" cy="62" r="3" fill="#f1efe9" opacity=".5"/></g><path class="heart" style="--i:0" transform="translate(100 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/><path class="heart" style="--i:1" transform="translate(195 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/><path class="heart" style="--i:2" transform="translate(290 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/><path class="heart" style="--i:3" transform="translate(385 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/><path class="heart" style="--i:4" transform="translate(480 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/><path class="heart" style="--i:5" transform="translate(575 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/><path class="heart" style="--i:6" transform="translate(670 370)" d="M0 6 C0 -2 10 -2 10 6 C10 -2 20 -2 20 6 C20 14 10 18 10 22 C10 18 0 14 0 6Z" fill="#34c38f"/></svg></div>
     <div class="wrap">
-      <a class="back" href="index.html#work">&larr; All work</a>
+      <a class="back" href="portfolio.html">&larr; Full portfolio</a>
       <h1 id="cat-h">Instagram<span>.</span></h1>
       <p>AI short films and cinematic reels I post on Instagram as @ahsanspradhan. 6 films.</p>
       <p class="ig-follow"><a class="btn btn--primary" href="https://www.instagram.com/ahsanspradhan/" target="_blank" rel="noopener">Follow @ahsanspradhan</a></p>
@@ -450,6 +451,11 @@
         <a href="ai-reels.html">AI Reels</a>
         <a href="instagram.html" aria-current="page">Instagram</a>
         <a href="real-estate.html">Real Estate</a>
+        <a href="ai-videos.html">AI Videos</a>
+        <a href="dvcs.html">DVCs</a>
+        <a href="e-commerce.html">E-commerce Animation</a>
+        <a href="music-video.html">Music Video</a>
+        <a href="short-film.html">Short Film</a>
       </nav>
     </div>
   </section>
@@ -528,6 +534,7 @@
       var m = b.parentElement, v = m.querySelector('video'), f = document.createElement('iframe');
       if (v && v.videoWidth) m.style.setProperty('--ar', v.videoWidth + ' / ' + v.videoHeight);
       m.classList.add('is-open');
+      if (m.dataset.full) { var fv = document.createElement('video'); fv.src = m.dataset.full; fv.controls = true; fv.autoplay = true; fv.playsInline = true; fv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000'; m.replaceChildren(fv); return; }
       f.src = 'https://drive.google.com/file/d/' + m.dataset.drive + '/preview';
       f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Watch the full | with sound$/g, '');
       m.replaceChildren(f);

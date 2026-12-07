@@ -257,7 +257,7 @@
   @media (prefers-reduced-motion: reduce) { .mg *, .mg { animation: none !important; } .mg__clips > div { filter: none; } }
   /* the profile statement runs the full width of the page */
   #profile .mo-wh__text { max-width: none; font-size: clamp(28px, 3.3vw, 58px); line-height: 1.14; text-wrap: pretty; }
-  .cat-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .cat-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
   .cat-card { position: relative; display: block; aspect-ratio: 3 / 4.4; border-radius: var(--r-lg); overflow: hidden; background: #000; color: #fff; text-decoration: none; isolation: isolate; }
   .cat-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.16,1,.3,1), filter .5s; filter: brightness(.7) saturate(.9); }
   .cat-card:hover video, .cat-card:focus-visible video { transform: scale(1.06); filter: brightness(.95) saturate(1.05); }
@@ -271,6 +271,7 @@
   .cat-card:hover .cat-card__go { background: #34c38f; color: #06120d; transform: rotate(45deg); }
   .cat-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); transition: box-shadow .3s; }
   .cat-card:hover::after { box-shadow: inset 0 0 0 2px #34c38f; }
+  @media (max-width: 1279px) { .cat-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1023px) { .cat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 639px) { .cat-cards { gap: var(--s-3); } .cat-card { aspect-ratio: 3 / 4; } .cat-card__body { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); } .cat-card__sub { display: none; } .cat-card__go { width: 36px; height: 36px; top: var(--s-3); right: var(--s-3); } }
   #films .panel { --p-h: 480px; position: relative; overflow: hidden; background: #000; }
@@ -424,7 +425,7 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="index.html#profile">Profile</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#work" aria-current="page">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="portfolio.html" aria-current="page">Portfolio</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#career">Career</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#contact">Contact</a></div>
     </nav>
@@ -440,7 +441,7 @@
   <section class="section cat-hero ground-inverse grad" aria-labelledby="cat-h">
     <div class="cbg" aria-hidden="true"><div class="cbg__glow cbg__glow--a"></div><div class="cbg__glow cbg__glow--b"></div><svg viewBox="0 0 720 400"><path class="ln draw" d="M40 330 C 160 40, 300 40, 360 200 S 560 360, 680 70" /><line x1="40" y1="362" x2="680" y2="362" class="lt"/><rect class="key" x="80" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="200" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="330" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="470" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="600" y="356" width="12" height="12" fill="#34c38f"/><g transform="translate(560 300)"><ellipse cx="0" cy="40" rx="34" ry="6" fill="#000" opacity=".35"/><circle class="ball" cx="0" cy="12" r="28" fill="#34c38f" opacity=".85"/></g><g class="spin" opacity=".6"><circle cx="180" cy="120" r="46" class="lt" stroke-dasharray="4 8"/><circle cx="180" cy="74" r="6" class="fl"/></g><g opacity=".7"><circle cx="360" cy="200" r="7" class="fl"/><line x1="300" y1="150" x2="420" y2="250" class="lt"/><circle cx="300" cy="150" r="4" fill="#f1efe9"/><circle cx="420" cy="250" r="4" fill="#f1efe9"/></g></svg></div>
     <div class="wrap">
-      <a class="back" href="index.html#work">&larr; All work</a>
+      <a class="back" href="portfolio.html">&larr; Full portfolio</a>
       <h1 id="cat-h">Animation<span>.</span></h1>
       <p>Explainers, product animations and animated social posts, built in After Effects and Illustrator. 18 films.</p>
 
@@ -450,6 +451,11 @@
         <a href="ai-reels.html">AI Reels</a>
         <a href="instagram.html">Instagram</a>
         <a href="real-estate.html">Real Estate</a>
+        <a href="ai-videos.html">AI Videos</a>
+        <a href="dvcs.html">DVCs</a>
+        <a href="e-commerce.html">E-commerce Animation</a>
+        <a href="music-video.html">Music Video</a>
+        <a href="short-film.html">Short Film</a>
       </nav>
     </div>
   </section>
@@ -596,6 +602,7 @@
       var m = b.parentElement, v = m.querySelector('video'), f = document.createElement('iframe');
       if (v && v.videoWidth) m.style.setProperty('--ar', v.videoWidth + ' / ' + v.videoHeight);
       m.classList.add('is-open');
+      if (m.dataset.full) { var fv = document.createElement('video'); fv.src = m.dataset.full; fv.controls = true; fv.autoplay = true; fv.playsInline = true; fv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000'; m.replaceChildren(fv); return; }
       f.src = 'https://drive.google.com/file/d/' + m.dataset.drive + '/preview';
       f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Watch the full | with sound$/g, '');
       m.replaceChildren(f);
