@@ -91,6 +91,9 @@
   .reel-pause[aria-pressed="true"] .i-play { display: block; }
   @media (max-width: 1023px) { .reel-pause { right: var(--s-3); bottom: var(--s-3); } }
   .contact-email { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+  .contact-wa a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+  .contact-wa a:hover { color: #34c38f; }
+  .contact-wa img { width: 24px; height: 24px; flex: none; }
   .copy-btn { height: 36px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid rgb(241 239 233 / .35); background: rgb(11 17 19 / .5); color: #f1efe9; font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
   .copy-btn:hover { border-color: #34c38f; color: #34c38f; }
   @media (max-width: 639px) { .copy-btn { height: 44px; } }
@@ -545,6 +548,7 @@
         <ul class="contact-list">
           <li class="contact-email"><a href="mailto:ahsansuleman5@gmail.com">ahsansuleman5@gmail.com</a> <button class="copy-btn" type="button" data-copy="ahsansuleman5@gmail.com">Copy</button></li>
           <li><a href="tel:+923342058374">+92 334 205 8374</a></li>
+          <li class="contact-wa"><a href="https://wa.me/923342058374" target="_blank" rel="noopener"><img src="assets/icons/tools/whatsapp.svg" alt="" width="24" height="24">WhatsApp 0334 2058374</a></li>
           <li>Karimabad, Karachi</li>
         </ul>
       </div>
