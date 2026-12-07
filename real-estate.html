@@ -350,7 +350,15 @@
   .wk h3 { font-size: 18px; font-weight: 500; margin: var(--s-3) 0 2px; }
   .wk p { margin: 0; color: var(--muted); font-size: var(--t-small); }
   .wk__media img { transition: transform .8s cubic-bezier(.16,1,.3,1), filter .4s; filter: brightness(.86); }
-  .wk__media:hover img { transform: scale(1.04); filter: brightness(1); }
+  .wk__full { position: absolute; right: var(--s-4); bottom: var(--s-4); height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; font: 500 13px/1 Poppins, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
+  .wk__full:hover { background: rgba(0,0,0,.7); border-color: #fff; }
+  .wk__media > img { animation: wk-kb 16s ease-in-out infinite alternate; animation-delay: var(--kd, 0s); transform-origin: var(--ko, 50% 40%); }
+  @keyframes wk-kb { 0% { transform: scale(1.02) translate(0, 0); } 100% { transform: scale(1.16) translate(-2%, -3%); } }
+  .wk__media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .10) 50%, transparent 60%) no-repeat; background-size: 250% 100%; animation: wk-shine 7s ease-in-out infinite; animation-delay: var(--kd, 0s); }
+  .wk__media.is-open::after, .wk__media:has(video)::after { display: none; }
+  @keyframes wk-shine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+  @media (prefers-reduced-motion: reduce) { .wk__media > img, .wk__media::after { animation: none; } }
+  .wk__media:hover img { filter: brightness(1); }
   .cat-next { display: flex; justify-content: space-between; gap: var(--s-5); align-items: center; flex-wrap: wrap; border-top: 1px solid rgb(241 239 233 / .1); padding-top: var(--s-6); margin-top: var(--s-6); }
   .cat-next a.big { font-size: clamp(28px, 4vw, 56px); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
   .cat-next a.big:hover { color: var(--p-accent); }
@@ -462,8 +470,9 @@
         <h3>Binghatti, video 1</h3><p>Project film over renders</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="11Afw7214gLvcnlygaMHuxLbipVbX4TTP"><img src="https://drive.google.com/thumbnail?id=11Afw7214gLvcnlygaMHuxLbipVbX4TTP&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play Lilac by DAMAC"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="11Afw7214gLvcnlygaMHuxLbipVbX4TTP"><video src="work/re-lilac.mp4" poster="work/re-lilac.webp" muted playsinline loop preload="none" aria-label="Lilac by DAMAC"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Lilac by DAMAC"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full Lilac by DAMAC with sound">Full film</button></div>
         <h3>Lilac by DAMAC</h3><p>Launch reel</p>
       </article>
       <article class="wk">
@@ -472,23 +481,27 @@
         <h3>Sobha Sanctuary</h3><p>Presenter reel</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="18-FoRmqtj8afHkpziCofSvGexJ82JyqN"><img src="https://drive.google.com/thumbnail?id=18-FoRmqtj8afHkpziCofSvGexJ82JyqN&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play DAMAC Islands 2"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="18-FoRmqtj8afHkpziCofSvGexJ82JyqN"><video src="work/re-damac-islands.mp4" poster="work/re-damac-islands.webp" muted playsinline loop preload="none" aria-label="DAMAC Islands 2"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play DAMAC Islands 2"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full DAMAC Islands 2 with sound">Full film</button></div>
         <h3>DAMAC Islands 2</h3><p>Launch reel</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="10Rz_Fdhu8wKz7DNj3pwKq60evc2EG_d_"><img src="https://drive.google.com/thumbnail?id=10Rz_Fdhu8wKz7DNj3pwKq60evc2EG_d_&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play DAMAC Sorrento"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="10Rz_Fdhu8wKz7DNj3pwKq60evc2EG_d_"><video src="work/re-sorrento.mp4" poster="work/re-sorrento.webp" muted playsinline loop preload="none" aria-label="DAMAC Sorrento"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play DAMAC Sorrento"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full DAMAC Sorrento with sound">Full film</button></div>
         <h3>DAMAC Sorrento</h3><p>Launch reel, English</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="19UwfHQepsN5U6Z9uT8rWnJZY1r0sus6C"><img src="https://drive.google.com/thumbnail?id=19UwfHQepsN5U6Z9uT8rWnJZY1r0sus6C&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play Fala by Kasco"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="19UwfHQepsN5U6Z9uT8rWnJZY1r0sus6C"><video src="work/re-fala-en.mp4" poster="work/re-fala-en.webp" muted playsinline loop preload="none" aria-label="Fala by Kasco"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Fala by Kasco"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full Fala by Kasco with sound">Full film</button></div>
         <h3>Fala by Kasco</h3><p>Launch reel, English</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1btTn0eMFVCn8mS7bHE97sVqANtTKQ00f"><img src="https://drive.google.com/thumbnail?id=1btTn0eMFVCn8mS7bHE97sVqANtTKQ00f&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play Fala by Kasco"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1btTn0eMFVCn8mS7bHE97sVqANtTKQ00f"><video src="work/re-fala-ar.mp4" poster="work/re-fala-ar.webp" muted playsinline loop preload="none" aria-label="Fala by Kasco"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Fala by Kasco"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full Fala by Kasco with sound">Full film</button></div>
         <h3>Fala by Kasco</h3><p>Launch reel, Arabic</p>
       </article>
       <article class="wk">
@@ -502,38 +515,45 @@
         <h3>Beyond</h3><p>Launch reel</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1YIMCsxT2WjOfBM37sA24lqhCgwPG15ru"><img src="https://drive.google.com/thumbnail?id=1YIMCsxT2WjOfBM37sA24lqhCgwPG15ru&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play Nasah, video 2"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1YIMCsxT2WjOfBM37sA24lqhCgwPG15ru"><video src="work/re-nasah.mp4" poster="work/re-nasah.webp" muted playsinline loop preload="none" aria-label="Nasah, video 2"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Nasah, video 2"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full Nasah, video 2 with sound">Full film</button></div>
         <h3>Nasah, video 2</h3><p>Presenter reel</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1VKnprerGqUc0nkOHMJDRK3f80zfL0yAz"><img src="https://drive.google.com/thumbnail?id=1VKnprerGqUc0nkOHMJDRK3f80zfL0yAz&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play JMM Real Estate"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1VKnprerGqUc0nkOHMJDRK3f80zfL0yAz"><video src="work/re-jmm.mp4" poster="work/re-jmm.webp" muted playsinline loop preload="none" aria-label="JMM Real Estate"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play JMM Real Estate"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full JMM Real Estate with sound">Full film</button></div>
         <h3>JMM Real Estate</h3><p>Presenter reel</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1tbWfGwusMd07b7Y31E1xXX5IBo5dKRcc"><img src="https://drive.google.com/thumbnail?id=1tbWfGwusMd07b7Y31E1xXX5IBo5dKRcc&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play Azizi Florence"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1tbWfGwusMd07b7Y31E1xXX5IBo5dKRcc"><video src="work/re-azizi.mp4" poster="work/re-azizi.webp" muted playsinline loop preload="none" aria-label="Azizi Florence"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Azizi Florence"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full Azizi Florence with sound">Full film</button></div>
         <h3>Azizi Florence</h3><p>Presenter reel, Arabic</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1sGAWhn_IzkmAAFRbT6OFYsXxxncn4G7t"><img src="https://drive.google.com/thumbnail?id=1sGAWhn_IzkmAAFRbT6OFYsXxxncn4G7t&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play DAMAC Lifestyle"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1sGAWhn_IzkmAAFRbT6OFYsXxxncn4G7t"><video src="work/re-damac-lifestyle.mp4" poster="work/re-damac-lifestyle.webp" muted playsinline loop preload="none" aria-label="DAMAC Lifestyle"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play DAMAC Lifestyle"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full DAMAC Lifestyle with sound">Full film</button></div>
         <h3>DAMAC Lifestyle</h3><p>Presenter reel, Arabic</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1cBnFc5nBZNbsvVQV9seEsN9CRv8GJq6C"><img src="https://drive.google.com/thumbnail?id=1cBnFc5nBZNbsvVQV9seEsN9CRv8GJq6C&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play Spectre"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1cBnFc5nBZNbsvVQV9seEsN9CRv8GJq6C"><video src="work/re-spectre.mp4" poster="work/re-spectre.webp" muted playsinline loop preload="none" aria-label="Spectre"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Spectre"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full Spectre with sound">Full film</button></div>
         <h3>Spectre</h3><p>Presenter reel, Arabic</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1balwFgBl3lrH6iTsaK1XXITUDExbKAzG"><img src="https://drive.google.com/thumbnail?id=1balwFgBl3lrH6iTsaK1XXITUDExbKAzG&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play National Day"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="1balwFgBl3lrH6iTsaK1XXITUDExbKAzG"><video src="work/re-national-day.mp4" poster="work/re-national-day.webp" muted playsinline loop preload="none" aria-label="National Day"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play National Day"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full National Day with sound">Full film</button></div>
         <h3>National Day</h3><p>Seasonal reel</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="10oM2-walQLAa1CHaQahGzbXfqLU2h-Yc"><img src="https://drive.google.com/thumbnail?id=10oM2-walQLAa1CHaQahGzbXfqLU2h-Yc&amp;sz=w800" alt="" loading="lazy">
-          <button class="work__play wk__open" type="button" aria-label="Play BKB, video 2"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+        <div class="wk__media" data-drive="10oM2-walQLAa1CHaQahGzbXfqLU2h-Yc"><video src="work/re-bkb.mp4" poster="work/re-bkb.webp" muted playsinline loop preload="none" aria-label="BKB, video 2"></video>
+          <button class="work__play" type="button" aria-pressed="false" aria-label="Play BKB, video 2"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+          <button class="wk__full" type="button" aria-label="Watch the full BKB, video 2 with sound">Full film</button></div>
         <h3>BKB, video 2</h3><p>Launch reel</p>
       </article>
       </div>
@@ -566,6 +586,20 @@
       f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Play /, '');
       m.replaceChildren(f);
     });
+  });
+  document.querySelectorAll('.wk__full').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.parentElement, v = m.querySelector('video'), f = document.createElement('iframe');
+      if (v && v.videoWidth) m.style.setProperty('--ar', v.videoWidth + ' / ' + v.videoHeight);
+      m.classList.add('is-open');
+      f.src = 'https://drive.google.com/file/d/' + m.dataset.drive + '/preview';
+      f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Watch the full | with sound$/g, '');
+      m.replaceChildren(f);
+    });
+  });
+  document.querySelectorAll('.wk__media > img').forEach(function (im, i) {
+    var o = ['30% 30%', '70% 35%', '50% 70%', '40% 50%', '65% 60%'];
+    im.parentElement.style.setProperty('--kd', (-(i * 2.7) % 16) + 's'); im.style.setProperty('--ko', o[i % o.length]);
   });
   // local clips play by themselves while on screen, muted
   (function () {

@@ -350,7 +350,15 @@
   .wk h3 { font-size: 18px; font-weight: 500; margin: var(--s-3) 0 2px; }
   .wk p { margin: 0; color: var(--muted); font-size: var(--t-small); }
   .wk__media img { transition: transform .8s cubic-bezier(.16,1,.3,1), filter .4s; filter: brightness(.86); }
-  .wk__media:hover img { transform: scale(1.04); filter: brightness(1); }
+  .wk__full { position: absolute; right: var(--s-4); bottom: var(--s-4); height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; font: 500 13px/1 Poppins, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
+  .wk__full:hover { background: rgba(0,0,0,.7); border-color: #fff; }
+  .wk__media > img { animation: wk-kb 16s ease-in-out infinite alternate; animation-delay: var(--kd, 0s); transform-origin: var(--ko, 50% 40%); }
+  @keyframes wk-kb { 0% { transform: scale(1.02) translate(0, 0); } 100% { transform: scale(1.16) translate(-2%, -3%); } }
+  .wk__media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .10) 50%, transparent 60%) no-repeat; background-size: 250% 100%; animation: wk-shine 7s ease-in-out infinite; animation-delay: var(--kd, 0s); }
+  .wk__media.is-open::after, .wk__media:has(video)::after { display: none; }
+  @keyframes wk-shine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+  @media (prefers-reduced-motion: reduce) { .wk__media > img, .wk__media::after { animation: none; } }
+  .wk__media:hover img { filter: brightness(1); }
   .cat-next { display: flex; justify-content: space-between; gap: var(--s-5); align-items: center; flex-wrap: wrap; border-top: 1px solid rgb(241 239 233 / .1); padding-top: var(--s-6); margin-top: var(--s-6); }
   .cat-next a.big { font-size: clamp(28px, 4vw, 56px); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
   .cat-next a.big:hover { color: var(--p-accent); }
@@ -566,6 +574,20 @@
       f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Play /, '');
       m.replaceChildren(f);
     });
+  });
+  document.querySelectorAll('.wk__full').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.parentElement, v = m.querySelector('video'), f = document.createElement('iframe');
+      if (v && v.videoWidth) m.style.setProperty('--ar', v.videoWidth + ' / ' + v.videoHeight);
+      m.classList.add('is-open');
+      f.src = 'https://drive.google.com/file/d/' + m.dataset.drive + '/preview';
+      f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = b.getAttribute('aria-label').replace(/^Watch the full | with sound$/g, '');
+      m.replaceChildren(f);
+    });
+  });
+  document.querySelectorAll('.wk__media > img').forEach(function (im, i) {
+    var o = ['30% 30%', '70% 35%', '50% 70%', '40% 50%', '65% 60%'];
+    im.parentElement.style.setProperty('--kd', (-(i * 2.7) % 16) + 's'); im.style.setProperty('--ko', o[i % o.length]);
   });
   // local clips play by themselves while on screen, muted
   (function () {
