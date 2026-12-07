@@ -337,6 +337,7 @@
   .cat-hero h1 { font-size: clamp(44px, 7vw, 104px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 var(--s-4); }
   .cat-hero h1 span { color: var(--p-accent); }
   .cat-hero p { max-width: 56ch; color: var(--muted); font-size: var(--t-lead); margin: 0; }
+  .ig-follow { margin-top: var(--s-5) !important; }
   .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-6); }
   .cat-tabs a { padding: 10px 18px; border-radius: 999px; border: 1px solid rgb(241 239 233 / .16); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; transition: border-color .2s, background .2s, color .2s; }
   .cat-tabs a:hover { border-color: var(--p-accent); }
@@ -408,6 +409,10 @@
   @keyframes cbg-win { 0%, 35% { opacity: 0; } 45%, 78% { opacity: .9; } 88%, 100% { opacity: 0; } }
   .cbg .jib { transform-box: view-box; transform-origin: 700px 90px; animation: cbg-jib 7s ease-in-out infinite alternate; }
   @keyframes cbg-jib { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  .cbg .feed { animation: cbg-feed 7.5s cubic-bezier(.7,0,.2,1) infinite; }
+  @keyframes cbg-feed { 0%, 15% { transform: translateY(0); } 25%, 40% { transform: translateY(-150px); } 50%, 65% { transform: translateY(-300px); } 75%, 90% { transform: translateY(-450px); } 100% { transform: translateY(0); } }
+  .cbg .heart { opacity: 0; transform-box: fill-box; animation: cbg-heart 4s ease-out infinite; animation-delay: calc(var(--i) * .55s); }
+  @keyframes cbg-heart { 0% { opacity: 0; translate: 0 0; scale: .6; } 15% { opacity: .9; scale: 1.1; } 100% { opacity: 0; translate: 0 -330px; scale: .8; } }
   @media (max-width: 639px) { .cbg svg { max-width: none; right: -40%; opacity: .28; } }
   @media (prefers-reduced-motion: reduce) { .cbg *, .cbg { animation: none !important; } .cbg .win { opacity: .6; } }
 </style>
@@ -438,10 +443,12 @@
       <a class="back" href="index.html#work">&larr; All work</a>
       <h1 id="cat-h">Animation<span>.</span></h1>
       <p>Explainers, product animations and animated social posts, built in After Effects and Illustrator. 18 films.</p>
+
       <nav class="cat-tabs" aria-label="Work categories">
         <a href="editing.html">Editing</a>
         <a href="animation.html" aria-current="page">Animation</a>
         <a href="ai-reels.html">AI Reels</a>
+        <a href="instagram.html">Instagram</a>
         <a href="real-estate.html">Real Estate</a>
       </nav>
     </div>

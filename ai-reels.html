@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Reels: Ahsan Suleman</title>
-<meta name="description" content="AI Reels work by Ahsan Suleman. AI short films, ads and episodes made with AI video tools, then cut, scored and graded by hand, plus short films from Instagram.">
+<meta name="description" content="AI Reels work by Ahsan Suleman. AI short films, ads and episodes made with AI video tools, then cut, scored and graded by hand.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ahsan Suleman: 2D animator and video editor">
 <meta property="og:description" content="Ads, property reels and social posts, animated in After Effects, cut in Premiere Pro, graded in DaVinci Resolve.">
@@ -337,6 +337,7 @@
   .cat-hero h1 { font-size: clamp(44px, 7vw, 104px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 var(--s-4); }
   .cat-hero h1 span { color: var(--p-accent); }
   .cat-hero p { max-width: 56ch; color: var(--muted); font-size: var(--t-lead); margin: 0; }
+  .ig-follow { margin-top: var(--s-5) !important; }
   .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-6); }
   .cat-tabs a { padding: 10px 18px; border-radius: 999px; border: 1px solid rgb(241 239 233 / .16); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; transition: border-color .2s, background .2s, color .2s; }
   .cat-tabs a:hover { border-color: var(--p-accent); }
@@ -408,6 +409,10 @@
   @keyframes cbg-win { 0%, 35% { opacity: 0; } 45%, 78% { opacity: .9; } 88%, 100% { opacity: 0; } }
   .cbg .jib { transform-box: view-box; transform-origin: 700px 90px; animation: cbg-jib 7s ease-in-out infinite alternate; }
   @keyframes cbg-jib { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  .cbg .feed { animation: cbg-feed 7.5s cubic-bezier(.7,0,.2,1) infinite; }
+  @keyframes cbg-feed { 0%, 15% { transform: translateY(0); } 25%, 40% { transform: translateY(-150px); } 50%, 65% { transform: translateY(-300px); } 75%, 90% { transform: translateY(-450px); } 100% { transform: translateY(0); } }
+  .cbg .heart { opacity: 0; transform-box: fill-box; animation: cbg-heart 4s ease-out infinite; animation-delay: calc(var(--i) * .55s); }
+  @keyframes cbg-heart { 0% { opacity: 0; translate: 0 0; scale: .6; } 15% { opacity: .9; scale: 1.1; } 100% { opacity: 0; translate: 0 -330px; scale: .8; } }
   @media (max-width: 639px) { .cbg svg { max-width: none; right: -40%; opacity: .28; } }
   @media (prefers-reduced-motion: reduce) { .cbg *, .cbg { animation: none !important; } .cbg .win { opacity: .6; } }
 </style>
@@ -437,11 +442,13 @@
     <div class="wrap">
       <a class="back" href="index.html#work">&larr; All work</a>
       <h1 id="cat-h">AI Reels<span>.</span></h1>
-      <p>AI short films, ads and episodes made with AI video tools, then cut, scored and graded by hand, plus short films from Instagram. 17 films.</p>
+      <p>AI short films, ads and episodes made with AI video tools, then cut, scored and graded by hand. 13 films.</p>
+
       <nav class="cat-tabs" aria-label="Work categories">
         <a href="editing.html">Editing</a>
         <a href="animation.html">Animation</a>
         <a href="ai-reels.html" aria-current="page">AI Reels</a>
+        <a href="instagram.html">Instagram</a>
         <a href="real-estate.html">Real Estate</a>
       </nav>
     </div>
@@ -449,30 +456,6 @@
   <section class="section cat-grid" aria-label="AI Reels films">
     <div class="wrap">
       <div class="wk-grid">
-      <article class="wk">
-        <div class="wk__media"><video src="work/ig-boxing.mp4" poster="work/ig-boxing.webp" muted playsinline loop preload="none" aria-label="Fight for your passion"></video>
-          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Fight for your passion"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-          <a class="wk__full" href="https://www.instagram.com/reel/DXRSHNyjJs3/" target="_blank" rel="noopener" aria-label="Watch Fight for your passion on Instagram">Watch on Instagram</a></div>
-        <h3>Fight for your passion</h3><p>AI short film on Instagram, 22k views</p>
-      </article>
-      <article class="wk">
-        <div class="wk__media"><video src="work/ig-tears.mp4" poster="work/ig-tears.webp" muted playsinline loop preload="none" aria-label="True love never ends"></video>
-          <button class="work__play" type="button" aria-pressed="false" aria-label="Play True love never ends"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-          <a class="wk__full" href="https://www.instagram.com/reel/DcDyxynuXqv/" target="_blank" rel="noopener" aria-label="Watch True love never ends on Instagram">Watch on Instagram</a></div>
-        <h3>True love never ends</h3><p>Short film on Instagram</p>
-      </article>
-      <article class="wk">
-        <div class="wk__media"><video src="work/ig-nostalgia.mp4" poster="work/ig-nostalgia.webp" muted playsinline loop preload="none" aria-label="The cartoons we grew up with"></video>
-          <button class="work__play" type="button" aria-pressed="false" aria-label="Play The cartoons we grew up with"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-          <a class="wk__full" href="https://www.instagram.com/reel/DcYbITHMxLo/" target="_blank" rel="noopener" aria-label="Watch The cartoons we grew up with on Instagram">Watch on Instagram</a></div>
-        <h3>The cartoons we grew up with</h3><p>AI nostalgia reel on Instagram</p>
-      </article>
-      <article class="wk">
-        <div class="wk__media"><video src="work/ig-burnout.mp4" poster="work/ig-burnout.webp" muted playsinline loop preload="none" aria-label="The quiet between deadlines"></video>
-          <button class="work__play" type="button" aria-pressed="false" aria-label="Play The quiet between deadlines"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-          <a class="wk__full" href="https://www.instagram.com/reel/DcmUpvGsBzh/" target="_blank" rel="noopener" aria-label="Watch The quiet between deadlines on Instagram">Watch on Instagram</a></div>
-        <h3>The quiet between deadlines</h3><p>Cinematic short on Instagram</p>
-      </article>
       <article class="wk">
         <div class="wk__media"><video src="work/faysal.mp4" poster="work/faysal.webp" muted playsinline loop preload="none" aria-label="Faysal Bank youth ad film"></video>
           <button class="work__play" type="button" aria-pressed="false" aria-label="Play Faysal Bank youth ad film"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
@@ -551,7 +534,7 @@
         <h3>Redamco, video 2</h3><p>AI ad</p>
       </article>
       </div>
-      <div class="cat-next"><span class="muted">Next</span><a class="big" href="real-estate.html">Real Estate &rarr;</a></div>
+      <div class="cat-next"><span class="muted">Next</span><a class="big" href="instagram.html">Instagram &rarr;</a></div>
     </div>
   </section>
 </main>
