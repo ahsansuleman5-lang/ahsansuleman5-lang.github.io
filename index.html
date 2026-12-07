@@ -260,6 +260,22 @@
   @media (prefers-reduced-motion: reduce) { .mg *, .mg { animation: none !important; } .mg__clips > div { filter: none; } }
   /* the profile statement runs the full width of the page */
   #profile .mo-wh__text { max-width: none; font-size: clamp(28px, 3.3vw, 58px); line-height: 1.14; text-wrap: pretty; }
+  .cat-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .cat-card { position: relative; display: block; aspect-ratio: 3 / 4.4; border-radius: var(--r-lg); overflow: hidden; background: #000; color: #fff; text-decoration: none; isolation: isolate; }
+  .cat-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.16,1,.3,1), filter .5s; filter: brightness(.7) saturate(.9); }
+  .cat-card:hover video, .cat-card:focus-visible video { transform: scale(1.06); filter: brightness(.95) saturate(1.05); }
+  .cat-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .78)); }
+  .cat-card__body { position: absolute; left: var(--s-5); right: var(--s-5); bottom: var(--s-5); display: grid; gap: 4px; }
+  .cat-card__n { font-size: 13px; color: #34c38f; font-weight: 600; }
+  .cat-card__name { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.05; letter-spacing: -0.02em; }
+  .cat-card__sub { font-size: 13px; color: rgb(255 255 255 / .75); }
+  .cat-card__go { position: absolute; top: var(--s-4); right: var(--s-4); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); backdrop-filter: blur(8px); transition: background .3s, color .3s, transform .4s; }
+  .cat-card__go svg { width: 16px; height: 16px; }
+  .cat-card:hover .cat-card__go { background: #34c38f; color: #06120d; transform: rotate(45deg); }
+  .cat-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); transition: box-shadow .3s; }
+  .cat-card:hover::after { box-shadow: inset 0 0 0 2px #34c38f; }
+  @media (max-width: 1023px) { .cat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .cat-cards { gap: var(--s-3); } .cat-card { aspect-ratio: 3 / 4; } .cat-card__body { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); } .cat-card__sub { display: none; } .cat-card__go { width: 36px; height: 36px; top: var(--s-3); right: var(--s-3); } }
   #films .panel { --p-h: 480px; position: relative; overflow: hidden; background: #000; }
   #films .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .film__full { position: absolute; right: var(--s-4); bottom: var(--s-4); height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; font: 500 13px/1 Poppins, sans-serif; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
@@ -323,7 +339,6 @@
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#profile">Profile</a></div>
       <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
-      <div class="nav__item"><a class="nav__link" href="#films">Reels</a></div>
       <div class="nav__item"><a class="nav__link" href="#career">Career</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
@@ -423,84 +438,34 @@
       <div class="bgw__row bgw__row--2"><span>Animation • Editing • Colour grading • Motion graphics • Animation • Editing • Colour grading • Motion graphics • </span><span>Animation • Editing • Colour grading • Motion graphics • Animation • Editing • Colour grading • Motion graphics • </span></div>
     </div>
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="work-h">Selected work. <span class="muted">Press play on any piece.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--open span-4">
-            <h3>Faysal Bank youth ad film</h3>
-            <p>Social ad, CGI and compositing</p>
-            <div class="panel"><video src="work/faysal.mp4" poster="work/faysal.webp" muted playsinline loop preload="none" aria-label="Faysal Bank ad: a young man surfs a glowing phone through a blue city"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Faysal Bank ad"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
-          </article>
-          <article class="card card--open span-4">
-            <h3>Zalmi Cola launch ad film</h3>
-            <p>3D product ad over a city crowd</p>
-            <div class="panel"><video src="work/cgi.mp4" poster="work/cgi.webp" muted playsinline loop preload="none" aria-label="Three Zalmi drink cans lit from behind, a crowd at their foot"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Zalmi Cola ad"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
-          </article>
-          <article class="card card--open span-4">
-            <h3>Altitude restaurant reel</h3>
-            <p>Food reel, edit and colour grade</p>
-            <div class="panel"><video src="work/altitude.mp4" poster="work/altitude.webp" muted playsinline loop preload="none" aria-label="A hand dips flatbread into a sizzling skillet on a marble table"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Altitude reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
-          </article>
-        </div>
-      </div>
-      <div class="group">
-        <div class="grid">
-          <article class="card card--open span-4">
-            <h3>Deliverydevs security explainer</h3>
-            <p>Motion graphics for a tech firm</p>
-            <div class="panel"><video src="work/ddpost.mp4" poster="work/ddpost.webp" muted playsinline loop preload="none" aria-label="A shield drawn in white lines with the words Strengthen your security posture"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Deliverydevs explainer"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
-          </article>
-          <article class="card card--open span-4">
-            <h3>SF Walk With Me dog post</h3>
-            <p>Kinetic type over a jumping corgi</p>
-            <div class="panel"><video src="work/dog.mp4" poster="work/dog.webp" muted playsinline loop preload="none" aria-label="A corgi jumps under the words Your dog's joy is what we value most"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the dog-walking post"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
-          </article>
-          <article class="card card--open span-4">
-            <h3>Food Bazar burger post</h3>
-            <p>Animated menu post with title build</p>
-            <div class="panel"><video src="work/post1.mp4" poster="work/post1.webp" muted playsinline loop preload="none" aria-label="A crispy chicken burger under stage lights with the title Zinger Bliss"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Food Bazar post"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button></div>
-          </article>
-        </div>
-        <p class="work__more"><a class="link" href="https://drive.google.com/drive/folders/1oVj50kupdHbZaK9QWv97U9iuvJyz717f?usp=drive_link" rel="noopener">See all films</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- the property reels: Ahsan's own films, played from his Google Drive (shared by link) -->
-  <section class="section" id="films" aria-labelledby="films-h">
-    <div class="wrap">
       <div class="section-head">
-        <h2 id="films-h">Property reels. <span class="muted">Vertical films for real estate launches.</span></h2>
+        <h2 id="work-h">Selected work. <span class="muted">Pick a category to see the films.</span></h2>
       </div>
-      <div class="grid">
-          <article class="card card--open span-4">
-            <h3>Dubai real estate reel</h3>
-            <p>Presenter reel, edit and colour grade</p>
-            <div class="panel film" data-drive="1NN5yni9RXDENypJZRl_0G6p60EuZi-Fh"><video src="work/reel-dubai.mp4" poster="work/reel-dubai.webp" muted playsinline loop preload="none" aria-label="Dubai real estate reel: A presenter in a black blazer speaks to camera"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the Dubai real estate reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-              <button class="film__full" type="button" aria-label="Watch the full Dubai real estate reel with sound">Full film</button></div>
-          </article>
-          <article class="card card--open span-4">
-            <h3>Bhingati property film</h3>
-            <p>Project film over renders and titles</p>
-            <div class="panel film" data-drive="1nFJjxtp8WM2GRYnttOPEArytKLWT2iwX"><img class="frame__img" src="https://drive.google.com/thumbnail?id=1nFJjxtp8WM2GRYnttOPEArytKLWT2iwX&amp;sz=w800" alt="Palm-lined villas at dusk under a large gold title" loading="lazy">
-              <button class="film__full" type="button" aria-label="Watch the full Bhingati property film with sound">Full film</button></div>
-          </article>
-          <article class="card card--open span-4">
-            <h3>DAMAC Plazza reel</h3>
-            <p>Launch reel for a DAMAC project</p>
-            <div class="panel film" data-drive="1RFeQKFpLzM1D4llGT5gd_aYOlxnpJn_-"><video src="work/reel-plazza.mp4" poster="work/reel-plazza.webp" muted playsinline loop preload="none" aria-label="DAMAC Plazza reel: A lit architectural model of the Piazza Roma offices"></video>
-              <button class="work__play" type="button" aria-pressed="false" aria-label="Play the DAMAC Plazza reel"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-              <button class="film__full" type="button" aria-label="Watch the full DAMAC Plazza reel with sound">Full film</button></div>
-          </article>
+      <div class="cat-cards">
+        <a class="cat-card" href="editing.html">
+          <video src="work/altitude.mp4" poster="work/altitude.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="cat-card__body"><span class="cat-card__n">01</span><span class="cat-card__name">Editing</span><span class="cat-card__sub">Edits and colour grades &middot; 19 films</span></span>
+          <span class="cat-card__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </a>
+        <a class="cat-card" href="animation.html">
+          <video src="work/ddpost.mp4" poster="work/ddpost.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="cat-card__body"><span class="cat-card__n">02</span><span class="cat-card__name">Animation</span><span class="cat-card__sub">2D animation and motion graphics &middot; 18 films</span></span>
+          <span class="cat-card__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </a>
+        <a class="cat-card" href="ai-reels.html">
+          <video src="work/faysal.mp4" poster="work/faysal.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="cat-card__body"><span class="cat-card__n">03</span><span class="cat-card__name">AI Reels</span><span class="cat-card__sub">AI films and reels &middot; 13 films</span></span>
+          <span class="cat-card__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </a>
+        <a class="cat-card" href="real-estate.html">
+          <video src="work/reel-dubai.mp4" poster="work/reel-dubai.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="cat-card__body"><span class="cat-card__n">04</span><span class="cat-card__name">Real Estate</span><span class="cat-card__sub">Property reels for Dubai launches &middot; 19 films</span></span>
+          <span class="cat-card__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
@@ -583,7 +548,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
           <p class="footer__lede">2D animator, video editor and colourist.</p>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#profile">Profile</a></li><li><a href="#work">Work</a></li><li><a href="#films">Reels</a></li><li><a href="#career">Career</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#profile">Profile</a></li><li><a href="#work">Work</a></li><li><a href="editing.html">Editing</a></li><li><a href="animation.html">Animation</a></li><li><a href="ai-reels.html">AI Reels</a></li><li><a href="real-estate.html">Real Estate</a></li><li><a href="#career">Career</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://www.linkedin.com/in/ahsan-suleman-758011191" rel="noopener">LinkedIn</a></li><li><a href="https://drive.google.com/drive/folders/1oVj50kupdHbZaK9QWv97U9iuvJyz717f?usp=drive_link" rel="noopener">Google Drive</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -643,7 +608,7 @@
     });
     var groups = [
       [['#profile .t-label'], ''],
-      [['#work .group:first-child .card'], 'rv--wipe'], [['#work .group + .group .card'], 'rv--wipe'], [['.work__more'], ''], [['#films .card'], 'rv--wipe'],
+      [['.cat-card'], ''],
       [['#career .span-6:first-child > .t-label', '#career .span-6:first-child > .rows > li'], 'rv--side'],
       [['#career .career__group > .t-label', '#career .career__group .rows > li'], 'rv--side'],
       [['#career .start-7 > .t-label', '#career .tools-panel'], ''], [['#career .tools li'], 'rv--pop'], [['#career .tools-note'], ''],
@@ -822,6 +787,13 @@
       new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting && !held) { v.preload = 'auto'; play(); } else if (!e.isIntersecting && !v.paused) { v.pause(); set(false); } });
       }, { threshold: 0.5 }).observe(v);
+    });
+  })();
+  // the category cards: each preview plays while on screen
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.cat-card video').forEach(function (v) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.3 }).observe(v);
     });
   })();
 </script>
