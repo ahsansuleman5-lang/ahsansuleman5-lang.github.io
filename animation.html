@@ -358,6 +358,50 @@
   .cat-foot .wrap { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
   .cat-foot a { color: inherit; }
   @media (max-width: 639px) { .wk-grid { columns: 2 150px; column-gap: var(--s-3); } .wk { margin-bottom: var(--s-5); } .wk h3 { font-size: 15px; } .wk p { display: none; } .work__play { width: 40px; height: 40px; left: var(--s-3); bottom: var(--s-3); } }
+  .cat-hero { position: relative; overflow: hidden; isolation: isolate; }
+  .cat-hero > .wrap { position: relative; z-index: 1; }
+  .cbg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .cbg svg { position: absolute; right: -2%; top: 50%; translate: 0 -50%; width: min(62vw, 900px); height: auto; opacity: .55; }
+  .cbg__glow { position: absolute; width: 46vw; height: 46vw; border-radius: 50%; filter: blur(80px); opacity: .35; background: radial-gradient(circle, #34c38f, transparent 65%); animation: cbg-drift 14s ease-in-out infinite alternate; }
+  .cbg__glow--a { right: -10vw; top: -20vw; } .cbg__glow--b { left: 20vw; bottom: -30vw; background: radial-gradient(circle, #2a6f8f, transparent 65%); animation-duration: 18s; }
+  @keyframes cbg-drift { to { transform: translate(-6vw, 4vw) scale(1.15); } }
+  .cbg .ln { fill: none; stroke: #34c38f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cbg .lt { fill: none; stroke: #f1efe9; stroke-opacity: .35; stroke-width: 1.5; }
+  .cbg .fl { fill: #34c38f; }
+  /* editing: film strip runs, clips slide on the timeline, playhead sweeps */
+  .cbg .strip { animation: cbg-run 8s linear infinite; }
+  @keyframes cbg-run { to { transform: translateX(-200px); } }
+  .cbg .clip { animation: cbg-clip 6s cubic-bezier(.7,0,.2,1) infinite; }
+  .cbg .clip:nth-of-type(2) { animation-delay: -2s; } .cbg .clip:nth-of-type(3) { animation-delay: -4s; }
+  @keyframes cbg-clip { 0%, 20% { transform: translateX(0); } 40%, 70% { transform: translateX(60px); } 90%, 100% { transform: translateX(0); } }
+  .cbg .head { animation: cbg-head 6s linear infinite; }
+  @keyframes cbg-head { from { transform: translateX(0); } to { transform: translateX(640px); } }
+  /* animation: ball bounces with squash, curve draws, keyframes pulse */
+  .cbg .ball { transform-box: fill-box; transform-origin: 50% 100%; animation: cbg-bounce 1.4s cubic-bezier(.5,0,.5,1) infinite; }
+  @keyframes cbg-bounce { 0%, 100% { transform: translateY(0) scale(1.25, .75); } 12% { transform: translateY(-20px) scale(.9, 1.1); } 50% { transform: translateY(-210px) scale(1); } 88% { transform: translateY(-20px) scale(.9, 1.1); } }
+  .cbg .draw { stroke-dasharray: 1200; animation: cbg-draw 7s ease-in-out infinite; }
+  @keyframes cbg-draw { 0% { stroke-dashoffset: 1200; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1200; } }
+  .cbg .key { transform-box: fill-box; transform-origin: center; animation: cbg-key 2.4s ease-in-out infinite; }
+  .cbg .key:nth-of-type(2n) { animation-delay: .6s; } .cbg .key:nth-of-type(3n) { animation-delay: 1.2s; }
+  @keyframes cbg-key { 0%, 100% { transform: rotate(45deg) scale(1); opacity: .5; } 50% { transform: rotate(225deg) scale(1.5); opacity: 1; } }
+  .cbg .spin { transform-box: fill-box; transform-origin: center; animation: cbg-spin 16s linear infinite; }
+  @keyframes cbg-spin { to { transform: rotate(360deg); } }
+  /* ai: nodes pulse, links flow, a scan line sweeps */
+  .cbg .node { transform-box: fill-box; transform-origin: center; animation: cbg-pulse 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.37s); }
+  @keyframes cbg-pulse { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.4); } }
+  .cbg .flow { stroke-dasharray: 6 14; animation: cbg-flow 2.5s linear infinite; }
+  @keyframes cbg-flow { to { stroke-dashoffset: -40; } }
+  .cbg .scan { animation: cbg-scan 5s ease-in-out infinite alternate; }
+  @keyframes cbg-scan { from { transform: translateY(0); } to { transform: translateY(380px); } }
+  /* real estate: the skyline draws up, windows light, the crane swings */
+  .cbg .sky { stroke-dasharray: 2600; animation: cbg-sky 10s ease-in-out infinite; }
+  @keyframes cbg-sky { 0% { stroke-dashoffset: 2600; } 40%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 2600; } }
+  .cbg .win { opacity: 0; animation: cbg-win 10s ease-in-out infinite; animation-delay: calc(var(--i) * .13s); }
+  @keyframes cbg-win { 0%, 35% { opacity: 0; } 45%, 78% { opacity: .9; } 88%, 100% { opacity: 0; } }
+  .cbg .jib { transform-box: view-box; transform-origin: 700px 90px; animation: cbg-jib 7s ease-in-out infinite alternate; }
+  @keyframes cbg-jib { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  @media (max-width: 639px) { .cbg svg { width: 120vw; right: -30vw; opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .cbg *, .cbg { animation: none !important; } .cbg .win { opacity: .6; } }
 </style>
 </head>
 <body>
@@ -381,6 +425,7 @@
 </header>
 <main id="top">
   <section class="section cat-hero ground-inverse grad" aria-labelledby="cat-h">
+    <div class="cbg" aria-hidden="true"><div class="cbg__glow cbg__glow--a"></div><div class="cbg__glow cbg__glow--b"></div><svg viewBox="0 0 720 400"><path class="ln draw" d="M40 330 C 160 40, 300 40, 360 200 S 560 360, 680 70" /><line x1="40" y1="362" x2="680" y2="362" class="lt"/><rect class="key" x="80" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="200" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="330" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="470" y="356" width="12" height="12" fill="#34c38f"/><rect class="key" x="600" y="356" width="12" height="12" fill="#34c38f"/><g transform="translate(560 300)"><ellipse cx="0" cy="40" rx="34" ry="6" fill="#000" opacity=".35"/><circle class="ball" cx="0" cy="12" r="28" fill="#34c38f" opacity=".85"/></g><g class="spin" opacity=".6"><circle cx="180" cy="120" r="46" class="lt" stroke-dasharray="4 8"/><circle cx="180" cy="74" r="6" class="fl"/></g><g opacity=".7"><circle cx="360" cy="200" r="7" class="fl"/><line x1="300" y1="150" x2="420" y2="250" class="lt"/><circle cx="300" cy="150" r="4" fill="#f1efe9"/><circle cx="420" cy="250" r="4" fill="#f1efe9"/></g></svg></div>
     <div class="wrap">
       <a class="back" href="index.html#work">&larr; All work</a>
       <h1 id="cat-h">Animation<span>.</span></h1>
