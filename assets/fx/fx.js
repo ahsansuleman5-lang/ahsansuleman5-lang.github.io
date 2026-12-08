@@ -16,6 +16,7 @@
     if (!window.Lenis) return;
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
     document.documentElement.classList.add('lenis-on');
+    if (document.documentElement.classList.contains('intro-on')) { lenis.stop(); document.addEventListener('intro:leaving', function () { lenis.start(); lenis.scrollTo(0, { immediate: true }); }, { once: true }); }
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
