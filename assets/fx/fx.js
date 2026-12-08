@@ -56,14 +56,16 @@
   var frame = function () {
     ticking = false;
     if (stripHost) {
-      var r0 = stripHost.getBoundingClientRect();
-      var p0 = Math.max(0, Math.min(1, (innerHeight - r0.top) / (innerHeight * 1.1)));
-      var e0 = 1 - Math.pow(1 - p0, 3);
       strips.forEach(function (st, i) {
-        var from = i ? 2.0 : 2.6;
-        st.style.scale = (from - (from - 1) * e0).toFixed(3);
-        st.style.translate = ((1 - e0) * (i ? -18 : 14)).toFixed(2) + 'vw ' + ((1 - e0) * (i ? -40 : 60)).toFixed(1) + 'px';
-        st.style.opacity = (0.06 + 0.16 * e0).toFixed(3);
+        // its own place on screen: zoomed in as it enters at the bottom, full view by the time it is a third of the way up
+        var r = st.parentElement.getBoundingClientRect(), y = r.top + st.offsetTop + st.offsetHeight / 2;
+        var p = Math.max(0, Math.min(1, (innerHeight * 1.05 - y) / (innerHeight * 0.75)));
+        var e = 1 - Math.pow(1 - p, 3), from = i ? 2.4 : 3;
+        st.style.scale = (from - (from - 1) * e).toFixed(3);
+        st.style.translate = ((1 - e) * (i ? -22 : 18)).toFixed(2) + 'vw ' + ((1 - e) * (i ? -30 : 40)).toFixed(1) + 'px';
+        st.style.rotate = ((i ? 5 : -7) + (1 - e) * (i ? 10 : -12)).toFixed(2) + 'deg';
+        st.style.opacity = (0.1 + 0.25 * e).toFixed(3);
+        st.style.filter = 'blur(' + ((1 - e) * 3).toFixed(2) + 'px)';
       });
     }
     ghosts.forEach(function (g) { g.style.setProperty('--gp', prog(g.parentElement).toFixed(3)); });
