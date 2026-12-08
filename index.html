@@ -83,7 +83,14 @@
   }
   /* hero without the photo: centred, larger type, the showreel shows through more */
   .hero__text--solo { grid-column: 1 / -1; max-width: 980px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .hero__text--solo h1 { font-size: clamp(48px, 7.4vw, 112px) !important; line-height: 1.02; letter-spacing: -0.035em; background: linear-gradient(100deg, #f4f1ec 30%, #7ee2bb 62%, #8b9cff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero__text--solo h1 { font-size: clamp(40px, 7.2vw, 116px) !important; line-height: .96; letter-spacing: -0.03em; font-weight: 800; text-transform: uppercase; filter: drop-shadow(0 10px 40px rgb(52 195 143 / .25)); }
+  .hero__text--solo h1 .h1-a { display: block; background: linear-gradient(100deg, #ffffff 0%, #ffffff 35%, #7ee2bb 50%, #ffffff 65%, #e9fff6 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: h1-shine 6s ease-in-out infinite; }
+  .hero__text--solo h1 .h1-b { position: relative; display: block; color: transparent; -webkit-text-stroke: 2px #7ee2bb; }
+  .hero__text--solo h1 .h1-b::after { content: attr(data-text); position: absolute; inset: 0; background: linear-gradient(100deg, #34c38f, #5fd4c4 45%, #8b9cff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); animation: h1-fill 7s cubic-bezier(.77,0,.18,1) infinite; }
+  @keyframes h1-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+  @keyframes h1-fill { 0%, 8% { clip-path: inset(0 100% 0 0); } 40%, 70% { clip-path: inset(0 0 0 0); } 95%, 100% { clip-path: inset(0 0 0 100%); } }
+  @media (prefers-reduced-motion: reduce) { .hero__text--solo h1 .h1-a, .hero__text--solo h1 .h1-b::after { animation: none; } .hero__text--solo h1 .h1-b::after { clip-path: none; } }
+  @media (max-width: 639px) { .hero__text--solo h1 .h1-b { -webkit-text-stroke-width: 1.4px; } }
   .hero__text--solo .hero__lead { max-width: 640px; font-size: clamp(17px, 1.4vw, 20px); }
   .hero__text--solo .btn-row { justify-content: center; }
   .hero__text--solo .hero__kicker { justify-content: center; padding: 6px 14px; border-radius: 999px; border: 1px solid rgb(126 226 187 / .3); background: rgb(52 195 143 / .08); }
@@ -418,7 +425,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text hero__text--solo">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>6 years in animation and editing</p>
-        <h1 id="hero-h">2D animator and video editor</h1>
+        <h1 id="hero-h"><span class="h1-a">2D animator</span> <span class="h1-b" data-text="and video editor">and video editor</span></h1>
         <p class="hero__lead">I&rsquo;m Ahsan Suleman. I animate, cut and colour-grade ads, property reels and social posts in After Effects, Premiere Pro and DaVinci Resolve.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#message">Contact Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-showreel>Watch showreel</button></div>
       </div>
