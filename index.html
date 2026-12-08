@@ -721,6 +721,7 @@
     var html = document.documentElement;
     if (!calm) {
       requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('hx-in'); }); });
+      setTimeout(function () { html.classList.add('hx-in'); }, 150);
       setTimeout(function () { html.classList.add('hx-done'); draw(); }, 3200);
     }
     var draw = function () {
