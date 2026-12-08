@@ -53,12 +53,18 @@
   // the film strips behind the profile: zoomed in close as the section arrives, pulling out to full view as you scroll
   var strips = [].slice.call(document.querySelectorAll('.bgfx__strip'));
   var stripHost = strips.length ? strips[0].closest('section') : null;
+  // fill each strip's track so it never runs out of frames on a wide screen: repeat the whole set (the loop still meets itself)
+  strips.forEach(function (st) {
+    var tr = st.querySelector('.bgfx__track'); if (!tr) return;
+    var set = [].slice.call(tr.children), guard = 0;
+    while (tr.scrollWidth < st.offsetWidth * 3.2 && guard++ < 4) set.forEach(function (n) { tr.append(n.cloneNode(true)); });
+  });
   var frame = function () {
     ticking = false;
     if (stripHost) {
       strips.forEach(function (st, i) {
         // its own place on screen: zoomed in as it enters at the bottom, full view by the time it is a third of the way up
-        var r = st.parentElement.getBoundingClientRect(), y = r.top + st.offsetTop + st.offsetHeight / 2;
+        var rr = st.getBoundingClientRect(), y = (rr.top + rr.bottom) / 2 - (parseFloat(st.style.translate.split(' ')[1]) || 0);
         var p = Math.max(0, Math.min(1, (innerHeight * 1.05 - y) / (innerHeight * 0.75)));
         var e = 1 - Math.pow(1 - p, 3), from = i ? 2.4 : 3;
         st.style.scale = (from - (from - 1) * e).toFixed(3);
