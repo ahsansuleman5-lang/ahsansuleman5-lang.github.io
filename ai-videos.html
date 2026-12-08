@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Videos: Ahsan Suleman</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="AI Videos work by Ahsan Suleman. Talking-avatar ads and presenter reels made with AI, cut with captions, music and motion graphics.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ahsan Suleman: 2D animator and video editor">
@@ -77,6 +78,28 @@
     .nav .nav__toggle { display: none; }
     .nav__links .nav__link { padding-left: 10px; padding-right: 10px; font-size: 14px; }
   }
+  .mark-photo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; flex: none; box-shadow: 0 0 0 2px #34c38f, 0 0 14px rgb(52 195 143 / .45); margin-right: 10px; vertical-align: middle; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .nav__logo:hover .mark-photo { transform: rotate(-8deg) scale(1.08); }
+  .nav__logo { display: inline-flex; align-items: center; }
+  /* hero: entrance, then a scroll-driven 3D move and a cursor tilt */
+  .hero { perspective: 1400px; }
+  .hero__media { transform-style: preserve-3d; will-change: transform; transition: border-radius .4s; }
+  .hero__media > img { will-change: transform; }
+  .hero__shine { position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 20%), rgb(255 255 255 / .16), transparent 45%); mix-blend-mode: soft-light; opacity: 0; transition: opacity .4s; }
+  .hero:hover .hero__shine { opacity: 1; }
+  .hero__ring { position: absolute; inset: -14px; border-radius: 30px; border: 1px solid rgb(52 195 143 / .35); pointer-events: none; z-index: -1; }
+  html.hx .hero__text > * { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+  html.hx .hero__media { clip-path: inset(100% 0 0 0 round 24px); }
+  html.hx .hero__media > img { transform: scale(1.35); }
+  html.hx .ly-float { opacity: 0; transform: translateX(-60px); }
+  html.hx .hero__ring { opacity: 0; transform: scale(.9); }
+  html.hx.hx-in .hero__text > * { opacity: 1; transform: none; filter: none; transition: opacity 1s, transform 1.1s cubic-bezier(.16,1,.3,1), filter 1s; }
+  html.hx.hx-in .hero__text > :nth-child(2) { transition-delay: .12s; } html.hx.hx-in .hero__text > :nth-child(3) { transition-delay: .24s; } html.hx.hx-in .hero__text > :nth-child(4) { transition-delay: .36s; }
+  html.hx.hx-in .hero__media { clip-path: inset(0 0 0 0 round 24px); transition: clip-path 1.4s cubic-bezier(.77,0,.18,1) .15s; }
+  html.hx.hx-in .hero__media > img { transform: scale(1); transition: transform 1.8s cubic-bezier(.16,1,.3,1) .15s; }
+  html.hx.hx-in .ly-float { opacity: 1; transform: none; transition: opacity .8s 1.1s, transform 1s cubic-bezier(.16,1,.3,1) 1.1s; }
+  html.hx.hx-in .hero__ring { opacity: 1; transform: none; transition: opacity 1s 1.3s, transform 1.2s cubic-bezier(.16,1,.3,1) 1.3s; }
+  html.hx.hx-done .hero__text > *, html.hx.hx-done .hero__media, html.hx.hx-done .hero__media > img, html.hx.hx-done .ly-float { transition: none; }
   .nav__link.is-here, .nav__link[aria-current="page"] { color: #34c38f; }
   .nav__link[aria-current="page"]::after { height: 3px; background: #34c38f; }
   main > .section#work { padding-top: clamp(40px, 5vw, 72px); min-height: 0; }
@@ -437,7 +460,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
+    <a class="nav__logo" href="#top"><img class="mark-photo" src="img/ahsan-new-400.webp" alt="" width="34" height="34">Ahsan Suleman</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="index.html#profile">Profile</a></div>
       <div class="nav__item"><a class="nav__link" href="portfolio.html" aria-current="page">Portfolio</a></div>

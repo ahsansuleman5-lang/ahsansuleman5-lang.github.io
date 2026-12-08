@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ahsan Suleman: 2D animator and video editor</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="Portfolio and CV of Ahsan Suleman, who animates, cuts and colour-grades ads, property reels and social posts.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ahsan Suleman: 2D animator and video editor">
@@ -80,6 +81,28 @@
     .nav .nav__toggle { display: none; }
     .nav__links .nav__link { padding-left: 10px; padding-right: 10px; font-size: 14px; }
   }
+  .mark-photo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; flex: none; box-shadow: 0 0 0 2px #34c38f, 0 0 14px rgb(52 195 143 / .45); margin-right: 10px; vertical-align: middle; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .nav__logo:hover .mark-photo { transform: rotate(-8deg) scale(1.08); }
+  .nav__logo { display: inline-flex; align-items: center; }
+  /* hero: entrance, then a scroll-driven 3D move and a cursor tilt */
+  .hero { perspective: 1400px; }
+  .hero__media { transform-style: preserve-3d; will-change: transform; transition: border-radius .4s; }
+  .hero__media > img { will-change: transform; }
+  .hero__shine { position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 20%), rgb(255 255 255 / .16), transparent 45%); mix-blend-mode: soft-light; opacity: 0; transition: opacity .4s; }
+  .hero:hover .hero__shine { opacity: 1; }
+  .hero__ring { position: absolute; inset: -14px; border-radius: 30px; border: 1px solid rgb(52 195 143 / .35); pointer-events: none; z-index: -1; }
+  html.hx .hero__text > * { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+  html.hx .hero__media { clip-path: inset(100% 0 0 0 round 24px); }
+  html.hx .hero__media > img { transform: scale(1.35); }
+  html.hx .ly-float { opacity: 0; transform: translateX(-60px); }
+  html.hx .hero__ring { opacity: 0; transform: scale(.9); }
+  html.hx.hx-in .hero__text > * { opacity: 1; transform: none; filter: none; transition: opacity 1s, transform 1.1s cubic-bezier(.16,1,.3,1), filter 1s; }
+  html.hx.hx-in .hero__text > :nth-child(2) { transition-delay: .12s; } html.hx.hx-in .hero__text > :nth-child(3) { transition-delay: .24s; } html.hx.hx-in .hero__text > :nth-child(4) { transition-delay: .36s; }
+  html.hx.hx-in .hero__media { clip-path: inset(0 0 0 0 round 24px); transition: clip-path 1.4s cubic-bezier(.77,0,.18,1) .15s; }
+  html.hx.hx-in .hero__media > img { transform: scale(1); transition: transform 1.8s cubic-bezier(.16,1,.3,1) .15s; }
+  html.hx.hx-in .ly-float { opacity: 1; transform: none; transition: opacity .8s 1.1s, transform 1s cubic-bezier(.16,1,.3,1) 1.1s; }
+  html.hx.hx-in .hero__ring { opacity: 1; transform: none; transition: opacity 1s 1.3s, transform 1.2s cubic-bezier(.16,1,.3,1) 1.3s; }
+  html.hx.hx-done .hero__text > *, html.hx.hx-done .hero__media, html.hx.hx-done .hero__media > img, html.hx.hx-done .ly-float { transition: none; }
   .nav__link.is-here, .nav__link[aria-current="page"] { color: #34c38f; }
   .nav__link[aria-current="page"]::after { height: 3px; background: #34c38f; }
   main > .section#work { padding-top: clamp(40px, 5vw, 72px); min-height: 0; }
@@ -351,7 +374,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
+    <a class="nav__logo" href="#top"><img class="mark-photo" src="img/ahsan-new-400.webp" alt="" width="34" height="34">Ahsan Suleman</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#profile">Profile</a></div>
       <div class="nav__item"><a class="nav__link" href="portfolio.html" data-spy="#work">Portfolio</a></div>
@@ -368,7 +391,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split ground-inverse grad" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split ground-inverse grad" aria-labelledby="hero-h">
     <!-- the showreel: a wall of Ahsan's own clips, faint behind the intro -->
     <video class="hero__reel" src="work/showreel.mp4" poster="work/showreel.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <button class="reel-pause" type="button" aria-pressed="false" aria-label="Pause showreel"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
@@ -381,6 +404,7 @@
       </div>
       <div class="hero__media span-6 start-7">
         <img src="img/ahsan-new-1024.webp" srcset="img/ahsan-new-400.webp 400w, img/ahsan-new-720.webp 720w, img/ahsan-new-1024.webp 1024w" sizes="(min-width: 1024px) 628px, 100vw" alt="Ahsan Suleman in a white shirt with arms crossed, lit in teal and red" style="--ly-pos: 50% 25%; --ly-pos-phone: 50% 14%" fetchpriority="high" data-source="client" data-subject="Ahsan Suleman">
+        <span class="hero__shine" aria-hidden="true"></span>
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Now</span><span>Since Dec 2022</span></div>
           <div class="ly-float__title">2D animator and editor at Virtue Xolutions</div>
@@ -596,7 +620,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ahsan Suleman</a>
+          <a class="nav__logo" href="#top"><img class="mark-photo" src="img/ahsan-new-400.webp" alt="" width="34" height="34">Ahsan Suleman</a>
           <p class="footer__lede">2D animator, video editor and colourist.</p>
         </div>
         <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#profile">Profile</a></li><li><a href="#work">Work</a></li><li><a href="editing.html">Editing</a></li><li><a href="animation.html">Animation</a></li><li><a href="ai-reels.html">AI Reels</a></li><li><a href="instagram.html">Instagram</a></li><li><a href="real-estate.html">Real Estate</a></li><li><a href="#career">Career</a></li></ul></div>
@@ -690,17 +714,45 @@
   (function () {
     var nav = document.querySelector('.nav'), bar = document.createElement('div');
     bar.className = 'scroll-bar'; bar.setAttribute('aria-hidden', 'true'); nav.append(bar);
-    var img = document.querySelector('.hero__media > img'), txt = document.querySelector('.hero__text');
-    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, raf = 0;
+    var hero = document.querySelector('.hero'), media = document.querySelector('.hero__media'), img = media && media.querySelector('img');
+    var parts = [].slice.call(document.querySelectorAll('.hero__text > *')), card = document.querySelector('.hero .ly-float');
+    var reel = document.querySelector('.hero__reel'), ring = null;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 900px)'), raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
+    var html = document.documentElement;
+    if (!calm) {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('hx-in'); }); });
+      setTimeout(function () { html.classList.add('hx-done'); draw(); }, 3200);
+    }
     var draw = function () {
       raf = 0;
       var y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h;
       bar.style.setProperty('--p', max > 0 ? Math.min(1, y / max) : 0);
-      if (calm || y > h) return;
-      var k = y / h;
-      if (img) img.style.transform = 'translate3d(0,' + (y * 0.18) + 'px,0) scale(' + (1 + k * 0.08) + ')';
-      if (txt) { txt.style.transform = 'translate3d(0,' + (y * -0.12) + 'px,0)'; txt.style.opacity = String(Math.max(0, 1 - k * 1.3)); }
+      if (calm || !html.classList.contains('hx-done')) return;
+      var k = Math.min(1, Math.max(0, y / h)), e = k * k * (3 - 2 * k);
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+      if (media) {
+        media.style.transform = 'translate3d(0,' + (-e * 90) + 'px,0) rotateX(' + (e * 16 + cy * -6) + 'deg) rotateY(' + (e * -10 + cx * 8) + 'deg) scale(' + (1 - e * 0.14) + ')';
+        media.style.clipPath = 'inset(0 0 ' + (e * 18) + '% 0 round ' + (24 + e * 60) + 'px)';
+        media.style.setProperty('--mx', (50 + cx * 40) + '%'); media.style.setProperty('--my', (40 + cy * 40) + '%');
+      }
+      if (img) img.style.transform = 'translate3d(' + (cx * -14) + 'px,' + (e * 70 + cy * -10) + 'px,0) scale(' + (1.06 + e * 0.22) + ')';
+      parts.forEach(function (el, i) {
+        var sp = [1.4, 1.1, 0.8, 0.55][i] || 0.5;
+        el.style.transform = 'translate3d(' + (cx * (6 + i * 3)) + 'px,' + (-y * 0.35 * sp) + 'px,0)';
+        el.style.opacity = String(Math.max(0, 1 - e * (1.2 + i * 0.25)));
+        el.style.filter = 'blur(' + (e * (4 + i * 2)).toFixed(2) + 'px)';
+      });
+      if (card) card.style.transform = 'translate3d(' + (-e * 160) + 'px,' + (e * 40) + 'px,40px) rotate(' + (-e * 8) + 'deg)';
+      if (ring) ring.style.transform = 'scale(' + (1 + e * 0.12) + ') rotate(' + (e * 4) + 'deg)';
+      if (reel) reel.style.transform = 'scale(' + (1 + e * 0.25) + ')';
+      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(draw);
     };
+    if (hero && !calm) hero.addEventListener('pointermove', function (ev) {
+      if (!wide.matches || ev.pointerType !== 'mouse') return;
+      var r = hero.getBoundingClientRect(); tx = (ev.clientX - r.left) / r.width * 2 - 1; ty = (ev.clientY - r.top) / r.height * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    if (hero) hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(draw); });
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
     addEventListener('resize', draw); draw();
   })();
