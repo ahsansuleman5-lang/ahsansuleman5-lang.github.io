@@ -439,9 +439,8 @@
   // show the welcome screen on arrival, not when coming back from another page of the site or to a section link
   (function () {
     var el = document.getElementById('intro'), html = document.documentElement;
-    var fromSite = document.referrer && document.referrer.indexOf(location.host) > -1;
-    var seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
-    if (location.hash || fromSite || seen) { el.remove(); return; }
+    // every time the home page opens or reloads; not when a link points at a section (#contact, #message …)
+    if (location.hash && location.hash !== '#top') { el.remove(); return; }
     html.classList.add('intro-on');
     var btn = el.querySelector('.intro__enter');
     btn.focus({ preventScroll: true });
@@ -449,7 +448,6 @@
       var r = btn.getBoundingClientRect();
       el.style.setProperty('--ix', (r.left + r.width / 2) + 'px'); el.style.setProperty('--iy', (r.top + r.height / 2) + 'px');
       el.classList.add('is-out'); html.classList.remove('intro-on');
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
       window.scrollTo(0, 0);
       setTimeout(function () { el.remove(); document.dispatchEvent(new Event('intro:done')); }, 1150);
       document.dispatchEvent(new Event('intro:leaving'));
