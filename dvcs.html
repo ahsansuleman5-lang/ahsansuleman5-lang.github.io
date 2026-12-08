@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DVCs: Ahsan Suleman</title>
-<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash||location.hash==='#top'){window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)})}}catch(e){}</script>
 <link rel="stylesheet" href="assets/fx/fx.css?v=7">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="DVCs work by Ahsan Suleman. Brand commercials for restaurants, cars and health products, from edit to colour grade.">
@@ -437,8 +436,9 @@
   // show the welcome screen on arrival, not when coming back from another page of the site or to a section link
   (function () {
     var el = document.getElementById('intro'), html = document.documentElement;
-    // every time the home page opens or reloads; not when a link points at a section (#contact, #message …)
-    if (location.hash && location.hash !== '#top') { el.remove(); return; }
+    // once per visit: the first time the site opens; not on refresh, not on coming back, not for section links
+    var seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+    if (seen || (location.hash && location.hash !== '#top')) { el.remove(); return; }
     html.classList.add('intro-on');
     var btn = el.querySelector('.intro__enter');
     btn.focus({ preventScroll: true });
@@ -446,6 +446,7 @@
       var r = btn.getBoundingClientRect();
       el.style.setProperty('--ix', (r.left + r.width / 2) + 'px'); el.style.setProperty('--iy', (r.top + r.height / 2) + 'px');
       el.classList.add('is-out'); html.classList.remove('intro-on');
+      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
       window.scrollTo(0, 0);
       setTimeout(function () { el.remove(); document.dispatchEvent(new Event('intro:done')); }, 1150);
       document.dispatchEvent(new Event('intro:leaving'));
