@@ -81,6 +81,15 @@
     .nav .nav__toggle { display: none; }
     .nav__links .nav__link { padding-left: 10px; padding-right: 10px; font-size: 14px; }
   }
+  /* hero without the photo: centred, larger type, the showreel shows through more */
+  .hero__text--solo { grid-column: 1 / -1; max-width: 980px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero__text--solo h1 { font-size: clamp(48px, 7.4vw, 112px) !important; line-height: 1.02; letter-spacing: -0.035em; background: linear-gradient(100deg, #f4f1ec 30%, #7ee2bb 62%, #8b9cff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero__text--solo .hero__lead { max-width: 640px; font-size: clamp(17px, 1.4vw, 20px); }
+  .hero__text--solo .btn-row { justify-content: center; }
+  .hero__text--solo .hero__kicker { justify-content: center; padding: 6px 14px; border-radius: 999px; border: 1px solid rgb(126 226 187 / .3); background: rgb(52 195 143 / .08); }
+  .hero.hero--split { align-items: center; }
+  .hero__reel { opacity: .34 !important; mix-blend-mode: screen; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(70% 60% at 50% 45%, transparent 30%, rgb(5 8 16 / .65) 100%); }
   .mark-photo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; flex: none; box-shadow: 0 0 0 2px #34c38f, 0 0 14px rgb(52 195 143 / .45); margin-right: 10px; vertical-align: middle; transition: transform .5s cubic-bezier(.16,1,.3,1); }
   .nav__logo:hover .mark-photo { transform: rotate(-8deg) scale(1.08); }
   .nav__logo { display: inline-flex; align-items: center; }
@@ -109,7 +118,11 @@
   main > .section.cat-grid { padding-top: var(--s-6); }
   .nav__link.is-here::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 3px; border-radius: 2px; background: #34c38f; }
   .hero h1 { font-size: calc(var(--ly-h1) * .88); }   /* Poppins runs wider: three lines, as the hero asks */
-  .grad { --muted: #c3cbc9; background: linear-gradient(118deg, #4a2316 0%, #22272a 40%, #0e3437 72%, #0f5257 100%); }
+  .grad { --muted: #c4d0d6; background:
+      radial-gradient(60% 70% at 88% 12%, rgb(52 195 143 / .30), transparent 60%),
+      radial-gradient(55% 65% at 8% 92%, rgb(99 102 241 / .26), transparent 60%),
+      radial-gradient(40% 50% at 50% 50%, rgb(20 184 166 / .10), transparent 70%),
+      linear-gradient(125deg, #070b16 0%, #0b1426 38%, #0a2530 68%, #0b3a33 100%); }
   .hero.grad .hero__media { background: #1b2a2b; }
   .hero.grad .ly-float { background: var(--p-inv-surface); color: var(--p-inv-ink); border-color: rgb(244 241 236 / .16); }
   #work .panel { --p-h: 440px; position: relative; overflow: hidden; background: #1b2a2b; }
@@ -396,19 +409,11 @@
     <video class="hero__reel" src="work/showreel.mp4" poster="work/showreel.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <button class="reel-pause" type="button" aria-pressed="false" aria-label="Pause showreel"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+      <div class="hero__text hero__text--solo">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>6 years in animation and editing</p>
         <h1 id="hero-h">2D animator and video editor</h1>
         <p class="hero__lead">I&rsquo;m Ahsan Suleman. I animate, cut and colour-grade ads, property reels and social posts in After Effects, Premiere Pro and DaVinci Resolve.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#message">Contact Ahsan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-showreel>Watch showreel</button></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/ahsan-new-1024.webp" srcset="img/ahsan-new-400.webp 400w, img/ahsan-new-720.webp 720w, img/ahsan-new-1024.webp 1024w" sizes="(min-width: 1024px) 628px, 100vw" alt="Ahsan Suleman in a white shirt with arms crossed, lit in teal and red" style="--ly-pos: 50% 25%; --ly-pos-phone: 50% 14%" fetchpriority="high" data-source="client" data-subject="Ahsan Suleman">
-        <span class="hero__shine" aria-hidden="true"></span>
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">Now</span><span>Since Dec 2022</span></div>
-          <div class="ly-float__title">2D animator and editor at Virtue Xolutions</div>
-        </div>
       </div>
     </div></div>
   </section>
