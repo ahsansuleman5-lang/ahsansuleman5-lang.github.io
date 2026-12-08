@@ -73,6 +73,13 @@
     .grad, #contact .btn--xl::before { animation: none; }
   }
   /* the menu word of the section on screen: a green line under it */
+  /* the menu words stay in the bar from tablet width up; the menu button is for phones only */
+  @media (min-width: 700px) and (max-width: 1023px) {
+    .nav:not(.is-open) .nav__links { display: flex; flex-direction: row; position: static; justify-content: center; gap: 0; padding: 0; background: none; }
+    .nav .nav__actions { display: flex; }
+    .nav .nav__toggle { display: none; }
+    .nav__links .nav__link { padding-left: 10px; padding-right: 10px; font-size: 14px; }
+  }
   .nav__link.is-here, .nav__link[aria-current="page"] { color: #34c38f; }
   .nav__link[aria-current="page"]::after { height: 3px; background: #34c38f; }
   main > .section#work { padding-top: clamp(40px, 5vw, 72px); min-height: 0; }
