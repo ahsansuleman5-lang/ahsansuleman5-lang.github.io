@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Editing: Ahsan Suleman</title>
+<link rel="stylesheet" href="assets/fx/fx.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="Editing work by Ahsan Suleman. Restaurant reels, brand films and trailers, cut in Premiere Pro and graded in DaVinci Resolve.">
 <meta property="og:type" content="website">
@@ -79,8 +80,15 @@
     .nav__links .nav__link { padding-left: 10px; padding-right: 10px; font-size: 14px; }
   }
   /* hero without the photo: centred, larger type, the showreel shows through more */
-  .hero__text--solo { grid-column: 1 / -1; max-width: 980px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .hero__text--solo h1 { font-size: clamp(48px, 7.4vw, 112px) !important; line-height: 1.02; letter-spacing: -0.035em; background: linear-gradient(100deg, #f4f1ec 30%, #7ee2bb 62%, #8b9cff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero__text--solo { grid-column: 1 / -1; max-width: 1280px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero__text--solo h1 { font-size: clamp(26px, 6.1vw, 104px) !important; white-space: nowrap; line-height: .96; letter-spacing: -0.03em; font-weight: 800; text-transform: uppercase; filter: drop-shadow(0 10px 40px rgb(52 195 143 / .25)); }
+  .hero__text--solo h1 .h1-a { display: block; background: linear-gradient(100deg, #ffffff 0%, #ffffff 35%, #7ee2bb 50%, #ffffff 65%, #e9fff6 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: h1-shine 6s ease-in-out infinite; }
+  .hero__text--solo h1 .h1-b { position: relative; display: block; color: transparent; -webkit-text-stroke: 2px #7ee2bb; }
+  .hero__text--solo h1 .h1-b::after { content: attr(data-text); position: absolute; inset: 0; background: linear-gradient(100deg, #34c38f, #5fd4c4 45%, #8b9cff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); animation: h1-fill 7s cubic-bezier(.77,0,.18,1) infinite; }
+  @keyframes h1-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+  @keyframes h1-fill { 0%, 8% { clip-path: inset(0 100% 0 0); } 40%, 70% { clip-path: inset(0 0 0 0); } 95%, 100% { clip-path: inset(0 0 0 100%); } }
+  @media (prefers-reduced-motion: reduce) { .hero__text--solo h1 .h1-a, .hero__text--solo h1 .h1-b::after { animation: none; } .hero__text--solo h1 .h1-b::after { clip-path: none; } }
+  @media (max-width: 639px) { .hero__text--solo h1 .h1-b { -webkit-text-stroke-width: 1.4px; } }
   .hero__text--solo .hero__lead { max-width: 640px; font-size: clamp(17px, 1.4vw, 20px); }
   .hero__text--solo .btn-row { justify-content: center; }
   .hero__text--solo .hero__kicker { justify-content: center; padding: 6px 14px; border-radius: 999px; border: 1px solid rgb(126 226 187 / .3); background: rgb(52 195 143 / .08); }
@@ -302,7 +310,7 @@
   @media (max-width: 639px) { #profile { --hm: 2; } .mg__clips { height: 48px; } .mg__wave i:nth-child(2n) { display: none; } .mg__tc { display: none; } }
   @media (prefers-reduced-motion: reduce) { .mg *, .mg { animation: none !important; } .mg__clips > div { filter: none; } }
   /* the profile statement runs the full width of the page */
-  #profile .mo-wh__text { max-width: none; font-size: clamp(26px, 3.1vw, 54px); line-height: 1.08; text-wrap: pretty; font-weight: 700; text-transform: uppercase; letter-spacing: -0.015em; }
+  #profile .mo-wh__text { max-width: 1100px; font-size: clamp(20px, 2.2vw, 36px); line-height: 1.15; text-wrap: pretty; font-weight: 700; text-transform: uppercase; letter-spacing: -0.015em; }
   /* section headings site-wide: bold caps, lit word by word as they cross the screen (like the profile statement) */
   #work h2, #career h2, #contact h2, .cat-hero h1 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.04; }
   #work h2 .muted, #career h2 .muted { display: block; font-size: .55em; font-weight: 600; letter-spacing: 0; margin-top: .25em; }
@@ -517,7 +525,8 @@
       </nav>
     </div>
   </section>
-  <section class="section cat-grid" aria-label="Editing films">
+  <section class="section cat-grid has-ghost" aria-label="Editing films">
+    <div class="ghost" aria-hidden="true">Editing · Editing</div>
     <div class="wrap">
       <div class="wk-grid">
       <article class="wk">
@@ -643,6 +652,7 @@
 </footer>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/fx/fx.js" defer></script>
 <script>
   // scroll reveal: tiles rise in, both directions
   (function () {

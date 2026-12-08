@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ahsan Suleman: 2D animator and video editor</title>
+<link rel="stylesheet" href="assets/fx/fx.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="Portfolio and CV of Ahsan Suleman, who animates, cuts and colour-grades ads, property reels and social posts.">
 <meta property="og:type" content="website">
@@ -82,8 +83,8 @@
     .nav__links .nav__link { padding-left: 10px; padding-right: 10px; font-size: 14px; }
   }
   /* hero without the photo: centred, larger type, the showreel shows through more */
-  .hero__text--solo { grid-column: 1 / -1; max-width: 980px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .hero__text--solo h1 { font-size: clamp(40px, 7.2vw, 116px) !important; line-height: .96; letter-spacing: -0.03em; font-weight: 800; text-transform: uppercase; filter: drop-shadow(0 10px 40px rgb(52 195 143 / .25)); }
+  .hero__text--solo { grid-column: 1 / -1; max-width: 1280px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero__text--solo h1 { font-size: clamp(26px, 6.1vw, 104px) !important; white-space: nowrap; line-height: .96; letter-spacing: -0.03em; font-weight: 800; text-transform: uppercase; filter: drop-shadow(0 10px 40px rgb(52 195 143 / .25)); }
   .hero__text--solo h1 .h1-a { display: block; background: linear-gradient(100deg, #ffffff 0%, #ffffff 35%, #7ee2bb 50%, #ffffff 65%, #e9fff6 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: h1-shine 6s ease-in-out infinite; }
   .hero__text--solo h1 .h1-b { position: relative; display: block; color: transparent; -webkit-text-stroke: 2px #7ee2bb; }
   .hero__text--solo h1 .h1-b::after { content: attr(data-text); position: absolute; inset: 0; background: linear-gradient(100deg, #34c38f, #5fd4c4 45%, #8b9cff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); animation: h1-fill 7s cubic-bezier(.77,0,.18,1) infinite; }
@@ -432,7 +433,12 @@
     </div></div>
   </section>
 
-  <section class="section statement" id="profile" data-moment="word-highlight" aria-labelledby="profile-h">
+<div class="marq" aria-hidden="true">
+  <div class="row"><span>2D animation</span><span>Video editing</span><span>Colour grading</span><span>Motion graphics</span><span>AI videos</span><span>Property reels</span><span>DVCs</span><span>2D animation</span><span>Video editing</span><span>Colour grading</span><span>Motion graphics</span><span>AI videos</span><span>Property reels</span><span>DVCs</span></div>
+  <div class="row r2"><span>Faysal Bank</span><span>DAMAC</span><span>Binghatti</span><span>Sobha</span><span>Nakheel</span><span>H&amp;M</span><span>Isuzu</span><span>Audionic</span><span>Zalmi Cola</span><span>Faysal Bank</span><span>DAMAC</span><span>Binghatti</span><span>Sobha</span><span>Nakheel</span><span>H&amp;M</span><span>Isuzu</span><span>Audionic</span><span>Zalmi Cola</span></div>
+</div>
+  <section class="has-ghost section statement" id="profile" data-moment="word-highlight" aria-labelledby="profile-h">
+    <div class="ghost" aria-hidden="true">Animate · Edit · Grade</div>
     <!-- the see-through background: drifting glows, a dot grid and two film strips of Ahsan's frames -->
     <div class="bgfx" aria-hidden="true">
       <div class="bgfx__glow bgfx__glow--a"></div><div class="bgfx__glow bgfx__glow--b"></div>
@@ -489,7 +495,8 @@
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-h">
+  <section class="has-ghost section" id="work" aria-labelledby="work-h">
+    <div class="ghost ghost--r" aria-hidden="true">Portfolio · 106 films</div>
     <!-- see-through background: drifting glows and two rows of outlined words scrolling slowly -->
     <div class="bgw" aria-hidden="true">
       <div class="bgfx__glow bgw__glow--a"></div><div class="bgfx__glow bgw__glow--b"></div>
@@ -564,7 +571,11 @@
       </div>
   </section>
 
-  <section class="section ground-surface" id="career" aria-labelledby="career-h">
+<div class="marq" aria-hidden="true">
+  <div class="row"><span>After Effects</span><span>Premiere Pro</span><span>DaVinci Resolve</span><span>Illustrator</span><span>Photoshop</span><span>After Effects</span><span>Premiere Pro</span><span>DaVinci Resolve</span><span>Illustrator</span><span>Photoshop</span></div>
+</div>
+  <section class="has-ghost section ground-surface" id="career" aria-labelledby="career-h">
+    <div class="ghost" aria-hidden="true">2019 → 2026</div>
     <div class="wrap">
       <div class="section-head">
         <h2 id="career-h">Career and training. <span class="muted">Two studios since 2019.</span></h2>
@@ -602,7 +613,8 @@
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse grad g2m" id="contact" aria-labelledby="close-h">
+<footer class="has-ghost footer closing footer--dark ground-inverse grad g2m" id="contact" aria-labelledby="close-h">
+    <div class="ghost ghost--r" aria-hidden="true">Hire · Karachi</div>
   <!-- see-through background: a projector beam sweeping, dust rising through it -->
   <div class="bgp" aria-hidden="true"><div class="bgp__beam"></div><div class="bgp__dust"><i style="--x:59%;--d:14.8s;--w:-2.3s;--s:3px"></i><i style="--x:59%;--d:11.6s;--w:-6.6s;--s:2px"></i><i style="--x:67%;--d:11.3s;--w:-6.2s;--s:2px"></i><i style="--x:14%;--d:11.0s;--w:-13.7s;--s:4px"></i><i style="--x:90%;--d:12.7s;--w:-6.5s;--s:3px"></i><i style="--x:59%;--d:12.9s;--w:-6.2s;--s:2px"></i><i style="--x:81%;--d:7.1s;--w:-7.5s;--s:2px"></i><i style="--x:6%;--d:8.7s;--w:-12.1s;--s:2px"></i><i style="--x:61%;--d:9.9s;--w:-6.5s;--s:2px"></i><i style="--x:68%;--d:9.1s;--w:-11.3s;--s:2px"></i><i style="--x:86%;--d:7.8s;--w:-5.5s;--s:3px"></i><i style="--x:72%;--d:16.0s;--w:-2.6s;--s:3px"></i><i style="--x:42%;--d:13.8s;--w:-7.8s;--s:2px"></i><i style="--x:10%;--d:12.1s;--w:-14.3s;--s:2px"></i><i style="--x:39%;--d:10.5s;--w:-0.7s;--s:2px"></i><i style="--x:29%;--d:8.9s;--w:-1.4s;--s:3px"></i><i style="--x:50%;--d:15.8s;--w:-9.6s;--s:2px"></i><i style="--x:74%;--d:12.7s;--w:-3.5s;--s:3px"></i><i style="--x:45%;--d:7.8s;--w:-10.7s;--s:3px"></i><i style="--x:17%;--d:8.2s;--w:-4.7s;--s:2px"></i><i style="--x:9%;--d:11.2s;--w:-8.2s;--s:4px"></i><i style="--x:26%;--d:11.0s;--w:-12.9s;--s:2px"></i><i style="--x:55%;--d:12.8s;--w:-14.1s;--s:3px"></i><i style="--x:29%;--d:7.0s;--w:-2.2s;--s:4px"></i><i style="--x:40%;--d:16.0s;--w:-15.7s;--s:2px"></i><i style="--x:52%;--d:16.0s;--w:-6.4s;--s:4px"></i><i style="--x:14%;--d:7.4s;--w:-13.7s;--s:3px"></i><i style="--x:35%;--d:7.1s;--w:-6.2s;--s:3px"></i><i style="--x:51%;--d:7.7s;--w:-14.6s;--s:4px"></i><i style="--x:83%;--d:9.2s;--w:-6.4s;--s:3px"></i><i style="--x:81%;--d:11.1s;--w:-0.7s;--s:3px"></i><i style="--x:75%;--d:8.2s;--w:-9.8s;--s:2px"></i><i style="--x:41%;--d:15.2s;--w:-2.9s;--s:2px"></i><i style="--x:94%;--d:8.7s;--w:-4.2s;--s:4px"></i></div></div>
   <div class="wrap">
@@ -956,5 +968,6 @@
     if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', function () { setTimeout(go, 50); });
   })();
 </script>
+<script src="assets/fx/fx.js" defer></script>
 </body>
 </html>
