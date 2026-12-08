@@ -8,6 +8,23 @@
     rl.append(b1, b2); a.textContent = ''; a.append(rl);
   });
   if (reduce) return;
+  // smooth scrolling for the whole site (Lenis): the page glides and settles instead of jumping
+  var lenis = null;
+  var sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
+  sc.onload = function () {
+    if (!window.Lenis) return;
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+    document.documentElement.classList.add('lenis-on');
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return; var id = a.getAttribute('href'); if (id.length < 2) return;
+      var el = document.querySelector(id); if (!el) return;
+      e.preventDefault(); lenis.scrollTo(el, { offset: -72, duration: 1.4 }); history.replaceState(null, '', id);
+    });
+  };
+  document.head.append(sc);
   // rows slide in from alternate sides
   var side = [].slice.call(document.querySelectorAll('#career .rows li, #career .tools li'));
   side.forEach(function (el) { el.classList.add('fx-side'); });
@@ -17,15 +34,27 @@
   }
   var ghosts = [].slice.call(document.querySelectorAll('.ghost')), rows = [].slice.call(document.querySelectorAll('.marq .row'));
   var close = document.querySelector('#contact #close-h');
-  var lastY = scrollY, ticking = false, t = 0;
+  var lastY = scrollY, ticking = false, t = 0, vel = 0, dir = 1, sm = 0;
+  // the bands run on their own and speed up with the scroll, following its direction; they lean while moving fast
+  var bands = rows.map(function (r, i) { r.style.animation = 'none'; return { el: r, x: 0, sign: r.classList.contains('r2') ? -1 : 1 }; });
+  (function loop() {
+    if (Math.abs(vel) > .5) dir = vel > 0 ? 1 : -1;
+    sm += (vel - sm) * 0.1; vel *= 0.9;
+    var boost = Math.min(30, Math.abs(sm) * 0.6), sk = Math.max(-10, Math.min(10, sm * 0.3));
+    bands.forEach(function (b) {
+      var half = b.el.scrollWidth / 2; if (!half) return;
+      b.x -= (0.6 + boost) * dir * b.sign;
+      if (b.x <= -half) b.x += half; if (b.x > 0) b.x -= half;
+      b.el.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,0,0) skewX(' + (-sk).toFixed(2) + 'deg)';
+    });
+    requestAnimationFrame(loop);
+  })();
   var prog = function (el) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height))); };
   var frame = function () {
     ticking = false;
     ghosts.forEach(function (g) { g.style.setProperty('--gp', prog(g.parentElement).toFixed(3)); });
     if (close) { var r = close.getBoundingClientRect(); close.style.setProperty('--cp', Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .6))).toFixed(3)); }
-    var sk = Math.max(-10, Math.min(10, (scrollY - lastY) * .3)); lastY = scrollY;
-    rows.forEach(function (r) { r.style.transform = 'skewX(' + (-sk) + 'deg)'; });
-    clearTimeout(t); t = setTimeout(function () { rows.forEach(function (r) { r.style.transform = 'skewX(0deg)'; }); }, 140);
+    vel = scrollY - lastY; lastY = scrollY;
   };
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame); frame();
