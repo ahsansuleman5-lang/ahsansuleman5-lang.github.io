@@ -28,3 +28,16 @@
 .fx-side.in{opacity:1;transform:none;filter:none}
 #contact #close-h{transform:scale(calc(.8 + var(--cp,1) * .2));transform-origin:left bottom;will-change:transform}
 @media (prefers-reduced-motion:reduce){.ghost,.ghost--r{transform:none}.marq .row,.hero::before,.nav__logo::before{animation:none}.fx-side{opacity:1;transform:none;filter:none}#contact #close-h{transform:none}}
+/* ---- performance: no full-screen repaints, no live blur on big layers, nothing animating off screen ---- */
+.grad{animation:none!important;background-size:100% 100%!important}
+.hero__reel{mix-blend-mode:normal!important}
+.hero::before{inset:-80px 0 0 -80px;animation:gridslide 18s linear infinite;will-change:transform}
+@keyframes gridslide{to{transform:translate3d(80px,80px,0)}}
+.bgfx__glow,.bgw__glow--a,.bgw__glow--b{filter:none!important;opacity:.22}
+.bgfx__grid,.bgfx>[class*="grid"]{animation:none!important}
+.bgp__beam{filter:none!important}
+.wk__media::after{display:none!important}
+.is-off,.is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
+.bgfx__strip,.marq .row,.ghost{will-change:transform}
+.intro::before{animation:none!important}
+.bgfx__glow--b{background:radial-gradient(circle,#4f46e5,transparent 62%)!important}

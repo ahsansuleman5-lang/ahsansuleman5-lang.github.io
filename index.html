@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ahsan Suleman: 2D animator and video editor</title>
-<link rel="stylesheet" href="assets/fx/fx.css?v=2">
+<link rel="stylesheet" href="assets/fx/fx.css?v=7">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="Portfolio and CV of Ahsan Suleman, who animates, cuts and colour-grades ads, property reels and social posts.">
 <meta property="og:type" content="website">
@@ -842,7 +842,6 @@
         var sp = [1.4, 1.1, 0.8, 0.55][i] || 0.5;
         el.style.transform = 'translate3d(' + (cx * (6 + i * 3)) + 'px,' + (-y * 0.35 * sp) + 'px,0)';
         el.style.opacity = String(Math.max(0, 1 - e * (1.2 + i * 0.25)));
-        el.style.filter = 'blur(' + (e * (4 + i * 2)).toFixed(2) + 'px)';
       });
       if (card) card.style.transform = 'translate3d(' + (-e * 160) + 'px,' + (e * 40) + 'px,40px) rotate(' + (-e * 8) + 'deg)';
       if (ring) ring.style.transform = 'scale(' + (1 + e * 0.12) + ') rotate(' + (e * 4) + 'deg)';
@@ -1038,6 +1037,6 @@
     if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', function () { setTimeout(go, 50); });
   })();
 </script>
-<script src="assets/fx/fx.js?v=6" defer></script>
+<script src="assets/fx/fx.js?v=7" defer></script>
 </body>
 </html>

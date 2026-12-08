@@ -7,6 +7,14 @@
     rl.className = 'rl'; b1.textContent = t; b2.textContent = t; b2.setAttribute('aria-hidden', 'true');
     rl.append(b1, b2); a.textContent = ''; a.append(rl);
   });
+  // performance: sections off screen stop their loops
+  if ('IntersectionObserver' in window) {
+    var offIO = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      e.target.classList.toggle('is-off', !e.isIntersecting);
+      [].slice.call(e.target.querySelectorAll('video[autoplay]')).forEach(function (v) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }); }, { rootMargin: '200px 0px' });
+    [].slice.call(document.querySelectorAll('main > section, footer, .marq, .cat-hero')).forEach(function (el) { offIO.observe(el); });
+  }
   if (reduce) return;
   // smooth scrolling for the whole site (Lenis): the page glides and settles instead of jumping
   var lenis = null;
@@ -43,6 +51,7 @@
     sm += (vel - sm) * 0.1; vel *= 0.9;
     var boost = Math.min(30, Math.abs(sm) * 0.6), sk = Math.max(-10, Math.min(10, sm * 0.3));
     bands.forEach(function (b) {
+      if (b.el.parentElement.classList.contains('is-off')) return;
       var half = b.el.scrollWidth / 2; if (!half) return;
       b.x -= (0.6 + boost) * dir * b.sign;
       if (b.x <= -half) b.x += half; if (b.x > 0) b.x -= half;
@@ -72,7 +81,6 @@
         st.style.translate = ((1 - e) * (i ? -22 : 18)).toFixed(2) + 'vw ' + ((1 - e) * (i ? -30 : 40)).toFixed(1) + 'px';
         st.style.rotate = ((i ? 5 : -7) + (1 - e) * (i ? 10 : -12)).toFixed(2) + 'deg';
         st.style.opacity = (0.1 + 0.25 * e).toFixed(3);
-        st.style.filter = 'blur(' + ((1 - e) * 3).toFixed(2) + 'px)';
       });
     }
     ghosts.forEach(function (g) { g.style.setProperty('--gp', prog(g.parentElement).toFixed(3)); });
