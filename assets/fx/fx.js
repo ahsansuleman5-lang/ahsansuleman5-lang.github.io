@@ -50,8 +50,22 @@
     requestAnimationFrame(loop);
   })();
   var prog = function (el) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height))); };
+  // the film strips behind the profile: zoomed in close as the section arrives, pulling out to full view as you scroll
+  var strips = [].slice.call(document.querySelectorAll('.bgfx__strip'));
+  var stripHost = strips.length ? strips[0].closest('section') : null;
   var frame = function () {
     ticking = false;
+    if (stripHost) {
+      var r0 = stripHost.getBoundingClientRect();
+      var p0 = Math.max(0, Math.min(1, (innerHeight - r0.top) / (innerHeight * 1.1)));
+      var e0 = 1 - Math.pow(1 - p0, 3);
+      strips.forEach(function (st, i) {
+        var from = i ? 2.0 : 2.6;
+        st.style.scale = (from - (from - 1) * e0).toFixed(3);
+        st.style.translate = ((1 - e0) * (i ? -18 : 14)).toFixed(2) + 'vw ' + ((1 - e0) * (i ? -40 : 60)).toFixed(1) + 'px';
+        st.style.opacity = (0.06 + 0.16 * e0).toFixed(3);
+      });
+    }
     ghosts.forEach(function (g) { g.style.setProperty('--gp', prog(g.parentElement).toFixed(3)); });
     if (close) { var r = close.getBoundingClientRect(); close.style.setProperty('--cp', Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .6))).toFixed(3)); }
     vel = scrollY - lastY; lastY = scrollY;
