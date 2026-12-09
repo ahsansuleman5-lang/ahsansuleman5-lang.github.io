@@ -445,40 +445,6 @@
 </style>
 </head>
 <body>
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-name">
-  <div class="intro__in">
-    <div class="intro__ph"><img src="img/ahsan-new-400.webp" alt="Ahsan Suleman" width="220" height="220">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ic" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0"/></defs><circle cx="100" cy="100" r="96" fill="none" stroke="#34c38f" stroke-width=".5" stroke-dasharray="2 5"/><text font-family="Poppins, sans-serif" font-size="9" font-weight="600" fill="#7ee2bb" letter-spacing="4"><textPath href="#ic">ANIMATE · EDIT · COLOUR GRADE · ANIMATE · EDIT · COLOUR GRADE ·</textPath></text></svg>
-    </div>
-    <p class="intro__hi">Hello, I&rsquo;m</p>
-    <p class="intro__name" id="intro-name">Ahsan Suleman</p>
-    <p class="intro__role">2D animator &middot; Video editor &middot; Colourist</p>
-    <p class="intro__desc">Six years making ads, property reels, AI films and motion graphics in After Effects, Premiere Pro and DaVinci Resolve.</p>
-    <button class="intro__enter" type="button" aria-label="Enter the website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
-    <p class="intro__tap" aria-hidden="true">Tap to enter</p>
-  </div>
-</div>
-<script>
-  // show the welcome screen on arrival, not when coming back from another page of the site or to a section link
-  (function () {
-    var el = document.getElementById('intro'), html = document.documentElement;
-    // once per visit: the first time the site opens; not on refresh, not on coming back, not for section links
-    var seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
-    if (seen || (location.hash && location.hash !== '#top')) { el.remove(); return; }
-    html.classList.add('intro-on');
-    var btn = el.querySelector('.intro__enter');
-    btn.focus({ preventScroll: true });
-    btn.addEventListener('click', function () {
-      var r = btn.getBoundingClientRect();
-      el.style.setProperty('--ix', (r.left + r.width / 2) + 'px'); el.style.setProperty('--iy', (r.top + r.height / 2) + 'px');
-      el.classList.add('is-out'); html.classList.remove('intro-on');
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-      window.scrollTo(0, 0);
-      setTimeout(function () { el.remove(); document.dispatchEvent(new Event('intro:done')); }, 1150);
-      document.dispatchEvent(new Event('intro:leaving'));
-    });
-  })();
-</script>
 
 <!-- type: service (site-kind other): Ahsan Suleman's own CV and portfolio site
      deal: hero split, nav nav-centre, close close-type (close-photo dealt, no second photograph of Ahsan: dealt again),
