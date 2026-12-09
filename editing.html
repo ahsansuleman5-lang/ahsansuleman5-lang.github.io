@@ -332,6 +332,7 @@
   @keyframes eqb { from { scale: 1 .25; } to { scale: 1 1; } }
   @media (prefers-reduced-motion: reduce) { .eq i { animation: none; } }
   /* Work: one category at a time — big panels that stick and stack as you scroll */
+  #work.has-ghost { overflow: clip; }
   .cat-cards.stack { display: flex; flex-direction: column; gap: 5vh; padding-bottom: 8vh; }
   .stack .stack__item { position: sticky; top: calc(84px + var(--i) * 10px); height: min(76vh, 680px); aspect-ratio: auto; border-radius: 28px; transform-origin: 50% 0; will-change: transform; box-shadow: 0 -20px 60px rgb(0 0 0 / .45); }
   .stack .stack__item video, .stack .stack__item img { filter: brightness(.62) saturate(1.05); }
