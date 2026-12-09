@@ -243,6 +243,9 @@
   .ed__mode { padding: 3px 8px; border-radius: 999px; background: rgb(52 195 143 / .15); color: #34c38f; }
   .ed__tc { margin-left: auto; color: #f1efe9; font-variant-numeric: tabular-nums; }
   .ed__screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .ed__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 4; }
+  .ed__screen .ed__sb, .ed__screen .ed__path, .ed__screen .ed__kf, .ed__screen .ed__title, .ed__screen .ed__lower, .ed__screen .ed__wipe, .ed__screen .ed__graded { display: none !important; }
+  .ed__screen .ed__safe, .ed__screen .ed__cut { z-index: 5; }
   .ed__shot, .ed__graded { position: absolute; inset: 0; background-size: cover; background-position: center; }
   .ed__shot { filter: grayscale(1) contrast(.85) brightness(.72); transition: transform .5s linear; }
   .ed__graded { clip-path: inset(0 0 0 100%); filter: saturate(1.25) contrast(1.08); }
@@ -530,6 +533,7 @@
             <div class="ed__bar"><span class="ed__dot"></span>Program: Showreel <span class="ed__mode">Storyboard</span><span class="ed__tc">00:00:00:00</span></div>
             <div class="ed__screen">
               <div class="ed__shot"></div>
+              <video class="ed__video" src="work/raw-vs-edited.mp4" poster="work/raw-vs-edited.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="ed__graded"></div>
               <div class="ed__wipe"></div>
               <div class="ed__sb"><span style="background-image:url(work/faysal.webp)"><b>01</b></span><span style="background-image:url(work/cgi.webp)"><b>02</b></span><span style="background-image:url(work/altitude.webp)"><b>03</b></span><span style="background-image:url(work/ddpost.webp)"><b>04</b></span><span style="background-image:url(work/dog.webp)"><b>05</b></span><span style="background-image:url(work/post1.webp)"><b>06</b></span></div>
@@ -540,7 +544,7 @@
               <div class="ed__safe"></div>
               <div class="ed__cut"></div>
             </div>
-            <div class="ed__transport"><span>&#9198;</span><span class="ed__play">&#9654;</span><span>&#9197;</span><em class="ed__clip">faysal.mp4</em></div>
+            <div class="ed__transport"><span>&#9198;</span><span class="ed__play">&#9654;</span><span>&#9197;</span><em class="ed__clip">Raw_vs_Edited.mp4</em></div>
           </div>
           <div class="ed__panel">
             <p class="ed__ph">Lumetri Color</p>
@@ -947,7 +951,7 @@
       var p = Math.min(1, Math.max(0, (hx - lr.left) / lr.width)), stage = Math.min(3, Math.floor(p * 4)), sp = p * 4 - stage;
       var ms = p * 8000; tc.textContent = '00:00:' + pad(Math.floor(ms / 1000)) + ':' + pad(Math.floor((ms % 1000) / 40));
       var idx = clips.findIndex(function (c) { var r = c.getBoundingClientRect(); return hx >= r.left && hx <= r.right; }); if (idx < 0) idx = 0;
-      if (idx !== last) { var bg = clips[idx].style.backgroundImage; shot.style.backgroundImage = bg; graded.style.backgroundImage = bg; clipName.textContent = names[idx] + '.mp4';
+      if (idx !== last) { var bg = clips[idx].style.backgroundImage; shot.style.backgroundImage = bg; graded.style.backgroundImage = bg; 
         if (stage === 2) { cut.classList.remove('is-flash'); void cut.offsetWidth; cut.classList.add('is-flash'); } last = idx; }
       if (stage !== lastStage) { mode.textContent = stages[stage]; lastStage = stage; }
       // storyboard: the panel grid; 2D animation: the frame moves along its keyframed path; edit: cuts; grade: before/after wipe
@@ -1039,5 +1043,11 @@
   })();
 </script>
 <script src="assets/fx/fx.js?v=7" defer></script>
+<script>
+  (function () {
+    var v = document.querySelector('.ed__video'); if (!v || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .25 }).observe(v);
+  })();
+</script>
 </body>
 </html>
