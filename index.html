@@ -450,7 +450,7 @@
 </style>
 <style>
   /* Showcase of the month: one HD video, looping. To change it, replace work/showcase.mp4 and work/showcase.webp. */
-  .show { position: relative; overflow: hidden; background: #050708 center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
+  .show { min-height: 0 !important; position: relative; overflow: hidden; background: #050708 center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
   .show__in { position: relative; }
   .show__snd { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font: 600 13px/1 inherit; cursor: pointer; backdrop-filter: blur(6px); transition: background .25s; }
