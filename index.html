@@ -456,9 +456,22 @@
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
   .show__in { position: relative; will-change: transform; transform-origin: 50% 50%; }
   .show__head { will-change: transform, opacity; }
+  .show-wrap { position: relative; }
   #showcase ~ * { position: relative; z-index: 1; }
   #profile { background: var(--bg, #0b0f12); box-shadow: 0 -30px 60px rgb(0 0 0 / .5); }
   @media (prefers-reduced-motion: reduce) { .show { position: relative; } }
+  html { overflow-x: clip; }
+  @media (max-width: 639px) {
+    #hero-h { font-size: 9.4vw !important; }
+    .hero__text--solo { padding-inline: 20px; box-sizing: border-box; }
+    .show__head { padding-inline: 20px; }
+    .show__head h2 { font-size: 9vw; }
+    .show__kick { font-size: 11px; padding: 6px 11px; }
+    .show video { border-radius: 14px; }
+    .show__snd { right: 8px; bottom: 8px; padding: 6px 10px; font-size: 11px; gap: 5px; }
+    .show__snd svg { width: 14px; height: 14px; }
+    .ed__clip { display: none; }
+  }
   .show__head { position: relative; text-align: center; margin-bottom: clamp(20px, 3vw, 36px); color: #f1efe9; }
   .show__kick { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgb(52 195 143 / .45); background: rgb(52 195 143 / .1); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6fe3b5; }
   .show__kick i { width: 8px; height: 8px; border-radius: 50%; background: #34c38f; animation: show-ping 1.8s infinite; }
@@ -551,6 +564,7 @@
       </div>
     </div></div>
   </section>
+<div class="show-wrap">
   <section class="show" id="showcase" aria-labelledby="show-h" style="background-image:url(work/showcase-bg.webp?v=2)">
     <div class="show__head">
       <p class="show__kick"><i aria-hidden="true"></i>Showcase &middot; December 2026</p>
@@ -658,6 +672,7 @@
     </div>
   </section>
 
+</div>
   <section class="has-ghost section" id="work" aria-labelledby="work-h">
     <div class="ghost ghost--r" aria-hidden="true">Portfolio · 108 films</div>
     <!-- see-through background: drifting glows and two rows of outlined words scrolling slowly -->
