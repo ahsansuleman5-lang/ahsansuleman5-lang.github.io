@@ -185,7 +185,7 @@
   .hero__reel { opacity: .26 !important; }
   /* the full showreel in a dialog */
   .reel-dialog { width: min(1100px, 92vw); padding: 0; border: 0; border-radius: var(--r-lg); background: #000; overflow: visible; }
-  .reel-dialog::backdrop { background: rgb(5 9 10 / .82); backdrop-filter: blur(6px); }
+  .reel-dialog::backdrop { background: rgb(5 9 10 / .82); }
   .reel-dialog__frame { aspect-ratio: 16 / 9; border-radius: inherit; overflow: hidden; }
   .reel-dialog__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
   .reel-dialog__close { position: absolute; top: -52px; right: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
@@ -359,7 +359,7 @@
   .stack .cat-card__shade { background: linear-gradient(180deg, rgb(5 8 16 / .35), transparent 30%, transparent 45%, rgb(5 8 16 / .88)); }
   .stack__top { position: absolute; top: clamp(20px, 3vw, 36px); left: clamp(20px, 3vw, 44px); right: clamp(20px, 3vw, 44px); display: flex; justify-content: space-between; align-items: center; z-index: 1; }
   .stack__top .cat-card__n { font-size: 14px; letter-spacing: .12em; }
-  .stack__count { padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .1); backdrop-filter: blur(6px); font-size: 13px; font-weight: 600; }
+  .stack__count { padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .1); font-size: 13px; font-weight: 600; }
   .stack .cat-card__body { left: clamp(20px, 3vw, 44px); right: clamp(20px, 3vw, 44px); bottom: clamp(24px, 3.5vw, 48px); gap: 12px; }
   .stack .cat-card__name { font-size: clamp(40px, 7vw, 112px); font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; line-height: .95; }
   .stack__lead { max-width: 52ch; color: rgb(255 255 255 / .78); font-size: clamp(14px, 1.3vw, 18px); line-height: 1.5; }
@@ -461,7 +461,7 @@
 </style>
 <style>
   /* Showcase of the month: one HD video, looping. To change it, replace work/showcase.mp4 and work/showcase.webp. */
-  .show { min-height: 0 !important; overflow: hidden; background: #08061f center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
+  .show { min-height: 100vh !important; min-height: 100svh !important; box-sizing: border-box; align-content: center; overflow: hidden; background: #08061f center / cover no-repeat; display: grid; place-items: center; padding: calc(var(--nav, 72px) + 18px) 0 clamp(20px, 3vw, 40px); }
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
   .show__in { position: relative; will-change: transform; transform-origin: 50% 50%; }
   .show__head { will-change: transform, opacity; }
@@ -469,14 +469,16 @@
   @media (prefers-reduced-motion: reduce) { .show { position: relative; } }
   /* every section stays pinned when its end reaches the screen, and the next one slides up over it */
   main > .ss { position: sticky !important; z-index: var(--z) !important; }
+  main > .ss:not(:first-child) { box-shadow: 0 -30px 60px rgb(0 0 0 / .45); }
   main > .marq { position: relative; z-index: var(--z) !important; }
   #work { background: var(--p-bg, #0c0a2e); }
   #career { background: #100c3c; }
-  main > .ss:not(:first-child) { box-shadow: 0 -30px 60px rgb(0 0 0 / .45); }
   @media (prefers-reduced-motion: reduce) { main > .ss { position: relative !important; } }
   /* aurora theme: lavender, pink, peach and gold on charcoal */
   .btn--primary, .ct__btn, .ct__arrow { background: linear-gradient(90deg, #ac78eb, #6a4ebf 50%, #392bf8) !important; color: #ffffff !important; border-color: transparent !important; }
   .btn--primary:hover, .ct__btn:hover { filter: brightness(1.08) saturate(1.1); }
+  main > .dwell { height: 70vh; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { main > .dwell { display: none; } }
   html { overflow-x: clip; }
   @media (max-width: 639px) {
     #hero-h { font-size: 9.4vw !important; }
@@ -500,7 +502,7 @@
   .show__snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .show__snd .on, .show__snd[aria-pressed="true"] .off { display: none; }
   .show__snd[aria-pressed="true"] .on { display: inline; }
-  .show video { position: relative; display: block; width: min(94vw, 1500px); max-height: 86vh; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: #000; box-shadow: 0 40px 100px -30px rgb(0 0 0 / .9); }
+  .show video { position: relative; display: block; width: min(94vw, 1500px, calc((100svh - 290px) * 16 / 9)); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: #000; box-shadow: 0 40px 100px -30px rgb(0 0 0 / .9); }
 </style>
 <style>
   /* contact ending, laid out like the reference, in the site's cyan and red */
@@ -572,6 +574,11 @@
      plan: hero (1) · profile statement (1) · work, six of his own pieces (2) · career (1) · contact footer (1) -->
 
 <style>
+  .weq { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2.2%; padding: 18% 8% 22%; background: radial-gradient(70% 80% at 50% 30%, #2a1a7a, #0c0a2e 75%); overflow: hidden; }
+  .weq b { position: absolute; top: 14%; left: 50%; translate: -50% 0; font-size: clamp(28px, 4vw, 48px); color: #e9ddf8; opacity: .85; text-shadow: 0 0 24px rgb(172 120 235 / .8); }
+  .weq i { flex: 1; height: var(--h); border-radius: 3px; background: linear-gradient(#e9ddf8, #ac78eb 40%, #392bf8); transform-origin: bottom; animation: weqb .8s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1); }
+  @keyframes weqb { from { scale: 1 .2; } to { scale: 1 1; } }
+  @media (prefers-reduced-motion: reduce) { .weq i { animation: none; } }
   main > .section.cat-hero, main > .section.cat-grid { min-height: 0; height: auto; }
   .cat-hero { padding-top: calc(var(--nav-h, 72px) + var(--s-8)); padding-bottom: var(--s-6); }
   .cat-hero .back { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; font-size: var(--t-small); margin-bottom: var(--s-5); }
@@ -706,7 +713,7 @@
     <div class="wrap">
       <div class="wk-grid">
       <article class="wk">
-        <div class="wk__media" data-drive="1CqmWivb-yFyZu72KzDj6JAloLycbwGba"><img src="https://drive.google.com/thumbnail?id=1CqmWivb-yFyZu72KzDj6JAloLycbwGba&amp;sz=w800" alt="" loading="lazy">
+        <div class="wk__media" data-drive="1CqmWivb-yFyZu72KzDj6JAloLycbwGba"><span class="weq" aria-hidden="true"><b>&#9835;</b><i style="--d:0.00s;--h:30%"></i><i style="--d:0.37s;--h:83%"></i><i style="--d:0.74s;--h:66%"></i><i style="--d:0.11s;--h:49%"></i><i style="--d:0.48s;--h:32%"></i><i style="--d:0.85s;--h:85%"></i><i style="--d:0.22s;--h:68%"></i><i style="--d:0.59s;--h:51%"></i><i style="--d:0.96s;--h:34%"></i><i style="--d:0.33s;--h:87%"></i><i style="--d:0.70s;--h:70%"></i><i style="--d:0.07s;--h:53%"></i><i style="--d:0.44s;--h:36%"></i><i style="--d:0.81s;--h:89%"></i><i style="--d:0.18s;--h:72%"></i><i style="--d:0.55s;--h:55%"></i><i style="--d:0.92s;--h:38%"></i><i style="--d:0.29s;--h:91%"></i><i style="--d:0.66s;--h:74%"></i><i style="--d:0.03s;--h:57%"></i><i style="--d:0.40s;--h:40%"></i><i style="--d:0.77s;--h:93%"></i></span>
           <button class="work__play wk__open" type="button" aria-label="Play UD Chala (Natasha Baig)"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
         <h3>UD Chala (Natasha Baig)</h3><p>Music video</p>
       </article>
