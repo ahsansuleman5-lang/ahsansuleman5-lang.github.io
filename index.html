@@ -235,14 +235,14 @@
   /* the edit screen above the timeline: a program monitor and a colour panel, driven by the playhead */
   #profile { --h: 2; }
   @media (max-width: 1023px) { #profile { --hm: 2; } }
-  .ed { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: var(--s-4); }
+  .ed { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 340px); justify-content: center; align-items: start; gap: var(--s-5); }
   .ed__mon, .ed__panel { border-radius: var(--r-lg); background: #10181b; border: 1px solid rgb(241 239 233 / .08); overflow: hidden; }
   .ed__bar { display: flex; align-items: center; gap: var(--s-3); padding: 10px 14px; font: 500 12px/1 var(--font-text); color: var(--muted); border-bottom: 1px solid rgb(241 239 233 / .06); }
   .ed__dot { width: 8px; height: 8px; border-radius: 50%; background: #e14b4b; box-shadow: 0 0 8px #e14b4b; animation: ed-blink 1.2s steps(2) infinite; }
   @keyframes ed-blink { 50% { opacity: .2; } }
   .ed__mode { padding: 3px 8px; border-radius: 999px; background: rgb(52 195 143 / .15); color: #34c38f; }
   .ed__tc { margin-left: auto; color: #f1efe9; font-variant-numeric: tabular-nums; }
-  .ed__screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .ed__screen { position: relative; aspect-ratio: 9 / 16; background: #000; overflow: hidden; }
   .mg__deck.is-synced .mg__head { animation: none !important; left: calc(56px + var(--vp, 0) * (100% - 74px)); }
   .ed__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 4; }
   .ed__screen .ed__sb, .ed__screen .ed__path, .ed__screen .ed__kf, .ed__screen .ed__title, .ed__screen .ed__lower, .ed__screen .ed__wipe, .ed__screen .ed__graded { display: none !important; }
@@ -281,7 +281,8 @@
   .ed__wheel i { position: absolute; left: var(--wx, 50%); top: var(--wy, 50%); width: 10px; height: 10px; border-radius: 50%; border: 2px solid #0b1113; background: #f1efe9; translate: -50% -50%; }
   .ed__scope { display: flex; align-items: flex-end; gap: 2px; height: 44px; padding: 4px; border-radius: 6px; background: #0b1113; }
   .ed__scope i { flex: 1; height: var(--sh, 30%); border-radius: 1px; background: linear-gradient(#34c38f, rgb(52 195 143 / .2)); transition: height .3s; }
-  @media (max-width: 1023px) { .ed { grid-template-columns: minmax(0, 1fr); } .ed__panel { display: none; } }
+  @media (max-width: 1023px) { .ed { grid-template-columns: minmax(0, 340px); } .ed__panel { display: none; } }
+
   /* motion graphics under the profile: one 8 s loop; the playhead sweeps, each stage lights in turn, the clips
      go from raw grey to graded colour at the last stage, the waveform moves */
   .mg { --loop: 8s; margin-top: var(--s-7); display: grid; gap: var(--s-5); }
@@ -623,7 +624,7 @@
             <div class="ed__bar"><span class="ed__dot"></span>Program: Showreel <span class="ed__mode">Storyboard</span><span class="ed__tc">00:00:00:00</span></div>
             <div class="ed__screen">
               <div class="ed__shot"></div>
-              <video class="ed__video" src="work/raw-vs-edited.mp4?v=2" poster="work/raw-vs-edited.webp?v=2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              <video class="ed__video" src="work/raw-vs-edited.mp4?v=3" poster="work/raw-vs-edited.webp?v=3" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="ed__graded"></div>
               <div class="ed__wipe"></div>
               <div class="ed__sb"><span style="background-image:url(work/faysal.webp)"><b>01</b></span><span style="background-image:url(work/cgi.webp)"><b>02</b></span><span style="background-image:url(work/altitude.webp)"><b>03</b></span><span style="background-image:url(work/ddpost.webp)"><b>04</b></span><span style="background-image:url(work/dog.webp)"><b>05</b></span><span style="background-image:url(work/post1.webp)"><b>06</b></span></div>
