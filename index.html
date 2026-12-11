@@ -465,14 +465,19 @@
 </style>
 <style>
   /* Showcase of the month: one HD video, looping. To change it, replace work/showcase.mp4 and work/showcase.webp. */
-  .show { min-height: 0 !important; position: sticky !important; top: 0; z-index: 0 !important; overflow: hidden; background: #050708 center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
+  .show { min-height: 0 !important; overflow: hidden; background: #050708 center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
   .show__in { position: relative; will-change: transform; transform-origin: 50% 50%; }
   .show__head { will-change: transform, opacity; }
-  .show-wrap { position: relative; }
-  #showcase ~ * { position: relative; z-index: 1; }
   #profile { background: var(--bg, #0b0f12); box-shadow: 0 -30px 60px rgb(0 0 0 / .5); }
   @media (prefers-reduced-motion: reduce) { .show { position: relative; } }
+  /* every section stays pinned when its end reaches the screen, and the next one slides up over it */
+  main > .ss { position: sticky !important; z-index: var(--z) !important; transform-origin: 50% 100%; }
+  main > .marq { position: relative; z-index: var(--z) !important; }
+  #work { background: var(--p-bg, #07080a); }
+  #career { background: #0b0d10; }
+  main > .ss:not(:first-child) { box-shadow: 0 -30px 60px rgb(0 0 0 / .45); }
+  @media (prefers-reduced-motion: reduce) { main > .ss { position: relative !important; } }
   html { overflow-x: clip; }
   @media (max-width: 639px) {
     #hero-h { font-size: 9.4vw !important; }
@@ -634,7 +639,6 @@
       </div>
     </div></div>
   </section>
-<div class="show-wrap">
   <section class="show" id="showcase" aria-labelledby="show-h" style="background-image:url(work/showcase-bg.webp?v=2)">
     <div class="show__head">
       <p class="show__kick"><i aria-hidden="true"></i>Showcase &middot; December 2026</p>
@@ -660,7 +664,6 @@
         raf = 0;
         var r = sec.getBoundingClientRect(), h = innerHeight, nx = sec.nextElementSibling;
         while (nx && nx.tagName === 'SCRIPT') nx = nx.nextElementSibling;
-        sec.style.top = Math.min(0, h - sec.offsetHeight) + 'px';
         var p = Math.min(1, Math.max(0, (h - r.top) / (h * .9)));                       /* scrolls in: zoom up */
         var nt = nx ? nx.getBoundingClientRect().top : h;
         var q = Math.min(1, Math.max(0, (r.bottom - nt) / Math.max(1, r.height)));     /* next section slides over: sink back */
@@ -742,7 +745,6 @@
     </div>
   </section>
 
-</div>
   <section class="has-ghost section" id="work" aria-labelledby="work-h">
     <div class="ghost ghost--r" aria-hidden="true">Portfolio · 108 films</div>
     <!-- see-through background: drifting glows and two rows of outlined words scrolling slowly -->
@@ -867,7 +869,6 @@
       </div>
     </div>
   </section>
-</main>
 
 <footer class="has-ghost footer closing footer--dark ground-inverse grad g2m" id="contact" aria-labelledby="close-h">
     <div class="ghost ghost--r" aria-hidden="true">Hire · Karachi</div>
@@ -932,6 +933,7 @@
     </div>
   </div>
 </footer>
+</main>
 
 <!-- Ahsan's full showreel, played by Google Drive in a dialog over the page -->
 <dialog class="reel-dialog" aria-label="Showreel">
@@ -1280,6 +1282,28 @@
     };
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
     addEventListener('resize', draw); draw();
+  })();
+</script>
+<script>
+  // section stack: each section pins when its last screen is in view; the next slides over and it sinks back a little
+  (function () {
+    var main = document.querySelector('main'); if (!main) return;
+    var els = [].slice.call(main.children).filter(function (e) { return !/^(SCRIPT|DIALOG|STYLE)$/.test(e.tagName); });
+    els.forEach(function (e, i) { e.style.setProperty('--z', i + 1); if (!e.classList.contains('marq')) e.classList.add('ss'); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ss = els.filter(function (e) { return e.classList.contains('ss'); });
+    var raf = 0, draw = function () {
+      raf = 0; var vh = innerHeight;
+      ss.forEach(function (e) {
+        e.style.top = Math.min(0, vh - e.offsetHeight) + 'px';
+        var n = e.nextElementSibling; while (n && /^(SCRIPT|DIALOG|STYLE)$/.test(n.tagName)) n = n.nextElementSibling;
+        var q = 0; if (n) { var r = e.getBoundingClientRect(); if (r.bottom <= vh + 2) q = Math.max(0, Math.min(1, (vh - n.getBoundingClientRect().top) / vh)); }
+        var t = q > 0.001 ? 'scale(' + (1 - 0.07 * q).toFixed(4) + ')' : '';
+        if (e.style.transform !== t) e.style.transform = t;
+      });
+    };
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+    addEventListener('resize', draw); addEventListener('load', draw); draw();
   })();
 </script>
 </body>
