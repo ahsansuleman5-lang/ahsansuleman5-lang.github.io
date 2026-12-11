@@ -577,6 +577,11 @@
      plan: hero (1) · profile statement (1) · work, six of his own pieces (2) · career (1) · contact footer (1) -->
 
 <style>
+  .brand-h { display: flex; align-items: baseline; gap: 14px; margin: 56px 0 22px; padding-bottom: 14px; border-bottom: 1px solid rgb(242 236 251 / .12); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(26px, 3.4vw, 44px); }
+  .brand-h span { background: linear-gradient(90deg, #e9ddf8, #ac78eb 60%, #8880f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-h small { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #b3a9d6; }
+  .brand-h + .wk-grid { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 var(--s-5); align-items: start; }
+  .brand-h { scroll-margin-top: 90px; }
   .wk__media:has(> .weq) { position: relative; aspect-ratio: 16 / 9; }
   .weq { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2.2%; padding: 18% 8% 22%; background: radial-gradient(70% 80% at 50% 30%, #2a1a7a, #0c0a2e 75%); overflow: hidden; }
   .weq b { position: absolute; top: 14%; left: 50%; translate: -50% 0; font-size: clamp(28px, 4vw, 48px); color: #e9ddf8; opacity: .85; text-shadow: 0 0 24px rgb(172 120 235 / .8); }
@@ -700,7 +705,7 @@
     <div class="wrap">
       <a class="back" href="index.html">&larr; Home</a>
       <h1 id="cat-h">Portfolio<span>.</span></h1>
-      <p>Every film in one place, sorted by kind of work. 11 categories, 97 films. Pick one to watch.</p>
+      <p>Every film in one place, sorted by kind of work. 13 categories, 97 films. Pick one to watch.</p>
     </div>
   </section>
   <section class="section cat-grid has-ghost" aria-label="Portfolio categories">
@@ -708,69 +713,81 @@
     <div class="wrap">
       <div class="cat-cards stack">
         <a class="cat-card stack__item" href="dvcs.html" style="--i:0">
-          <video src="work/dl-1IcTntbQzk-tiM_B7tzeZ2qYy99BKxHGo.mp4" poster="work/dl-1IcTntbQzk-tiM_B7tzeZ2qYy99BKxHGo.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <video src="work/dl-1CZ33aiv0vif9_8ZbBML0T__G4SQAtz6b.mp4" poster="work/dl-1CZ33aiv0vif9_8ZbBML0T__G4SQAtz6b.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">01 / 11</span><span class="stack__count">7 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">01 / 13</span><span class="stack__count">5 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Ads & DVCs</span><span class="stack__lead">TV and digital commercials for restaurants, cars, fashion and health brands, from first cut to final grade.</span><span class="stack__cta">Open Ads & DVCs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="editing.html" style="--i:1">
-          <video src="work/altitude.mp4" poster="work/altitude.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
-          <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">02 / 11</span><span class="stack__count">10 films</span></span>
-          <span class="cat-card__body"><span class="cat-card__name">Brand Films</span><span class="stack__lead">Brand stories, event films, travel edits and presenter reels, cut in Premiere Pro and graded in DaVinci Resolve.</span><span class="stack__cta">Open Brand Films <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
-        <a class="cat-card stack__item" href="animation.html" style="--i:2">
-          <video src="work/ddpost.mp4" poster="work/ddpost.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
-          <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">03 / 11</span><span class="stack__count">7 films</span></span>
-          <span class="cat-card__body"><span class="cat-card__name">2D Animation</span><span class="stack__lead">Explainers, animated social posts and motion graphics, built in After Effects and Illustrator.</span><span class="stack__cta">Open 2D Animation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        </a>
-        <a class="cat-card stack__item" href="product-cgi.html" style="--i:3">
+        <a class="cat-card stack__item" href="brands.html" style="--i:1">
           <video src="work/cgi.mp4" poster="work/cgi.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">04 / 11</span><span class="stack__count">6 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">02 / 13</span><span class="stack__count">6 films</span></span>
+          <span class="cat-card__body"><span class="cat-card__name">Brands</span><span class="stack__lead">Every film I made for a brand, grouped by brand: launches, ads, reels and DVCs.</span><span class="stack__cta">Open Brands <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+        <a class="cat-card stack__item" href="editing.html" style="--i:2">
+          <video src="work/dl-1bSNA5W6atCF2qukmB32K5KZcvCkYhi3q.mp4" poster="work/dl-1bSNA5W6atCF2qukmB32K5KZcvCkYhi3q.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="stack__top"><span class="cat-card__n">03 / 13</span><span class="stack__count">8 films</span></span>
+          <span class="cat-card__body"><span class="cat-card__name">Brand Films</span><span class="stack__lead">Brand stories, event films, travel edits and presenter reels, cut in Premiere Pro and graded in DaVinci Resolve.</span><span class="stack__cta">Open Brand Films <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+        <a class="cat-card stack__item" href="animation.html" style="--i:3">
+          <video src="work/ddpost.mp4" poster="work/ddpost.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="stack__top"><span class="cat-card__n">04 / 13</span><span class="stack__count">7 films</span></span>
+          <span class="cat-card__body"><span class="cat-card__name">2D Animation</span><span class="stack__lead">Explainers, animated social posts and motion graphics, built in After Effects and Illustrator.</span><span class="stack__cta">Open 2D Animation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+        <a class="cat-card stack__item" href="product-cgi.html" style="--i:4">
+          <video src="work/dl-1ej7m6861fgCtdua0p9IAMXYy_azyWGbb.mp4" poster="work/dl-1ej7m6861fgCtdua0p9IAMXYy_azyWGbb.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="stack__top"><span class="cat-card__n">05 / 13</span><span class="stack__count">5 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Product & CGI</span><span class="stack__lead">3D launch films and product animations for drinks, appliances and skincare.</span><span class="stack__cta">Open Product & CGI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="e-commerce.html" style="--i:4">
+        <a class="cat-card stack__item" href="e-commerce.html" style="--i:5">
           <video src="work/dl-1P6twKMiW8wBhknJsemFsbUAYWCcrLuzE.mp4" poster="work/dl-1P6twKMiW8wBhknJsemFsbUAYWCcrLuzE.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">05 / 11</span><span class="stack__count">1 film</span></span>
+          <span class="stack__top"><span class="cat-card__n">06 / 13</span><span class="stack__count">1 film</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Digital E-commerce</span><span class="stack__lead">Videos that sell online stores and e-commerce services: presenter-led promos with animated graphics and captions.</span><span class="stack__cta">Open Digital E-commerce <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="real-estate.html" style="--i:5">
+        <a class="cat-card stack__item" href="real-estate.html" style="--i:6">
           <video src="work/reel-dubai.mp4" poster="work/reel-dubai.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">06 / 11</span><span class="stack__count">18 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">07 / 13</span><span class="stack__count">18 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Real Estate</span><span class="stack__lead">Vertical films for real estate launches in Dubai: presenters, renders, maps and titles, in English, Arabic and more.</span><span class="stack__cta">Open Real Estate <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="ai-reels.html" style="--i:6">
+        <a class="cat-card stack__item" href="ai-reels.html" style="--i:7">
           <video src="work/faysal.mp4" poster="work/faysal.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">07 / 11</span><span class="stack__count">11 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">08 / 13</span><span class="stack__count">11 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">AI Films</span><span class="stack__lead">AI short films, ads and series made with AI video tools, then cut, scored and graded by hand.</span><span class="stack__cta">Open AI Films <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="ai-videos.html" style="--i:7">
+        <a class="cat-card stack__item" href="ai-videos.html" style="--i:8">
           <video src="work/ai-chris-hiigel-1-changes.mp4" poster="work/ai-chris-hiigel-1-changes.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">08 / 11</span><span class="stack__count">22 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">09 / 13</span><span class="stack__count">22 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">B2B & Lead Ads</span><span class="stack__lead">Lead generation and B2B ads with on-screen presenters, cut with captions, music and motion graphics to bring in clients.</span><span class="stack__cta">Open B2B & Lead Ads <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="short-film.html" style="--i:8">
+        <a class="cat-card stack__item" href="short-film.html" style="--i:9">
           <video src="work/dl-11yiR9OtMGb_wQisvFu2hIIwwMBs3BRYv.mp4" poster="work/dl-11yiR9OtMGb_wQisvFu2hIIwwMBs3BRYv.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">09 / 11</span><span class="stack__count">7 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">10 / 13</span><span class="stack__count">5 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Short Films & Music</span><span class="stack__lead">Narrative short films, their trailers and teasers, and a music video, edited and colour graded.</span><span class="stack__cta">Open Short Films & Music <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="wedding.html" style="--i:9">
+        <a class="cat-card stack__item" href="book-trailer.html" style="--i:10">
+          <video src="work/dl-12KhlCi9-dGGXt1eSAMCFrmAqt2Vc652z.mp4" poster="work/dl-12KhlCi9-dGGXt1eSAMCFrmAqt2Vc652z.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="cat-card__shade"></span>
+          <span class="stack__top"><span class="cat-card__n">11 / 13</span><span class="stack__count">1 film</span></span>
+          <span class="cat-card__body"><span class="cat-card__name">Book Trailers</span><span class="stack__lead">Cinematic trailers that launch books: cover reveals, scenes and titles built to sell the story.</span><span class="stack__cta">Open Book Trailers <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+        <a class="cat-card stack__item" href="wedding.html" style="--i:11">
           <video src="work/wed-dance.mp4" poster="work/wed-dance.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">10 / 11</span><span class="stack__count">2 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">12 / 13</span><span class="stack__count">2 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Wedding</span><span class="stack__lead">Wedding highlights and dance films, cut to music and colour graded.</span><span class="stack__cta">Open Wedding <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <a class="cat-card stack__item" href="instagram.html" style="--i:10">
+        <a class="cat-card stack__item" href="instagram.html" style="--i:12">
           <video src="work/ig-boxing.mp4" poster="work/ig-boxing.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="cat-card__shade"></span>
-          <span class="stack__top"><span class="cat-card__n">11 / 11</span><span class="stack__count">6 films</span></span>
+          <span class="stack__top"><span class="cat-card__n">13 / 13</span><span class="stack__count">6 films</span></span>
           <span class="cat-card__body"><span class="cat-card__name">Instagram</span><span class="stack__lead">AI short films and cinematic reels I post on Instagram as @ahsanspradhan.</span><span class="stack__cta">Open Instagram <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
       </div>

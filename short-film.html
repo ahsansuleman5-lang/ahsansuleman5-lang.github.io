@@ -574,6 +574,11 @@
      plan: hero (1) · profile statement (1) · work, six of his own pieces (2) · career (1) · contact footer (1) -->
 
 <style>
+  .brand-h { display: flex; align-items: baseline; gap: 14px; margin: 56px 0 22px; padding-bottom: 14px; border-bottom: 1px solid rgb(242 236 251 / .12); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(26px, 3.4vw, 44px); }
+  .brand-h span { background: linear-gradient(90deg, #e9ddf8, #ac78eb 60%, #8880f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-h small { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #b3a9d6; }
+  .brand-h + .wk-grid { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 var(--s-5); align-items: start; }
+  .brand-h { scroll-margin-top: 90px; }
   .wk__media:has(> .weq) { position: relative; aspect-ratio: 16 / 9; }
   .weq { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2.2%; padding: 18% 8% 22%; background: radial-gradient(70% 80% at 50% 30%, #2a1a7a, #0c0a2e 75%); overflow: hidden; }
   .weq b { position: absolute; top: 14%; left: 50%; translate: -50% 0; font-size: clamp(28px, 4vw, 48px); color: #e9ddf8; opacity: .85; text-shadow: 0 0 24px rgb(172 120 235 / .8); }
@@ -692,10 +697,11 @@
     <div class="wrap">
       <a class="back" href="portfolio.html">&larr; Full portfolio</a>
       <h1 id="cat-h">Short Films & Music<span>.</span></h1>
-      <p>Narrative short films, their trailers and teasers, and a music video, edited and colour graded. 7 films.</p>
+      <p>Narrative short films, their trailers and teasers, and a music video, edited and colour graded. 5 films.</p>
 
       <nav class="cat-tabs" aria-label="Work categories">
         <a href="dvcs.html">Ads & DVCs</a>
+        <a href="brands.html">Brands</a>
         <a href="editing.html">Brand Films</a>
         <a href="animation.html">2D Animation</a>
         <a href="product-cgi.html">Product & CGI</a>
@@ -704,6 +710,7 @@
         <a href="ai-reels.html">AI Films</a>
         <a href="ai-videos.html">B2B & Lead Ads</a>
         <a href="short-film.html" aria-current="page">Short Films & Music</a>
+        <a href="book-trailer.html">Book Trailers</a>
         <a href="wedding.html">Wedding</a>
         <a href="instagram.html">Instagram</a>
       </nav>
@@ -738,25 +745,13 @@
         <h3>All For You: teaser</h3><p>Film teaser</p>
       </article>
       <article class="wk">
-        <div class="wk__media" data-drive="1zaK2IpAWO_l86HOaKBZAgVmghrDgtJKj"><video src="work/dl-1zaK2IpAWO_l86HOaKBZAgVmghrDgtJKj.mp4" poster="work/dl-1zaK2IpAWO_l86HOaKBZAgVmghrDgtJKj.webp" muted playsinline loop preload="none" aria-label="Winning"></video>
-          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Winning"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-          <button class="wk__full" type="button" aria-label="Watch the full Winning with sound">Full film</button></div>
-        <h3>Winning</h3><p>Short film edit</p>
-      </article>
-      <article class="wk">
-        <div class="wk__media" data-drive="12KhlCi9-dGGXt1eSAMCFrmAqt2Vc652z"><video src="work/dl-12KhlCi9-dGGXt1eSAMCFrmAqt2Vc652z.mp4" poster="work/dl-12KhlCi9-dGGXt1eSAMCFrmAqt2Vc652z.webp" muted playsinline loop preload="none" aria-label="Book trailer"></video>
-          <button class="work__play" type="button" aria-pressed="false" aria-label="Play Book trailer"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
-          <button class="wk__full" type="button" aria-label="Watch the full Book trailer with sound">Full film</button></div>
-        <h3>Book trailer</h3><p>Trailer edit</p>
-      </article>
-      <article class="wk">
         <div class="wk__media" data-drive="1E0mfostdvbp1okforahnmuBQW6lXTGus"><video src="work/dl-1E0mfostdvbp1okforahnmuBQW6lXTGus.mp4" poster="work/dl-1E0mfostdvbp1okforahnmuBQW6lXTGus.webp" muted playsinline loop preload="none" aria-label="Lenskart"></video>
           <button class="work__play" type="button" aria-pressed="false" aria-label="Play Lenskart"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
           <button class="wk__full" type="button" aria-label="Watch the full Lenskart with sound">Full film</button></div>
         <h3>Lenskart</h3><p>Short film ad</p>
       </article>
       </div>
-      <div class="cat-next"><span class="muted">Next</span><a class="big" href="wedding.html">Wedding &rarr;</a></div>
+      <div class="cat-next"><span class="muted">Next</span><a class="big" href="book-trailer.html">Book Trailers &rarr;</a></div>
     </div>
   </section>
 </main>
