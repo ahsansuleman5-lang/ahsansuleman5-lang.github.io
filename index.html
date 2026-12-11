@@ -467,7 +467,7 @@
   .show__btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .show__ghost { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .25); color: #f1efe9; text-decoration: none; font-weight: 600; transition: background .25s, border-color .25s; }
   .show__ghost:hover { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .5); }
-  .show__frame { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #000; border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 40px 90px -30px rgb(0 0 0 / .9), 0 0 0 8px rgb(255 255 255 / .03), 0 0 80px -20px rgb(52 195 143 / .45); transform: perspective(1200px) rotateY(-8deg) rotateX(3deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .show__frame { position: relative; justify-self: center; flex: none; width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #000; border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 40px 90px -30px rgb(0 0 0 / .9), 0 0 0 8px rgb(255 255 255 / .03), 0 0 80px -20px rgb(52 195 143 / .45); transform: perspective(1200px) rotateY(-8deg) rotateX(3deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .show__frame:hover, .show__frame.is-full { transform: none; }
   .show__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .show__play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(transparent 55%, rgb(0 0 0 / .55)); border: 0; cursor: pointer; color: #fff; }
@@ -563,7 +563,7 @@
   </section>
   <section class="show" id="showcase" aria-labelledby="show-h">
     <div class="show__bg" style="background-image:url(work/showcase-bg.webp)" aria-hidden="true"></div>
-    <div class="wrap show__grid">
+    <div class="wrap"><div class="show__grid">
       <div>
         <p class="show__kick" data-sr><i aria-hidden="true"></i>Showcase &middot; December 2026</p>
         <h2 id="show-h" data-sr style="--d:1">Fala by Kasco <span>Raw vs Edit</span></h2>
@@ -576,7 +576,7 @@
         <span class="show__badge" aria-hidden="true">HD</span>
         <button class="show__play" type="button" aria-label="Play this month&rsquo;s showcase with sound"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></b><em>Play with sound</em></button>
       </div>
-    </div>
+    </div></div>
   </section>
 <script>
   (function () {
