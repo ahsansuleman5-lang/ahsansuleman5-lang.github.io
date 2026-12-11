@@ -765,7 +765,6 @@
         var next = items[i + 1], p = 0;
         if (next) { var r = el.getBoundingClientRect(), n = next.getBoundingClientRect(); p = Math.max(0, Math.min(1, (r.bottom - n.top) / r.height)); }
         el.style.transform = 'scale(' + (1 - p * 0.08).toFixed(4) + ')';
-        el.style.filter = p > 0.01 ? 'brightness(' + (1 - p * 0.55).toFixed(3) + ')' : '';
       });
     };
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
