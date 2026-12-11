@@ -465,7 +465,7 @@
 </style>
 <style>
   /* Showcase of the month: one HD video, looping. To change it, replace work/showcase.mp4 and work/showcase.webp. */
-  .show { min-height: 0 !important; overflow: hidden; background: #08061f center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
+  .show { min-height: 100vh !important; min-height: 100svh !important; box-sizing: border-box; align-content: center; overflow: hidden; background: #08061f center / cover no-repeat; display: grid; place-items: center; padding: calc(var(--nav, 72px) + 18px) 0 clamp(20px, 3vw, 40px); }
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
   .show__in { position: relative; will-change: transform; transform-origin: 50% 50%; }
   .show__head { will-change: transform, opacity; }
@@ -481,6 +481,8 @@
   .btn--primary, .ct__btn, .ct__arrow { background: linear-gradient(90deg, #ac78eb, #6a4ebf 50%, #392bf8) !important; color: #ffffff !important; border-color: transparent !important; }
   .btn--primary:hover, .ct__btn:hover { filter: brightness(1.08) saturate(1.1); }
   main > [data-cov] > *:not(.ghost) { visibility: hidden; }
+  main > .dwell { height: 70vh; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { main > .dwell { display: none; } }
   html { overflow-x: clip; }
   @media (max-width: 639px) {
     #hero-h { font-size: 9.4vw !important; }
@@ -504,7 +506,7 @@
   .show__snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .show__snd .on, .show__snd[aria-pressed="true"] .off { display: none; }
   .show__snd[aria-pressed="true"] .on { display: inline; }
-  .show video { position: relative; display: block; width: min(94vw, 1500px); max-height: 86vh; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: #000; box-shadow: 0 40px 100px -30px rgb(0 0 0 / .9); }
+  .show video { position: relative; display: block; width: min(94vw, 1500px, calc((100svh - 290px) * 16 / 9)); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: #000; box-shadow: 0 40px 100px -30px rgb(0 0 0 / .9); }
 </style>
 <style>
   /* contact ending, laid out like the reference, in the site's cyan and red */
@@ -666,7 +668,7 @@
       var raf = 0, draw = function () {
         raf = 0;
         var r = sec.getBoundingClientRect(), h = innerHeight, nx = sec.nextElementSibling;
-        while (nx && nx.tagName === 'SCRIPT') nx = nx.nextElementSibling;
+        while (nx && (nx.tagName === 'SCRIPT' || nx.classList.contains('dwell'))) nx = nx.nextElementSibling;
         var p = Math.min(1, Math.max(0, (h - r.top) / (h * .9)));                       /* scrolls in: zoom up */
         var nt = nx ? nx.getBoundingClientRect().top : h;
         var q = Math.min(1, Math.max(0, (r.bottom - nt) / Math.max(1, r.height)));     /* next section slides over: sink back */
@@ -685,6 +687,7 @@
   })();
 </script>
 
+<div class="dwell" aria-hidden="true"></div>
 <div class="marq" aria-hidden="true">
   <div class="row"><span>2D animation</span><span>Video editing</span><span>Colour grading</span><span>Motion graphics</span><span>AI videos</span><span>Property reels</span><span>DVCs</span><span>2D animation</span><span>Video editing</span><span>Colour grading</span><span>Motion graphics</span><span>AI videos</span><span>Property reels</span><span>DVCs</span></div>
   <div class="row r2"><span>Faysal Bank</span><span>DAMAC</span><span>Binghatti</span><span>Sobha</span><span>Nakheel</span><span>H&amp;M</span><span>Isuzu</span><span>Audionic</span><span>Zalmi Cola</span><span>Faysal Bank</span><span>DAMAC</span><span>Binghatti</span><span>Sobha</span><span>Nakheel</span><span>H&amp;M</span><span>Isuzu</span><span>Audionic</span><span>Zalmi Cola</span></div>
@@ -1304,7 +1307,7 @@
   // section stack: each section pins when its last screen is in view; the next slides over and it sinks back a little
   (function () {
     var main = document.querySelector('main'); if (!main) return;
-    var els = [].slice.call(main.children).filter(function (e) { return !/^(SCRIPT|DIALOG|STYLE)$/.test(e.tagName); });
+    var els = [].slice.call(main.children).filter(function (e) { return !/^(SCRIPT|DIALOG|STYLE)$/.test(e.tagName) && !e.classList.contains('dwell'); });
     els.forEach(function (e, i) { e.style.setProperty('--z', i + 1); if (!e.classList.contains('marq')) e.classList.add('ss'); });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var ss = els.filter(function (e) { return e.classList.contains('ss'); });
@@ -1312,7 +1315,7 @@
       raf = 0; var vh = innerHeight;
       ss.forEach(function (e) {
         e.style.top = Math.min(0, vh - e.offsetHeight) + 'px';
-        var n = e.nextElementSibling; while (n && /^(SCRIPT|DIALOG|STYLE)$/.test(n.tagName)) n = n.nextElementSibling;
+        var n = e.nextElementSibling; while (n && (/^(SCRIPT|DIALOG|STYLE)$/.test(n.tagName) || n.classList.contains('dwell'))) n = n.nextElementSibling;
         var q = 0; if (n) { var r = e.getBoundingClientRect(); if (r.bottom <= vh + 2) q = Math.max(0, Math.min(1, (vh - n.getBoundingClientRect().top) / vh)); }
         var t = q > 0.001 ? 'scale(' + (1 - 0.06 * q).toFixed(4) + ')' : '';
         window.__cover(e, q > 0.985);
