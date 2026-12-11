@@ -472,7 +472,7 @@
   #profile { background: var(--bg, #0b0f12); box-shadow: 0 -30px 60px rgb(0 0 0 / .5); }
   @media (prefers-reduced-motion: reduce) { .show { position: relative; } }
   /* every section stays pinned when its end reaches the screen, and the next one slides up over it */
-  main > .ss { position: sticky !important; z-index: var(--z) !important; transform-origin: 50% 100%; }
+  main > .ss { position: sticky !important; z-index: var(--z) !important; }
   main > .marq { position: relative; z-index: var(--z) !important; }
   #work { background: var(--p-bg, #07080a); }
   #career { background: #0b0d10; }
@@ -1298,8 +1298,8 @@
         e.style.top = Math.min(0, vh - e.offsetHeight) + 'px';
         var n = e.nextElementSibling; while (n && /^(SCRIPT|DIALOG|STYLE)$/.test(n.tagName)) n = n.nextElementSibling;
         var q = 0; if (n) { var r = e.getBoundingClientRect(); if (r.bottom <= vh + 2) q = Math.max(0, Math.min(1, (vh - n.getBoundingClientRect().top) / vh)); }
-        var t = q > 0.001 ? 'scale(' + (1 - 0.07 * q).toFixed(4) + ')' : '';
-        if (e.style.transform !== t) e.style.transform = t;
+        var t = q > 0.001 ? 'scale(' + (1 - 0.06 * q).toFixed(4) + ')' : '';
+        (e._in || (e._in = [].slice.call(e.querySelectorAll(':scope > .wrap, :scope > .show__head, :scope > .show__in')))).forEach(function (c) { if (c.style.scale !== t.replace(/scale\(|\)/g, '')) c.style.scale = t ? t.replace(/scale\(|\)/g, '') : ''; });
       });
     };
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
