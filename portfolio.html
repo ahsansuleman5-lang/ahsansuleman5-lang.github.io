@@ -341,6 +341,7 @@
   .cat-cards--grid .cat-card.in { opacity: 1; transform: none; filter: none; }
   @media (prefers-reduced-motion: reduce) { .cat-cards--grid .cat-card { opacity: 1; transform: none; filter: none; } }
   .cat-cards.stack { display: flex; flex-direction: column; gap: 5vh; padding-bottom: 8vh; }
+  html .stack .stack__item, html.rv-on .stack .stack__item.rv { opacity: 1 !important; filter: none !important; transition: none !important; }
   .stack .stack__item { position: sticky; top: calc(84px + var(--i) * 10px); height: min(76vh, 680px); aspect-ratio: auto; border-radius: 28px; transform-origin: 50% 0; will-change: transform; box-shadow: 0 -20px 60px rgb(0 0 0 / .45); }
   .stack .stack__item video, .stack .stack__item img { filter: brightness(.62) saturate(1.05); }
   .stack .stack__item:hover video { transform: scale(1.03); filter: brightness(.75) saturate(1.1); }
