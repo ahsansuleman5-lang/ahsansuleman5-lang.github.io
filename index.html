@@ -452,6 +452,12 @@
   /* Showcase of the month: one HD video, looping. To change it, replace work/showcase.mp4 and work/showcase.webp. */
   .show { position: relative; overflow: hidden; background: #050708 center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
+  .show__in { position: relative; }
+  .show__snd { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font: 600 13px/1 inherit; cursor: pointer; backdrop-filter: blur(6px); transition: background .25s; }
+  .show__snd:hover { background: rgb(52 195 143 / .9); color: #062019; }
+  .show__snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .show__snd .on, .show__snd[aria-pressed="true"] .off { display: none; }
+  .show__snd[aria-pressed="true"] .on { display: inline; }
   .show video { position: relative; display: block; height: min(88vh, 900px); max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; background: #000; }
 </style>
 </head>
@@ -534,11 +540,21 @@
     </div></div>
   </section>
   <section class="show" id="showcase" aria-label="Showcase of the month" style="background-image:url(work/showcase-bg.webp)">
-    <video src="work/showcase.mp4" poster="work/showcase.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="show__in">
+      <video src="work/showcase.mp4" poster="work/showcase.webp" autoplay muted loop playsinline preload="auto" aria-label="Showcase of the month"></video>
+      <button class="show__snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
+    </div>
   </section>
 <script>
   (function () {
-    var v = document.querySelector('#showcase video'); if (!v || !('IntersectionObserver' in window)) return;
+    var v = document.querySelector('#showcase video'); if (!v) return;
+    var b = document.querySelector('#showcase .show__snd'), t = b.querySelector('span');
+    b.addEventListener('click', function () {
+      v.muted = !v.muted; var on = !v.muted;
+      b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); t.textContent = on ? 'Sound off' : 'Sound on';
+      if (on) { v.currentTime = 0; } var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .15 }).observe(v);
   })();
 </script>
