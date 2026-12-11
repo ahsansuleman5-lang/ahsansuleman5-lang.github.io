@@ -453,6 +453,12 @@
   .show { min-height: 0 !important; position: relative; overflow: hidden; background: #050708 center / cover no-repeat; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 0; }
   .show::before { content: ""; position: absolute; inset: 0; background: rgb(5 7 8 / .55); }
   .show__in { position: relative; }
+  .show__head { position: relative; text-align: center; margin-bottom: clamp(20px, 3vw, 36px); color: #f1efe9; }
+  .show__kick { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgb(52 195 143 / .45); background: rgb(52 195 143 / .1); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6fe3b5; }
+  .show__kick i { width: 8px; height: 8px; border-radius: 50%; background: #34c38f; animation: show-ping 1.8s infinite; }
+  @keyframes show-ping { 0% { box-shadow: 0 0 0 0 rgb(52 195 143 / .7); } 70%, 100% { box-shadow: 0 0 0 10px rgb(52 195 143 / 0); } }
+  .show__head h2 { margin: 16px 0 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .95; font-size: clamp(36px, 6.4vw, 104px); }
+  @media (prefers-reduced-motion: reduce) { .show__kick i { animation: none; } }
   .show__snd { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font: 600 13px/1 inherit; cursor: pointer; backdrop-filter: blur(6px); transition: background .25s; }
   .show__snd:hover { background: rgb(52 195 143 / .9); color: #062019; }
   .show__snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -539,7 +545,11 @@
       </div>
     </div></div>
   </section>
-  <section class="show" id="showcase" aria-label="Showcase of the month" style="background-image:url(work/showcase-bg.webp?v=2)">
+  <section class="show" id="showcase" aria-labelledby="show-h" style="background-image:url(work/showcase-bg.webp?v=2)">
+    <div class="show__head">
+      <p class="show__kick"><i aria-hidden="true"></i>Showcase &middot; December 2026</p>
+      <h2 id="show-h">VX 11 Years Birthday</h2>
+    </div>
     <div class="show__in">
       <video src="work/showcase.mp4?v=2" poster="work/showcase.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="Showcase of the month"></video>
       <button class="show__snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
