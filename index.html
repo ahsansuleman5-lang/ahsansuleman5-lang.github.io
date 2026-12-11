@@ -129,6 +129,15 @@
   html.hx.hx-done .hero__text > *, html.hx.hx-done .hero__media, html.hx.hx-done .hero__media > img, html.hx.hx-done .ly-float { transition: none; }
   .nav__link.is-here, .nav__link[aria-current="page"] { color: #12dfe8; }
   .nav__link[aria-current="page"]::after { height: 3px; background: #12dfe8; }
+  /* after the last panel (Wedding): it stays pinned and the button, tools band and Career slide up over it */
+  #work .stack { padding-bottom: 100vh; }
+  #work .work__more { position: relative; z-index: 5; margin: -100vh 0 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 26px; text-align: center; background: var(--p-bg, #07080a); box-shadow: 0 0 0 100vmax var(--p-bg, #07080a); clip-path: inset(-140px -100vmax 0 -100vmax); }
+  #work .work__more::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; top: 0; height: 140px; translate: 0 -100%; background: linear-gradient(transparent, rgb(0 0 0 / .55)); pointer-events: none; }
+  #work .work__more b { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; font-size: clamp(36px, 6vw, 92px); color: #f1efe9; }
+  #work .work__more b span { color: transparent; -webkit-text-stroke: 1.5px #12dfe8; }
+  #work .work__more small { display: block; margin-top: 14px; font-size: 15px; color: rgb(241 239 233 / .6); }
+  #work ~ .marq { z-index: 6; }
+  @media (prefers-reduced-motion: reduce) { #work .stack { padding-bottom: 0; } #work .work__more { margin-top: 0; } }
   main > .section#work, main > .section.cat-grid { height: auto !important; }
   main > .section#work { padding-top: clamp(40px, 5vw, 72px); min-height: 0; }
   main > .section.cat-grid { padding-top: var(--s-6); }
@@ -814,7 +823,7 @@
           <span class="cat-card__body"><span class="cat-card__name">Wedding</span><span class="stack__lead">Wedding highlights and dance films, cut to music and colour graded.</span><span class="stack__cta">Open Wedding <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
       </div>
-      <p class="work__more"><a class="btn btn--primary" href="portfolio.html">Open the full portfolio</a></p>
+      <div class="work__more"><p><b>108 films. <span>11 kinds.</span></b><small>Every edit, animation and grade in one place.</small></p><a class="btn btn--primary" href="portfolio.html">Open the full portfolio</a></div>
     </div>
   </section>
 
@@ -1264,7 +1273,7 @@
     var raf = 0, draw = function () {
       raf = 0;
       items.forEach(function (el, i) {
-        var next = items[i + 1], p = 0;
+        var next = items[i + 1] || el.parentElement.nextElementSibling, p = 0;
         if (next) { var r = el.getBoundingClientRect(), n = next.getBoundingClientRect(); p = Math.max(0, Math.min(1, (r.bottom - n.top) / r.height)); }
         el.style.transform = 'scale(' + (1 - p * 0.08).toFixed(4) + ')';
       });
