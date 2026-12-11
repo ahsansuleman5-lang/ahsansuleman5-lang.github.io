@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ahsan Suleman: 2D animator and video editor</title>
 <script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash||location.hash==='#top'){window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)})}}catch(e){}</script>
-<link rel="stylesheet" href="assets/fx/fx.css?v=11">
+<link rel="stylesheet" href="assets/fx/fx.css?v=12">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement)document.documentElement.classList.add('hx')</script>
 <meta name="description" content="Portfolio and CV of Ahsan Suleman, who animates, cuts and colour-grades ads, property reels and social posts.">
 <meta property="og:type" content="website">
@@ -473,6 +473,7 @@
   @media (prefers-reduced-motion: reduce) { .show { position: relative; } }
   /* every section stays pinned when its end reaches the screen, and the next one slides up over it */
   main > .ss { position: sticky !important; z-index: var(--z) !important; }
+  main > .ss:not(:first-child) { box-shadow: 0 -30px 60px rgb(0 0 0 / .45); }
   main > .marq { position: relative; z-index: var(--z) !important; }
   #work { background: var(--p-bg, #0c0a2e); }
   #career { background: #100c3c; }
@@ -480,7 +481,6 @@
   /* aurora theme: lavender, pink, peach and gold on charcoal */
   .btn--primary, .ct__btn, .ct__arrow { background: linear-gradient(90deg, #ac78eb, #6a4ebf 50%, #392bf8) !important; color: #ffffff !important; border-color: transparent !important; }
   .btn--primary:hover, .ct__btn:hover { filter: brightness(1.08) saturate(1.1); }
-  main > [data-cov] > *:not(.ghost) { visibility: hidden; }
   main > .dwell { height: 70vh; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { main > .dwell { display: none; } }
   html { overflow-x: clip; }
@@ -501,7 +501,7 @@
   @keyframes show-ping { 0% { box-shadow: 0 0 0 0 rgb(172 120 235 / .7); } 70%, 100% { box-shadow: 0 0 0 10px rgb(172 120 235 / 0); } }
   .show__head h2 { margin: 16px 0 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .95; font-size: clamp(36px, 6.4vw, 104px); }
   @media (prefers-reduced-motion: reduce) { .show__kick i { animation: none; } }
-  .show__snd { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font: 600 13px/1 inherit; cursor: pointer; transition: background .25s; }
+  .show__snd { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font: 600 13px/1 inherit; cursor: pointer; backdrop-filter: blur(6px); transition: background .25s; }
   .show__snd:hover { background: rgb(172 120 235 / .9); color: #ffffff; }
   .show__snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .show__snd .on, .show__snd[aria-pressed="true"] .off { display: none; }
@@ -650,7 +650,7 @@
       <h2 id="show-h">VX 11 Years Birthday</h2>
     </div>
     <div class="show__in">
-      <video src="work/showcase.mp4?v=3" poster="work/showcase.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="Showcase of the month"></video>
+      <video src="work/showcase.mp4?v=4" poster="work/showcase.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="Showcase of the month"></video>
       <button class="show__snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
     </div>
   </section>
@@ -1207,7 +1207,7 @@
   (function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     document.querySelectorAll('.cat-card video').forEach(function (v) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !v.closest('[data-cov]')) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.3 }).observe(v);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.3 }).observe(v);
     });
   })();
 </script>
@@ -1263,7 +1263,7 @@
         requestAnimationFrame(sync);
       })();
     }
-    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !v.closest('[data-cov]')) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .25 }).observe(v);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .25 }).observe(v);
   })();
 </script>
 <script>
@@ -1285,23 +1285,11 @@
         var next = items[i + 1] || el.parentElement.nextElementSibling, p = 0;
         if (next) { var r = el.getBoundingClientRect(), n = next.getBoundingClientRect(); p = Math.max(0, Math.min(1, (r.bottom - n.top) / r.height)); }
         el.style.transform = 'scale(' + (1 - p * 0.08).toFixed(4) + ')';
-        if (window.__cover) window.__cover(el, p > 0.985);
       });
     };
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
     addEventListener('resize', draw); draw();
   })();
-</script>
-<script>
-  // covered content does no work: videos under a section or panel that is fully covered stop, and are hidden from paint
-  window.__cover = function (el, on) {
-    if (!!el.__cov === on) return; el.__cov = on;
-    if (on) el.setAttribute('data-cov', ''); else el.removeAttribute('data-cov');
-    [].forEach.call(el.querySelectorAll('video'), function (v) {
-      if (on) { if (!v.paused) { v.__was = 1; v.pause(); } }
-      else if (v.__was || (v.loop && v.muted)) { v.__was = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    });
-  };
 </script>
 <script>
   // section stack: each section pins when its last screen is in view; the next slides over and it sinks back a little
@@ -1318,7 +1306,6 @@
         var n = e.nextElementSibling; while (n && (/^(SCRIPT|DIALOG|STYLE)$/.test(n.tagName) || n.classList.contains('dwell'))) n = n.nextElementSibling;
         var q = 0; if (n) { var r = e.getBoundingClientRect(); if (r.bottom <= vh + 2) q = Math.max(0, Math.min(1, (vh - n.getBoundingClientRect().top) / vh)); }
         var t = q > 0.001 ? 'scale(' + (1 - 0.06 * q).toFixed(4) + ')' : '';
-        window.__cover(e, q > 0.985);
         (e._in || (e._in = [].slice.call(e.querySelectorAll(':scope > .wrap, :scope > .show__head, :scope > .show__in')))).forEach(function (c) { if (c.style.scale !== t.replace(/scale\(|\)/g, '')) c.style.scale = t ? t.replace(/scale\(|\)/g, '') : ''; });
       });
     };
