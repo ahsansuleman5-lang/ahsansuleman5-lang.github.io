@@ -41,3 +41,11 @@
 .bgfx__strip,.marq .row,.ghost{will-change:transform}
 .intro::before{animation:none!important}
 .bgfx__glow--b{background:radial-gradient(circle,#4f46e5,transparent 62%)!important}
+/* speed pack: background decoration holds still, no filters on moving video, no blur in reveals */
+.bgfx__track,.bgfx__glow,.bgw__row,.bgw__row *,.bgp__beam,.bgp__dust,.bgp__dust i,.bgfx__grid{animation:none!important}
+.bgfx__track span{filter:none!important}
+.bgp__dust{display:none!important}
+.cat-card video,.stack .stack__item video,.stack .stack__item img{filter:none!important}
+.cat-card__shade{background:linear-gradient(180deg,rgb(8 6 31 / .55),rgb(8 6 31 / .25) 35%,rgb(8 6 31 / .45) 55%,rgb(8 6 31 / .9))!important}
+html.rv-on .rv{filter:none!important}
+.mg__wave i{animation-duration:1.6s}
